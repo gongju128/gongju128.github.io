@@ -1,0 +1,1222 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法 | 工具视界</title><meta name="author" content="任公子"><meta name="copyright" content="任公子"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="具有趋优特征的动态综合评价方法复现介绍：模型思想、两步结构、适用场景、Python 复现结果与踩坑记录。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法">
+<meta property="og:url" content="http://gongju128.github.io/2026/09/14/%E5%85%B7%E6%9C%89%E8%B6%8B%E4%BC%98%E7%89%B9%E5%BE%81%E7%9A%84%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%96%B9%E6%B3%95%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/index.html">
+<meta property="og:site_name" content="工具视界">
+<meta property="og:description" content="具有趋优特征的动态综合评价方法复现介绍：模型思想、两步结构、适用场景、Python 复现结果与踩坑记录。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://gongju128.github.io/img/zhuang.png">
+<meta property="article:published_time" content="2026-09-14T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-09-14T15:16:56.668Z">
+<meta property="article:author" content="任公子">
+<meta property="article:tag" content="模型复现">
+<meta property="article:tag" content="动态综合评价">
+<meta property="article:tag" content="TOWA算子">
+<meta property="article:tag" content="趋优度">
+<meta property="article:tag" content="灰色关联分析">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://gongju128.github.io/img/zhuang.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://gongju128.github.io/2026/09/14/%E5%85%B7%E6%9C%89%E8%B6%8B%E4%BC%98%E7%89%B9%E5%BE%81%E7%9A%84%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%96%B9%E6%B3%95%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-09-14 23:16:56'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/zhuang.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">108</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">177</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">19</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="工具视界"><span class="site-name">工具视界</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-09-14T00:00:00.000Z" title="发表于 2026-09-14 08:00:00">2026-09-14</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-09-14T15:16:56.668Z" title="更新于 2026-09-14 23:16:56">2026-09-14</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0/">综合评价模型复现</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="post-content" id="article-container"><h1
+id="动态综合评价模型复现介绍具有趋优特征的动态综合评价方法">动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法</h1>
+<h2 id="一论文基本信息">一、论文基本信息</h2>
+<p><strong>论文题目：</strong>
+具有趋优特征的动态综合评价方法及其应用<br />
+<strong>英文题目：</strong> Dynamic Comprehensive Evaluation Method with
+Approximate Optimal Feature and Its Application<br />
+<strong>作者：</strong> 何意雄<br />
+<strong>学位授予单位：</strong> 南昌大学<br />
+<strong>导师：</strong> 张发明 教授<br />
+<strong>答辩日期：</strong> 2017 年 5 月 27 日<br />
+<strong>类型：</strong> 硕士学位论文（技术经济及管理）</p>
+<p>这篇文章讨论的是动态综合评价里一个很实在、但容易被绕过去的问题：</p>
+<blockquote>
+<p>当我们要对同一批对象在<strong>多个时期</strong>的表现做综合评价时，各个时期的权重到底该怎么定？</p>
+</blockquote>
+<p>大部分做法要么"一视同仁"，要么按"厚今薄古"（越近的时期越重要）来赋权。</p>
+<p>这篇论文说：<strong>还不够。还要看系统在哪个时期整体发展得更好。</strong></p>
+<p>也正是这一点，构成了全文的核心创新。</p>
+<hr />
+<h2 id="二这篇文章解决了什么问题">二、这篇文章解决了什么问题？</h2>
+<h3 id="传统-towa-算子的盲区">传统 TOWA 算子的盲区</h3>
+<p>郭亚军教授提出的 <strong>TOWA
+算子（时序加权平均算子）</strong>，是动态综合评价里运用最广的信息集结工具。它用"降维"的思路，把高维、复杂的时序立体数据表压缩成一列综合评价值，非常好用。</p>
+<p>但 TOWA 有一个特点：</p>
+<blockquote>
+<p>时间权向量<strong>只跟"时间诱导分量的顺序位置"有关，与数据分量的大小无关。</strong></p>
+</blockquote>
+<p>换句话说，在传统 TOWA 里，2009 年就是 2009
+年，它拿到多少权重只取决于它离现在多远——<strong>这一年系统整体发展得好还是差，完全不影响它的权重。</strong></p>
+<p>论文针对的就是这一点：<strong>把"数据分布情况"（具体说，是"趋优程度"）也纳入时间权向量的确定。</strong></p>
+<h3 id="什么是趋优">什么是"趋优"？</h3>
+<p>论文对"趋优"的定义是：</p>
+<blockquote>
+<p>各评价对象<strong>向最好方向发展的接近程度</strong>，应用到动态综合评价里，表现为<strong>各评价对象整体在各时期相较于系统最优发展状态的情况</strong>。</p>
+</blockquote>
+<p>由此引出全文的核心新指标——<strong>趋优度</strong>：</p>
+<blockquote>
+<p>趋优度越高，说明该时刻被评价对象整体表现与系统发展最优状态越接近，对系统的发展贡献越大。</p>
+</blockquote>
+<p>在中部六省 2009—2014 年的例子里，论文算出的逐年趋优度是：</p>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>2009</th>
+<th>2010</th>
+<th>2011</th>
+<th>2012</th>
+<th>2013</th>
+<th>2014</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>趋优度</td>
+<td>0.459</td>
+<td>0.856</td>
+<td>0.880</td>
+<td><strong>0.896</strong></td>
+<td>0.836</td>
+<td>0.887</td>
+</tr>
+</tbody>
+</table>
+<p>看得出来，2012 年中部地区整体发展最接近最优状态，2009
+年（"中部崛起规划"实施首年）反而最差。</p>
+<p><strong>这个信息本身就有管理含义</strong>——它能直接回答"某项宏观政策实施了几年，效果到底哪一年最好"。</p>
+<h3 id="把偏好装进权重里">把偏好装进权重里</h3>
+<p>有了趋优度，就可以给出三套时间权向量：</p>
+<ol type="1">
+<li><strong>W_λ</strong>：只考虑"时间度"（厚今薄古）；</li>
+<li><strong>W_σ</strong>：只考虑"趋优度"（哪个时期整体趋优，就给哪个时期更大权重）；</li>
+<li><strong>W = αW_λ + βW_σ</strong>：把两者融合起来。</li>
+</ol>
+<p>论文的思路可以概括成一句话：</p>
+<blockquote>
+<p><strong>先客观测算出系统各时期"趋优程度"，再让管理者的时序趋优偏好，通过时间权向量体现出来。</strong></p>
+</blockquote>
+<hr />
+<h2 id="三模型的核心结构">三、模型的核心结构</h2>
+<p>这篇文章实际上是一条 <strong>五步链路</strong>：</p>
+<h3 id="第一步一次加权-得到静态综合评价值矩阵">第一步：一次加权 ——
+得到静态综合评价值矩阵</h3>
+<p>指标维 →
+时间维。用熵值法等常规方法，先算出每个对象在每个时期的<strong>静态综合评价值</strong>：</p>
+<p><span class="math display">\[Y = [y_i(t_k)]_{n \times T}\]</span></p>
+<p>这一步的输出，就是论文的 <strong>表
+8</strong>（中部六省）、<strong>表 4</strong>（西部 12 省市）和
+<strong>表 11</strong>（江西 6 高校）。</p>
+<h3 id="第二步定参照系-构造最优时序数据">第二步：定参照系 ——
+构造最优时序数据</h3>
+<p>取每个对象在<strong>所有时期中的最大值</strong>，构成最优时序数据集
+<span class="math inline">\(C^*\)</span>：</p>
+<p><span class="math display">\[C^*_i = \max_k y_i(t_k)\]</span></p>
+<h3 id="第三步算趋优度-改进的灰色关联分析">第三步：算趋优度 ——
+改进的灰色关联分析</h3>
+<p>这是全文最核心的一步，分四个小动作：</p>
+<ol type="1">
+<li>对每个对象，<strong>沿时间方向</strong>求差分 <span
+class="math inline">\(d_{ki}\)</span>（首个差分预定义为 0）；</li>
+<li>参照序列 <span class="math inline">\(C^*\)</span> 同样求差分 <span
+class="math inline">\(d^*_i\)</span>；</li>
+<li>用 <span class="math inline">\(d^*_i\)</span>
+的标准差做尺度，把两组差分标准化；</li>
+<li>构造<strong>带符号的关联系数</strong>：</li>
+</ol>
+<p><span class="math display">\[\xi_k(i) = \frac{\mathrm{sign}(d_{ki}
+\cdot d^*_i)}{1 + \big||d_{ki}/\sigma| -
+|d^*_i/\sigma|\big|}\]</span></p>
+<p>最后在 <span class="math inline">\(n-1\)</span>
+个对象上取平均，得到该时刻的趋优度：</p>
+<p><span class="math display">\[r_k = 1 -
+\frac{1}{n-1}\sum_{i=2}^{n}\xi_k(i)\]</span></p>
+<h3 id="第四步定时间权向量-三套权重">第四步：定时间权向量 ——
+三套权重</h3>
+<p><strong>（1）"时间度"权向量 W_λ</strong>（郭亚军式）</p>
+<p>引入"时间度"λ 度量评价者的时间偏好，求解一个非线性规划模型（论文式
+9）。λ 越小越重视近期数据。</p>
+<p>论文取 λ = 0.1（强烈厚今薄古），解得：</p>
+<p><span class="math display">\[W_\lambda = (0.0029,\ 0.0086,\ 0.0255,\
+0.0755,\ 0.2238,\ 0.6637)^T\]</span></p>
+<p><strong>（2）"趋优度"权向量 W_σ</strong></p>
+<p>把各时期的趋优度 <span class="math inline">\(r_k\)</span>
+<strong>由小到大排序</strong>，然后按等差数列赋权：趋优度最低的时刻给
+<span class="math inline">\(a\)</span>，公差为 <span
+class="math inline">\(d\)</span>。</p>
+<p>待定系数 <span class="math inline">\(a\)</span>
+由决策者设定，含义非常直观：</p>
+<table>
+<thead>
+<tr>
+<th>赋值 a</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(0 &lt; a &lt; 1/T\)</span></td>
+<td>重视<strong>趋优度高</strong>的时刻</td>
+</tr>
+<tr>
+<td><span class="math inline">\(a = 1/T\)</span></td>
+<td>所有时刻同等重要（无时序趋优偏好）</td>
+</tr>
+<tr>
+<td><span class="math inline">\(1/T &lt; a &lt; 1\)</span></td>
+<td>重视<strong>趋优度低</strong>的时刻（逆向偏好）</td>
+</tr>
+</tbody>
+</table>
+<p>赋值后再按排序的映射关系还原到各时刻，得到 <span
+class="math inline">\(W_\sigma\)</span>。</p>
+<p><strong>（3）融合权向量 W</strong></p>
+<p>设 <span class="math inline">\(W = \alpha W_\lambda + \beta
+W_\sigma\)</span>，通过"使总评价值最大"的单目标优化模型确定
+α、β，从而最大程度突出被评价对象之间的整体差异。</p>
+<h3 id="第五步二次集结-得到最终评价值">第五步：二次集结 ——
+得到最终评价值</h3>
+<p><span class="math display">\[h_i = \sum_{k=1}^{T} w_k \,
+y_i(t_k)\]</span></p>
+<p>再据此排序。</p>
+<p>所以，<strong>论文的表 8 与 4.1.7
+节给出的趋优度向量、时间权向量、最终评价值，属于同一个框架，但不是同一个模型直接同时输出的结果，而是：</strong></p>
+<blockquote>
+<p><strong>先算静态评价值，再算趋优度，最后定权集结，一步接一步。</strong></p>
+</blockquote>
+<p>这也解释了为什么复现这类方法时，<strong>必须按论文的中间过程逐段核对</strong>，而不能只看最后的排序——最终排序一致，不代表中间每一步都对。</p>
+<hr />
+<h2
+id="四如果你正在做动态评价大概率卡在这三个地方">四、如果你正在做动态评价，大概率卡在这三个地方</h2>
+<p>这篇论文之所以值得看，是因为它精准地切中了做多年度评价时最常见的三个死结。</p>
+<h3
+id="痛点一时期权重靠拍结果一改权重就翻盘">痛点一：时期权重靠"拍"，结果一改权重就翻盘</h3>
+<p>多年度评价绕不开一个问题：<strong>6 个年份，权重怎么分？</strong></p>
+<p>大多数人的处理方式是两种：</p>
+<ul>
+<li>要么直接等权（1/6、1/6、1/6、1/6、1/6、1/6）；</li>
+<li>要么设定"厚今薄古"，越近的年份权重越大。</li>
+</ul>
+<p>但这两个做法都有同一个隐患：<strong>权重的确定过程是主观的，跟数据本身没关系。</strong></p>
+<p>于是评审专家或甲方最常问的一句话就来了：</p>
+<blockquote>
+<p>"你这个权重凭什么这么定？换成等权，排名是不是就变了？"</p>
+</blockquote>
+<p>一旦排序对权重敏感，整个评价结论的<strong>稳健性</strong>就站不住。</p>
+<p><strong>这篇论文的解法</strong>：让客观数据参与进来——先算出每个时期系统整体"趋优"到什么程度，再让这个客观结果去影响权重。权重因此有了数据支撑，不再只是人的主观设定。</p>
+<h3
+id="痛点二只能排出谁第一谁第二说不出哪一年最好">痛点二：只能排出"谁第一谁第二"，说不出"哪一年最好"</h3>
+<p>传统动态评价的最终交付物，通常就是一张排序表：</p>
+<blockquote>
+<p>A 第一，B 第二，C 第三。</p>
+</blockquote>
+<p>但委托方（政府、高校、企业）真正想知道的往往是另一个问题：</p>
+<blockquote>
+<p>"<strong>这项政策实施了 6
+年，到底哪一年的效果最好？哪一年开始走弱？</strong>"</p>
+</blockquote>
+<p>这个问题，传统方法<strong>答不了</strong>——因为它把所有年份碾成了一个数。</p>
+<p><strong>这篇论文的解法</strong>：它不仅输出排序，还额外输出一个逐年序列——<strong>趋优度向量</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>2009</th>
+<th>2010</th>
+<th>2011</th>
+<th>2012</th>
+<th>2013</th>
+<th>2014</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>趋优度</td>
+<td>0.459</td>
+<td>0.856</td>
+<td>0.880</td>
+<td><strong>0.896</strong></td>
+<td>0.836</td>
+<td>0.887</td>
+</tr>
+</tbody>
+</table>
+<p>一眼就能看出：2012 年最佳，2009 年（政策首年）最弱，2013
+年出现放缓。</p>
+<p><strong>这份"过程诊断"，才是很多委托方真正愿意花钱买的东西。</strong></p>
+<h3
+id="痛点三评价阶段太少时一般方法分辨不出差异">痛点三：评价阶段太少时，一般方法分辨不出差异</h3>
+<p>这是最容易被忽略、但最有价值的一个点。</p>
+<p>当评价只有 3 个时期（比如"研一 / 研二 / 研三"、"前年 / 去年 /
+今年"）时：</p>
+<ul>
+<li>等权加权 → 各期差异被抹平；</li>
+<li>厚今薄古 → 权重设定稍有变化，排序就重排。</li>
+</ul>
+<p>论文第 3 章的结论明确指出：</p>
+<blockquote>
+<p>在样本容量越大、评价阶段越多的情况下，考虑与不考虑数据时序趋优度，评价结果的差异会更为明显。</p>
+</blockquote>
+<p>反过来说：<strong>在样本少、阶段少的场景里，传统方法基本失去分辨力，而趋优方法仍然能给出有区分度的结果。</strong></p>
+<hr />
+<h2
+id="五这个模型相比已有方法好在哪">五、这个模型相比已有方法好在哪？</h2>
+<p>如果只讲最值得关注的几点，我认为主要有下面三点。</p>
+<h3 id="权重从主观设定变成数据驱动">1.
+权重从"主观设定"变成"数据驱动"</h3>
+<p>传统 TOWA
+的时间权重只看位置、不看数据。新方法让<strong>客观算出来的趋优度</strong>参与权重决定。</p>
+<p>权重因此同时含有两个来源：<strong>主观时间偏好 +
+客观数据信息</strong>。</p>
+<p>这意味着你的评价结论<strong>更容易通过评审质疑</strong>——因为权重不再是拍出来的。</p>
+<h3 id="输出不止排序还有一份过程诊断">2.
+输出不止排序，还有一份"过程诊断"</h3>
+<p>趋优度向量本身就是一个<strong>独立于排序结果的决策支持信息</strong>。</p>
+<p>它是同类方法中少有的、能直接回答"<strong>哪一期发展最好</strong>"的输出。</p>
+<h3 id="偏好极性可调适用面更宽">3. 偏好极性可调，适用面更宽</h3>
+<p>通过待定系数 <span
+class="math inline">\(a\)</span>，同一套方法既能表达"激励先进时期"，也能表达"鞭策落后时期"，还能退化成"无偏好"。</p>
+<p>比硬性规定一种偏好方向要灵活得多。</p>
+<h3 id="四类方法横向对照">四类方法横向对照</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 28%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>能力维度</th>
+<th>等权/主观加权</th>
+<th>传统 TOWA</th>
+<th>常见"熵权+时间加权"</th>
+<th><strong>本文趋优方法</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多期排序</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>时期权重有数据依据</td>
+<td>❌</td>
+<td>❌</td>
+<td>部分</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>排序对权重设定的稳健性</td>
+<td>差</td>
+<td>差</td>
+<td>中</td>
+<td><strong>较好</strong></td>
+</tr>
+<tr>
+<td><strong>输出"哪一期最优"的过程诊断</strong></td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>支撑"政策实施效果时序差异"分析</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>阶段数少（T=3~5）时的分辨力</td>
+<td>差</td>
+<td>差</td>
+<td>差</td>
+<td><strong>较好</strong></td>
+</tr>
+<tr>
+<td>偏好方向可调（激励/鞭策）</td>
+<td>—</td>
+<td>仅时间偏好</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>这张表里最值得看的是<strong>第 4 行和第 6
+行</strong>：它们是本文方法相对其他做法真正的差异化能力，也是"为什么要用这个方法"的直接答案。</p>
+</blockquote>
+<hr />
+<h2 id="六这些场景正好用得上">六、这些场景，正好用得上</h2>
+<p>只要你的问题里同时存在"<strong>多个时期 + 要横向排序 +
+关心整体发展态势</strong>"，这个模型就派得上用场。</p>
+<p>具体来说，如果你遇到下面这些情况，可以直接考虑：</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 69%" />
+</colgroup>
+<thead>
+<tr>
+<th>你的处境</th>
+<th>这个模型能给你什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>要给<strong>多年度区域经济/营商环境</strong>做综合评价，怕权重被质疑</td>
+<td>有数据支撑的时期权重，结论更稳</td>
+</tr>
+<tr>
+<td>要评估<strong>某项政策/规划实施效果</strong>，需要说明哪一年最见效</td>
+<td>逐年趋优度序列，直接画出效果曲线</td>
+</tr>
+<tr>
+<td>要做<strong>高校/学科/研究生创新能力</strong>的多阶段评价</td>
+<td>适配"研一/研二/研三"这类少阶段场景</td>
+</tr>
+<tr>
+<td>企业要做<strong>多年份子公司绩效排名 + 看谁在进步</strong></td>
+<td>排序 + 进步态势一并输出</td>
+</tr>
+<tr>
+<td>单位要做<strong>干部/员工跨期考核</strong>，既要公平又要体现导向</td>
+<td>偏好极性可调，激励或鞭策都能表达</td>
+</tr>
+<tr>
+<td>你正在<strong>攒一篇实证小论文</strong>，想找一个不太常见但站得住的方法</td>
+<td>方法源自 2017 年学位论文，复用热度低，容易做出新意</td>
+</tr>
+</tbody>
+</table>
+<p>论文第 3 章还特别指出，这类方法可以广泛应用于：</p>
+<ul>
+<li>宏观政策实施后的经济评价；</li>
+<li>新考核标准颁布后的员工绩效评价；</li>
+<li>干部晋升考核等动态综合评价问题。</li>
+</ul>
+<hr />
+<h2 id="七这次复现做了什么">七、这次复现做了什么？</h2>
+<p>这次我基于论文附录给出的<strong>数据与 MATLAB
+代码</strong>，使用：</p>
+<ul>
+<li><strong>Python</strong></li>
+<li><strong>NumPy / SciPy</strong></li>
+</ul>
+<p>完成了论文第 3 章方法、4.1 节应用例与全部对照结果（表 4、表 5、表
+8、表 9）的复现。</p>
+<p>复现过程分成四步：</p>
+<ol type="1">
+<li>把附录 1 的 <code>improved_gra2</code>
+代码逐行直译，复现<strong>趋优度 r 和关联系数矩阵 ξ</strong>；</li>
+<li>复现附录 2 的"时间度"权向量模型，与附录 3 的等差数列权向量；</li>
+<li>复现式(12)–(15) 的融合权向量与最终集结评价值；</li>
+<li>顺带复现附录 5 的 TOPSIS 对照结果，以及表 5 的三种 TOWA 排序。</li>
+</ol>
+<p>复现全程使用论文给出的原始数据，<strong>没有做任何参数微调</strong>。</p>
+<h3 id="那么这次复现到底能给你什么">那么，这次复现到底能给你什么？</h3>
+<p>复现的价值不只是"证明论文是对的"，而是<strong>把这篇论文变成你手上能直接用的东西</strong>。</p>
+<p>因为它原本的状态是：</p>
+<ul>
+<li>❌ 只有 MATLAB
+代码片段，而且<strong>附录注释把数据方向写反了</strong>；</li>
+<li>❌ 关键的时间权向量代码<strong>直接跑不起来</strong>；</li>
+<li>❌ 换个阶段数 T 就要重写；</li>
+<li>❌ 没有完整的一条龙流程。</li>
+</ul>
+<p>经过这次复现，你现在可以拿到：</p>
+<table>
+<colgroup>
+<col style="width: 66%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>交付内容</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>完整可运行的 Python 代码</strong></td>
+<td>从静态评价值矩阵 → 趋优度 → 三套权向量 → 融合 →
+最终排序，一条龙跑通</td>
+</tr>
+<tr>
+<td><strong>已修正的关键实现</strong></td>
+<td>附录 1 的正确调用方向（这是最容易踩死的地方）、附录 2 的 KKT
+解析求解</td>
+</tr>
+<tr>
+<td><strong>论文级验证基准</strong></td>
+<td>9 组比对全部通过，最大偏差 &lt;
+0.0015，可作为你二次开发的回归测试</td>
+</tr>
+<tr>
+<td><strong>任意 T 期通用</strong></td>
+<td>不再是硬编码 6 期，3 期、5 期、10 期都能直接套</td>
+</tr>
+<tr>
+<td><strong>踩坑避雷清单</strong></td>
+<td>6 个坑已全部标出（见下一节），省下你自己摸索的时间</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：你不必再花时间啃那几段有问题的 MATLAB
+片段，可以直接把数据换成你自己的，跑出结果。</p>
+<hr />
+<h2
+id="八复现踩坑记录这部分可能最值钱">八、复现踩坑记录（这部分可能最值钱）</h2>
+<h3 id="坑-1附录-1-代码的注释把数据方向写反了">坑 1：附录 1
+代码的注释，把数据方向写反了</h3>
+<p>附录 1 的注释写的是"行 = 方案，列 =
+指标"，照着用会得到<strong>完全错误</strong>的结果。</p>
+<p><strong>正确的调用方式</strong>是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">输入矩阵 = [ T 行(时刻)  ×  n 列(被评价对象) ]，末行附上参照序列 C*_i = max_k y_i(t_k)</span><br><span class="line">差分沿&quot;列&quot;（时间）方向        →  kexi 为 (T-1) × n</span><br><span class="line">relation = 去掉首列后，每行取均值  →  得到 T 个&quot;趋优度&quot;</span><br></pre></td></tr></table></figure>
+<p>这一点是整个复现的<strong>关键分水岭</strong>。我实测过：如果照附录注释的方向用，输出的值会<strong>随"被评价对象的排列顺序"漂移</strong>——我用
+3000 次随机置换验证过，同一个时刻的 r 会在 0.38 ~ 0.95 之间乱跳。</p>
+<h3 id="坑-2论文里有一处疑似排版复制错误">坑
+2：论文里有一处疑似排版复制错误</h3>
+<p>论文 3.3.5 步(2)（西部 12 省市应用例）给出的 ξ 矩阵，与 4.1.7
+步(2)（中部六省）的 ξ 矩阵<strong>逐位完全相同</strong>。</p>
+<p>两组数据的量纲、规模、年份都不一样，不可能算出同一组关联系数。该处应属整段复制，用附录
+1 的代码可自行算出真实值。</p>
+<h3 id="坑-3附录-2-的-fmincon-调用跑不起来">坑 3：附录 2 的 fmincon
+调用跑不起来</h3>
+<p>附录 2 的代码里，同一个变量 A、b 被赋值了两次：</p>
+<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&gt;&gt; A=[<span class="number">1</span> <span class="number">4</span>/<span class="number">5</span> <span class="number">3</span>/<span class="number">5</span> <span class="number">2</span>/<span class="number">5</span> <span class="number">1</span>/<span class="number">5</span> <span class="number">0</span>;<span class="number">1</span> <span class="number">1</span> <span class="number">1</span> <span class="number">1</span> <span class="number">1</span> <span class="number">1</span>]</span><br><span class="line">&gt;&gt; Aeq=A</span><br><span class="line">&gt;&gt; beq=[<span class="number">0.1</span>;<span class="number">1</span>]</span><br><span class="line">&gt;&gt; A=[<span class="number">-1</span> <span class="number">-1</span> <span class="number">-1</span> <span class="number">-1</span> <span class="number">-1</span> <span class="number">-1</span>;<span class="number">1</span> <span class="number">1</span> <span class="number">1</span> <span class="number">1</span> <span class="number">1</span> <span class="number">1</span>]</span><br><span class="line">&gt;&gt; b=[<span class="number">0</span>;<span class="number">1</span>]</span><br></pre></td></tr></table></figure>
+<p>变量被覆盖，约束自相矛盾，而且 <code>@myfun</code> 还硬编码了 6
+维，换个 T 就不能用。</p>
+<h3 id="坑-4就算改对了单起点求解也会失败">坑
+4：就算改对了，单起点求解也会失败</h3>
+<p>这个优化问题在 λ 很小时，解极度贴近可行域边界（<span
+class="math inline">\(w_6 \approx 0.66\)</span>，而 <span
+class="math inline">\(w_1 \approx
+0.003\)</span>），目标函数在这里非常平坦，<code>fmincon</code>
+单起点经常收敛到<strong>角点解</strong>
+<code>[0, 0, 0, 0, 0, 1]</code>。</p>
+<p>我的解决办法：改用 <strong>KKT 解析形式</strong> <span
+class="math inline">\(w_k \propto e^{-\nu p_k}\)</span>，对乘子 ν
+求根。这样不仅稳定复现出论文那一组解，连目标函数值都能对上。</p>
+<h3 id="坑-5正文公式-17-的权重被平方了">坑 5：正文公式 (17)
+的权重被平方了</h3>
+<p>正文式(17) 写作：</p>
+<p><span class="math display">\[d_i^+ = \sqrt{\sum_j \big(w_j (x_{ij} -
+z_j)\big)^2}\]</span></p>
+<p>权重 <span class="math inline">\(w_j\)</span> 参与了平方再求和。</p>
+<p>如果按常识理解成 <span class="math inline">\(\sqrt{\sum_j w_j (x_{ij}
+- z_j)^2}\)</span>（权重不进平方），山西的 <span
+class="math inline">\(d^+\)</span> 会算成 24.700，而论文是
+17.882，整张表都对不上。</p>
+<p><strong>附录 5
+的代码与论文数值一致</strong>，说明作者的实现是"权重平方"，属于公式表达与推导层面的小瑕疵，不是数据问题。使用时按代码实现即可。</p>
+<h3 id="坑-6熵值法权重这一步复现不了">坑
+6：熵值法权重这一步复现不了</h3>
+<p>论文表 7、表 10
+给出了熵值法权重，但<strong>没有给出无量纲化/标准化的具体公式</strong>。</p>
+<p>我用两种最常用的口径（极差标准化、占比归一化）对附录 4
+的原始数据实算，得到的权重与论文<strong>差了一个量级</strong>。论文表 7
+的数值集中在 0.025 ~
+0.05（近乎等权），与经典熵值法输出形态明显不同。</p>
+<p><strong>这意味着：从原始统计数据到"静态综合评价值"这一步是黑箱。</strong>
+但好消息是，这只影响"一次加权"，不影响第 3
+章新方法本身的复现——只要有了静态评价值矩阵，后面全链条都能对上。</p>
+<hr />
+<h2 id="九复现比对结果">九、复现比对结果</h2>
+<p>本次复现已经确认：</p>
+<ul>
+<li><strong>趋优度 r 与关联系数矩阵 ξ 可复现</strong>；</li>
+<li><strong>三套时间权向量（W_λ / W_σ / W）可复现</strong>；</li>
+<li><strong>融合系数 α、β 与最终评价值 Z 可复现</strong>；</li>
+<li><strong>TOPSIS 对照结果与表 5 三种 TOWA 排序可复现</strong>；</li>
+<li>论文给出的数据与附录代码，足以支持 Python 的完整复现。</li>
+</ul>
+<p>从方法理解上看，这篇文章最值得把握的不是复杂公式本身，而是下面这条主线：</p>
+<blockquote>
+<p><strong>先客观测算出系统各时期的"趋优程度"，再让管理者的时序趋优偏好通过时间权向量体现出来，最后在统一权重下做集结排序。</strong></p>
+</blockquote>
+<p>这也是它相比传统 TOWA 算子更有推广价值的地方。</p>
+<h3 id="复现比对表-1趋优度-r第-3-章应用例-西部-12-省市">复现比对表
+1：趋优度 r（第 3 章应用例 · 西部 12 省市）</h3>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>论文 r</th>
+<th>程序 r</th>
+<th>差值</th>
+<th>是否一致(4位)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1999</td>
+<td>0.911</td>
+<td>0.9108</td>
+<td>0.0002</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>0.745</td>
+<td>0.7449</td>
+<td>0.0001</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2001</td>
+<td>0.920</td>
+<td>0.9200</td>
+<td>0.0000</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2002</td>
+<td>0.924</td>
+<td>0.9236</td>
+<td>0.0004</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2003</td>
+<td>0.735</td>
+<td>0.7352</td>
+<td>0.0002</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2004</td>
+<td>0.495</td>
+<td>0.4951</td>
+<td>0.0001</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>最大偏差 <strong>0.00038</strong></p>
+<h3 id="复现比对表-2趋优度-r4.1-节应用-中部六省">复现比对表 2：趋优度
+r（4.1 节应用 · 中部六省）</h3>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>论文 r</th>
+<th>程序 r</th>
+<th>差值</th>
+<th>是否一致(4位)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2009</td>
+<td>0.459</td>
+<td>0.4592</td>
+<td>0.0002</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2010</td>
+<td>0.856</td>
+<td>0.8555</td>
+<td>0.0005</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2011</td>
+<td>0.880</td>
+<td>0.8805</td>
+<td>0.0005</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>0.896</td>
+<td>0.8959</td>
+<td>0.0001</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2013</td>
+<td>0.836</td>
+<td>0.8357</td>
+<td>0.0003</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>0.887</td>
+<td>0.8866</td>
+<td>0.0004</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>最大偏差 <strong>0.00050</strong></p>
+<h3 id="复现比对表-3时间权向量与最终评价值">复现比对表
+3：时间权向量与最终评价值</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>指标</th>
+<th>论文</th>
+<th>程序</th>
+<th>最大偏差</th>
+<th>是否一致</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W_λ（时间度权向量）</td>
+<td>0.0029, 0.0086, 0.0255, 0.0755, 0.2238, 0.6637</td>
+<td>0.0029, 0.0086, 0.0255, 0.0755, 0.2238, 0.6637</td>
+<td>0.00004</td>
+<td>是</td>
+</tr>
+<tr>
+<td>W_η（趋优度权向量·序化后）</td>
+<td>0.0030, 0.0685, 0.1339, 0.1994, 0.2649, 0.3303</td>
+<td>0.0030, 0.0685, 0.1339, 0.1994, 0.2649, 0.3303</td>
+<td>0.00003</td>
+<td>是</td>
+</tr>
+<tr>
+<td>W_σ（映射回时刻）</td>
+<td>0.0030, 0.1339, 0.1994, 0.3303, 0.0685, 0.2649</td>
+<td>0.0030, 0.1339, 0.1994, 0.3303, 0.0685, 0.2649</td>
+<td>0.00003</td>
+<td>是</td>
+</tr>
+<tr>
+<td>α, β（融合系数）</td>
+<td>0.4999 / 0.5001</td>
+<td>0.4999 / 0.5001</td>
+<td>0.00002</td>
+<td>是</td>
+</tr>
+<tr>
+<td>W（融合权向量）</td>
+<td>0.0030, 0.0713, 0.1125, 0.2029, 0.1461, 0.4643</td>
+<td>0.0030, 0.0713, 0.1125, 0.2029, 0.1461, 0.4643</td>
+<td>0.00005</td>
+<td>是</td>
+</tr>
+<tr>
+<td>目标函数值 fval</td>
+<td>−0.9534</td>
+<td>−0.9534</td>
+<td>0</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>表中"程序"列为 Python
+复算值，与论文公布值保留同样位数后<strong>逐位相同</strong>。</p>
+</blockquote>
+<h3 id="复现比对表-4最终动态评价值与排序中部六省">复现比对表
+4：最终动态评价值与排序（中部六省）</h3>
+<table>
+<thead>
+<tr>
+<th>省份</th>
+<th>论文 Z</th>
+<th>程序 Z</th>
+<th>差值</th>
+<th>论文排名</th>
+<th>程序排名</th>
+<th>是否一致</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湖北</td>
+<td>80.265</td>
+<td>80.266</td>
+<td>0.001</td>
+<td>1</td>
+<td>1</td>
+<td>是</td>
+</tr>
+<tr>
+<td>河南</td>
+<td>75.304</td>
+<td>75.304</td>
+<td>0.000</td>
+<td>2</td>
+<td>2</td>
+<td>是</td>
+</tr>
+<tr>
+<td>湖南</td>
+<td>70.624</td>
+<td>70.624</td>
+<td>0.000</td>
+<td>3</td>
+<td>3</td>
+<td>是</td>
+</tr>
+<tr>
+<td>安徽</td>
+<td>61.334</td>
+<td>61.334</td>
+<td>0.000</td>
+<td>4</td>
+<td>4</td>
+<td>是</td>
+</tr>
+<tr>
+<td>江西</td>
+<td>57.816</td>
+<td>57.816</td>
+<td>0.000</td>
+<td>5</td>
+<td>5</td>
+<td>是</td>
+</tr>
+<tr>
+<td>山西</td>
+<td>56.578</td>
+<td>56.577</td>
+<td>0.001</td>
+<td>6</td>
+<td>6</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>最大偏差 <strong>0.00069</strong>（源于论文表 8 只保留 3 位小数）</p>
+<h3 id="复现比对表-5topsis-对照结果4.1.6">复现比对表 5：TOPSIS
+对照结果（4.1.6）</h3>
+<table>
+<thead>
+<tr>
+<th>省份</th>
+<th>论文 d⁺</th>
+<th>程序 d⁺</th>
+<th>论文 d⁻</th>
+<th>程序 d⁻</th>
+<th>论文 c</th>
+<th>程序 c</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>山西</td>
+<td>17.882</td>
+<td>17.882</td>
+<td>0.029</td>
+<td>0.029</td>
+<td>0.002</td>
+<td>0.002</td>
+</tr>
+<tr>
+<td>安徽</td>
+<td>13.310</td>
+<td>13.310</td>
+<td>4.585</td>
+<td>4.585</td>
+<td>0.256</td>
+<td>0.256</td>
+</tr>
+<tr>
+<td>江西</td>
+<td>16.089</td>
+<td>16.089</td>
+<td>1.842</td>
+<td>1.842</td>
+<td>0.103</td>
+<td>0.103</td>
+</tr>
+<tr>
+<td>河南</td>
+<td>3.660</td>
+<td>3.660</td>
+<td>14.285</td>
+<td>14.285</td>
+<td>0.796</td>
+<td>0.796</td>
+</tr>
+<tr>
+<td>湖北</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>17.884</td>
+<td>17.884</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>湖南</td>
+<td>6.621</td>
+<td>6.621</td>
+<td>11.266</td>
+<td>11.266</td>
+<td>0.630</td>
+<td>0.630</td>
+</tr>
+</tbody>
+</table>
+<p>最大偏差 <strong>0.00048</strong></p>
+<h3 id="复现比对表-6表-5-三种-towa-算子排序西部-12-省市">复现比对表
+6：表 5 三种 TOWA 算子排序（西部 12 省市）</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>情形</th>
+<th>论文排序</th>
+<th>程序排序</th>
+<th>是否一致</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原 TOWA（仅时间偏好）</td>
+<td>陕西&gt;重庆&gt;新疆&gt;内蒙古&gt;四川&gt;宁夏&gt;广西&gt;云南&gt;甘肃&gt;青海&gt;贵州&gt;西藏</td>
+<td>完全相同</td>
+<td>是</td>
+</tr>
+<tr>
+<td>仅时序趋优偏好</td>
+<td>新疆&gt;陕西&gt;重庆&gt;四川&gt;广西&gt;内蒙古&gt;云南&gt;宁夏&gt;甘肃&gt;青海&gt;贵州&gt;西藏</td>
+<td>完全相同</td>
+<td>是</td>
+</tr>
+<tr>
+<td>融合时间偏好与趋优偏好</td>
+<td>陕西&gt;新疆&gt;重庆&gt;内蒙古&gt;四川&gt;广西&gt;宁夏&gt;云南&gt;甘肃&gt;青海&gt;贵州&gt;西藏</td>
+<td>完全相同</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>12 个对象的评价值最大偏差 <strong>0.00141</strong>。三种情形下 12
+个省市的排序<strong>全部逐位吻合</strong>。</p>
+<hr />
+<h2 id="十复现结论与能力边界">十、复现结论与能力边界</h2>
+<blockquote>
+<p><strong>方法链条可复现，前置的熵值法权重不可复现。</strong></p>
+</blockquote>
+<ul>
+<li>从"静态综合评价值"往下：<strong>9 组检验全部通过，最大偏差 &lt;
+0.0015</strong>；</li>
+<li>从"原始统计数据"往上：因论文未给出标准化公式，<strong>这一步无法核验</strong>，需要使用者自行选择口径。</li>
+</ul>
+<p>复现展示可结合本次生成的 Python 验证脚本 <code>repro_verify.py</code>
+一起使用，脚本内含全部数据、算法与逐位比对逻辑，可直接运行。</p>
+<p>从方法理解上看，这篇文章最值得把握的不是复杂公式本身，而是下面这条主线：</p>
+<blockquote>
+<p><strong>先客观测算出系统各时期的"趋优程度"，再让管理者的时序趋优偏好通过时间权向量体现出来，最后在统一权重下做集结排序。</strong></p>
+</blockquote>
+<p>这也是它相比传统 TOWA 算子更有推广价值的地方。</p>
+<hr />
+<h2 id="十一这套方法适合谁用">十一、这套方法，适合谁用？</h2>
+<p>如果你符合下面任意一条，这个模型就值得你花时间：</p>
+<ul>
+<li>✅
+手上有<strong>多年度面板数据</strong>，一直在纠结时期权重怎么定才站得住；</li>
+<li>✅ 需要向<strong>评审专家 / 甲方 /
+上级</strong>解释"为什么这么加权"；</li>
+<li>✅
+想知道<strong>某项政策或改革在哪一年最见效</strong>，而不只是排个名次；</li>
+<li>✅ 评价阶段很少（只有 3~5 期），怕方法分辨不出差异；</li>
+<li>✅
+想在自己的小论文里用一个<strong>不烂大街、又有正式出处</strong>的方法；</li>
+<li>✅ 已经有思路和数据集，<strong>只差一套能跑通的代码</strong>。</li>
+</ul>
+<h3 id="你可以这样开始">你可以这样开始</h3>
+<table>
+<colgroup>
+<col style="width: 66%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已经算好了静态评价值矩阵</td>
+<td>直接把数据换成你的，跑趋优度 →
+排序，<strong>当天就能出结果</strong></td>
+</tr>
+<tr>
+<td>只有原始指标数据</td>
+<td>我这边可以把前置的标准化与赋权一并做掉，交付完整链路</td>
+</tr>
+<tr>
+<td>不确定这个方法适不适合你的选题</td>
+<td>把研究场景和数据形态说一下，我帮你判断可行性</td>
+</tr>
+<tr>
+<td>想在此基础上改造（换趋优测算方式、加群组评价、做模糊数扩展）</td>
+<td>论文第 5 章正好列了这些扩展方向，可以一起讨论</td>
+</tr>
+</tbody>
+</table>
+<p><strong>说明</strong>：为了让复现结论可靠，上面把"熵值法权重无法核验"这一点也照实写了。这不是缺陷，恰恰说明一件事——<strong>方法链条本身站得住，而前置的标准化口径需要按你的数据实际情况来定，这部分我可以在交付时一并处理掉。</strong></p>
+<hr />
+<p>需要这套方法的 <strong>Python
+完整代码</strong>，或想让我用你的数据跑一遍看看效果，请联系微信
+<strong>canglang12002 任公子</strong></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://gongju128.github.io">任公子</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://gongju128.github.io/2026/09/14/%E5%85%B7%E6%9C%89%E8%B6%8B%E4%BC%98%E7%89%B9%E5%BE%81%E7%9A%84%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%96%B9%E6%B3%95%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/">http://gongju128.github.io/2026/09/14/%E5%85%B7%E6%9C%89%E8%B6%8B%E4%BC%98%E7%89%B9%E5%BE%81%E7%9A%84%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%96%B9%E6%B3%95%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="http://gongju128.github.io" target="_blank">工具视界</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0/">模型复现</a><a class="post-meta__tags" href="/tags/%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7/">动态综合评价</a><a class="post-meta__tags" href="/tags/TOWA%E7%AE%97%E5%AD%90/">TOWA算子</a><a class="post-meta__tags" href="/tags/%E8%B6%8B%E4%BC%98%E5%BA%A6/">趋优度</a><a class="post-meta__tags" href="/tags/%E7%81%B0%E8%89%B2%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90/">灰色关联分析</a></div><div class="post_share"><div class="social-share" data-image="/img/zhuang.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/09/02/%E8%B4%9F%E6%95%B0%E6%8D%AE%E9%80%86DEA-R%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：负数据下的逆DEA-R模型（Inverse ratio-based DEA for negative data）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">DEA模型复现介绍：负数据下的逆DEA-R模型（Inverse ratio-based DEA for negative data）</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/03/26/%E7%BA%B5%E6%A8%AA%E5%90%91%E6%8B%89%E5%BC%80%E6%A1%A3%E6%AC%A1%E6%B3%95%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="动态综合评价模型复现介绍：为什么‘纵横向拉开档次法’更适合做连续年份评价？"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-26</div><div class="title">动态综合评价模型复现介绍：为什么‘纵横向拉开档次法’更适合做连续年份评价？</div></div></a></div><div><a href="/2026/03/13/B2_DEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_next%E5%8D%9A%E5%AE%A2%E7%89%88/" title="DEA模型复现介绍：部分集中化资源配置模型（Partial Centralization DEA）"><img class="cover" src="https://github.com/cmyf122/picx-images-hosting/raw/master/image.6m4gfmxddh.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-13</div><div class="title">DEA模型复现介绍：部分集中化资源配置模型（Partial Centralization DEA）</div></div></a></div><div><a href="/2026/03/15/C2_DEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_next%E5%8D%9A%E5%AE%A2%E7%89%88/" title="DEA模型复现介绍：共享权重逆向 DEA 合并分析模型（CSW-Inverse DEA）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-15</div><div class="title">DEA模型复现介绍：共享权重逆向 DEA 合并分析模型（CSW-Inverse DEA）</div></div></a></div><div><a href="/2026/03/22/F1%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：NEEFDEA with bargaining-based selection 固定总和产出效率评价模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-22</div><div class="title">DEA模型复现介绍：NEEFDEA with bargaining-based selection 固定总和产出效率评价模型</div></div></a></div><div><a href="/2026/03/25/G1%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：随机双层DEA如何同时做好资源配置、目标设定与效率管理？"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-25</div><div class="title">DEA模型复现介绍：随机双层DEA如何同时做好资源配置、目标设定与效率管理？</div></div></a></div><div><a href="/2026/08/23/HHFS_ORESTE_GRA_DEMATEL%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="多源异构模糊决策模型复现介绍：HHFS-ORESTE + GRA-DEMATEL 低碳供应链合作伙伴选择"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-23</div><div class="title">多源异构模糊决策模型复现介绍：HHFS-ORESTE + GRA-DEMATEL 低碳供应链合作伙伴选择</div></div></a></div></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/zhuang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">任公子</div><div class="author-info__description">经济、金融领域模型的实现工具及代码。<br>微信: canglang12002</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">108</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">177</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">19</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="http://www.gongju128.cn/"><i class="fab fa-github"></i><span>欢迎访问!</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">大家有什么问题或者建议，欢迎联系我们!</div></div><div class="card-widget user-map"><div class="item-headline"><i class="fas fa-qrcode"></i><span>公众号--工具视界</span></div><div class="item-content"><img src="/img/gong.jpg" alt="公众号二维码"></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D%E5%85%B7%E6%9C%89%E8%B6%8B%E4%BC%98%E7%89%B9%E5%BE%81%E7%9A%84%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%96%B9%E6%B3%95"><span class="toc-number">1.</span> <span class="toc-text">动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E8%AE%BA%E6%96%87%E5%9F%BA%E6%9C%AC%E4%BF%A1%E6%81%AF"><span class="toc-number">1.1.</span> <span class="toc-text">一、论文基本信息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E8%BF%99%E7%AF%87%E6%96%87%E7%AB%A0%E8%A7%A3%E5%86%B3%E4%BA%86%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98"><span class="toc-number">1.2.</span> <span class="toc-text">二、这篇文章解决了什么问题？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BC%A0%E7%BB%9F-towa-%E7%AE%97%E5%AD%90%E7%9A%84%E7%9B%B2%E5%8C%BA"><span class="toc-number">1.2.1.</span> <span class="toc-text">传统 TOWA 算子的盲区</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E8%B6%8B%E4%BC%98"><span class="toc-number">1.2.2.</span> <span class="toc-text">什么是&quot;趋优&quot;？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8A%8A%E5%81%8F%E5%A5%BD%E8%A3%85%E8%BF%9B%E6%9D%83%E9%87%8D%E9%87%8C"><span class="toc-number">1.2.3.</span> <span class="toc-text">把偏好装进权重里</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%A0%B8%E5%BF%83%E7%BB%93%E6%9E%84"><span class="toc-number">1.3.</span> <span class="toc-text">三、模型的核心结构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%E4%B8%80%E6%AC%A1%E5%8A%A0%E6%9D%83-%E5%BE%97%E5%88%B0%E9%9D%99%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E5%80%BC%E7%9F%A9%E9%98%B5"><span class="toc-number">1.3.1.</span> <span class="toc-text">第一步：一次加权 ——
+得到静态综合评价值矩阵</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%E5%AE%9A%E5%8F%82%E7%85%A7%E7%B3%BB-%E6%9E%84%E9%80%A0%E6%9C%80%E4%BC%98%E6%97%B6%E5%BA%8F%E6%95%B0%E6%8D%AE"><span class="toc-number">1.3.2.</span> <span class="toc-text">第二步：定参照系 ——
+构造最优时序数据</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%E7%AE%97%E8%B6%8B%E4%BC%98%E5%BA%A6-%E6%94%B9%E8%BF%9B%E7%9A%84%E7%81%B0%E8%89%B2%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90"><span class="toc-number">1.3.3.</span> <span class="toc-text">第三步：算趋优度 ——
+改进的灰色关联分析</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%E5%AE%9A%E6%97%B6%E9%97%B4%E6%9D%83%E5%90%91%E9%87%8F-%E4%B8%89%E5%A5%97%E6%9D%83%E9%87%8D"><span class="toc-number">1.3.4.</span> <span class="toc-text">第四步：定时间权向量 ——
+三套权重</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%94%E6%AD%A5%E4%BA%8C%E6%AC%A1%E9%9B%86%E7%BB%93-%E5%BE%97%E5%88%B0%E6%9C%80%E7%BB%88%E8%AF%84%E4%BB%B7%E5%80%BC"><span class="toc-number">1.3.5.</span> <span class="toc-text">第五步：二次集结 ——
+得到最终评价值</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E5%A6%82%E6%9E%9C%E4%BD%A0%E6%AD%A3%E5%9C%A8%E5%81%9A%E5%8A%A8%E6%80%81%E8%AF%84%E4%BB%B7%E5%A4%A7%E6%A6%82%E7%8E%87%E5%8D%A1%E5%9C%A8%E8%BF%99%E4%B8%89%E4%B8%AA%E5%9C%B0%E6%96%B9"><span class="toc-number">1.4.</span> <span class="toc-text">四、如果你正在做动态评价，大概率卡在这三个地方</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%97%9B%E7%82%B9%E4%B8%80%E6%97%B6%E6%9C%9F%E6%9D%83%E9%87%8D%E9%9D%A0%E6%8B%8D%E7%BB%93%E6%9E%9C%E4%B8%80%E6%94%B9%E6%9D%83%E9%87%8D%E5%B0%B1%E7%BF%BB%E7%9B%98"><span class="toc-number">1.4.1.</span> <span class="toc-text">痛点一：时期权重靠&quot;拍&quot;，结果一改权重就翻盘</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%97%9B%E7%82%B9%E4%BA%8C%E5%8F%AA%E8%83%BD%E6%8E%92%E5%87%BA%E8%B0%81%E7%AC%AC%E4%B8%80%E8%B0%81%E7%AC%AC%E4%BA%8C%E8%AF%B4%E4%B8%8D%E5%87%BA%E5%93%AA%E4%B8%80%E5%B9%B4%E6%9C%80%E5%A5%BD"><span class="toc-number">1.4.2.</span> <span class="toc-text">痛点二：只能排出&quot;谁第一谁第二&quot;，说不出&quot;哪一年最好&quot;</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%97%9B%E7%82%B9%E4%B8%89%E8%AF%84%E4%BB%B7%E9%98%B6%E6%AE%B5%E5%A4%AA%E5%B0%91%E6%97%B6%E4%B8%80%E8%88%AC%E6%96%B9%E6%B3%95%E5%88%86%E8%BE%A8%E4%B8%8D%E5%87%BA%E5%B7%AE%E5%BC%82"><span class="toc-number">1.4.3.</span> <span class="toc-text">痛点三：评价阶段太少时，一般方法分辨不出差异</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E8%BF%99%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%9B%B8%E6%AF%94%E5%B7%B2%E6%9C%89%E6%96%B9%E6%B3%95%E5%A5%BD%E5%9C%A8%E5%93%AA"><span class="toc-number">1.5.</span> <span class="toc-text">五、这个模型相比已有方法好在哪？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9D%83%E9%87%8D%E4%BB%8E%E4%B8%BB%E8%A7%82%E8%AE%BE%E5%AE%9A%E5%8F%98%E6%88%90%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8"><span class="toc-number">1.5.1.</span> <span class="toc-text">1.
+权重从&quot;主观设定&quot;变成&quot;数据驱动&quot;</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BE%93%E5%87%BA%E4%B8%8D%E6%AD%A2%E6%8E%92%E5%BA%8F%E8%BF%98%E6%9C%89%E4%B8%80%E4%BB%BD%E8%BF%87%E7%A8%8B%E8%AF%8A%E6%96%AD"><span class="toc-number">1.5.2.</span> <span class="toc-text">2.
+输出不止排序，还有一份&quot;过程诊断&quot;</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%81%8F%E5%A5%BD%E6%9E%81%E6%80%A7%E5%8F%AF%E8%B0%83%E9%80%82%E7%94%A8%E9%9D%A2%E6%9B%B4%E5%AE%BD"><span class="toc-number">1.5.3.</span> <span class="toc-text">3. 偏好极性可调，适用面更宽</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%9B%E7%B1%BB%E6%96%B9%E6%B3%95%E6%A8%AA%E5%90%91%E5%AF%B9%E7%85%A7"><span class="toc-number">1.5.4.</span> <span class="toc-text">四类方法横向对照</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E8%BF%99%E4%BA%9B%E5%9C%BA%E6%99%AF%E6%AD%A3%E5%A5%BD%E7%94%A8%E5%BE%97%E4%B8%8A"><span class="toc-number">1.6.</span> <span class="toc-text">六、这些场景，正好用得上</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E8%BF%99%E6%AC%A1%E5%A4%8D%E7%8E%B0%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">1.7.</span> <span class="toc-text">七、这次复现做了什么？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%82%A3%E4%B9%88%E8%BF%99%E6%AC%A1%E5%A4%8D%E7%8E%B0%E5%88%B0%E5%BA%95%E8%83%BD%E7%BB%99%E4%BD%A0%E4%BB%80%E4%B9%88"><span class="toc-number">1.7.1.</span> <span class="toc-text">那么，这次复现到底能给你什么？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E5%A4%8D%E7%8E%B0%E8%B8%A9%E5%9D%91%E8%AE%B0%E5%BD%95%E8%BF%99%E9%83%A8%E5%88%86%E5%8F%AF%E8%83%BD%E6%9C%80%E5%80%BC%E9%92%B1"><span class="toc-number">1.8.</span> <span class="toc-text">八、复现踩坑记录（这部分可能最值钱）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-1%E9%99%84%E5%BD%95-1-%E4%BB%A3%E7%A0%81%E7%9A%84%E6%B3%A8%E9%87%8A%E6%8A%8A%E6%95%B0%E6%8D%AE%E6%96%B9%E5%90%91%E5%86%99%E5%8F%8D%E4%BA%86"><span class="toc-number">1.8.1.</span> <span class="toc-text">坑 1：附录 1
+代码的注释，把数据方向写反了</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-2%E8%AE%BA%E6%96%87%E9%87%8C%E6%9C%89%E4%B8%80%E5%A4%84%E7%96%91%E4%BC%BC%E6%8E%92%E7%89%88%E5%A4%8D%E5%88%B6%E9%94%99%E8%AF%AF"><span class="toc-number">1.8.2.</span> <span class="toc-text">坑
+2：论文里有一处疑似排版复制错误</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-3%E9%99%84%E5%BD%95-2-%E7%9A%84-fmincon-%E8%B0%83%E7%94%A8%E8%B7%91%E4%B8%8D%E8%B5%B7%E6%9D%A5"><span class="toc-number">1.8.3.</span> <span class="toc-text">坑 3：附录 2 的 fmincon
+调用跑不起来</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-4%E5%B0%B1%E7%AE%97%E6%94%B9%E5%AF%B9%E4%BA%86%E5%8D%95%E8%B5%B7%E7%82%B9%E6%B1%82%E8%A7%A3%E4%B9%9F%E4%BC%9A%E5%A4%B1%E8%B4%A5"><span class="toc-number">1.8.4.</span> <span class="toc-text">坑
+4：就算改对了，单起点求解也会失败</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-5%E6%AD%A3%E6%96%87%E5%85%AC%E5%BC%8F-17-%E7%9A%84%E6%9D%83%E9%87%8D%E8%A2%AB%E5%B9%B3%E6%96%B9%E4%BA%86"><span class="toc-number">1.8.5.</span> <span class="toc-text">坑 5：正文公式 (17)
+的权重被平方了</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-6%E7%86%B5%E5%80%BC%E6%B3%95%E6%9D%83%E9%87%8D%E8%BF%99%E4%B8%80%E6%AD%A5%E5%A4%8D%E7%8E%B0%E4%B8%8D%E4%BA%86"><span class="toc-number">1.8.6.</span> <span class="toc-text">坑
+6：熵值法权重这一步复现不了</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E5%A4%8D%E7%8E%B0%E6%AF%94%E5%AF%B9%E7%BB%93%E6%9E%9C"><span class="toc-number">1.9.</span> <span class="toc-text">九、复现比对结果</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%8D%E7%8E%B0%E6%AF%94%E5%AF%B9%E8%A1%A8-1%E8%B6%8B%E4%BC%98%E5%BA%A6-r%E7%AC%AC-3-%E7%AB%A0%E5%BA%94%E7%94%A8%E4%BE%8B-%E8%A5%BF%E9%83%A8-12-%E7%9C%81%E5%B8%82"><span class="toc-number">1.9.1.</span> <span class="toc-text">复现比对表
+1：趋优度 r（第 3 章应用例 · 西部 12 省市）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%8D%E7%8E%B0%E6%AF%94%E5%AF%B9%E8%A1%A8-2%E8%B6%8B%E4%BC%98%E5%BA%A6-r4.1-%E8%8A%82%E5%BA%94%E7%94%A8-%E4%B8%AD%E9%83%A8%E5%85%AD%E7%9C%81"><span class="toc-number">1.9.2.</span> <span class="toc-text">复现比对表 2：趋优度
+r（4.1 节应用 · 中部六省）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%8D%E7%8E%B0%E6%AF%94%E5%AF%B9%E8%A1%A8-3%E6%97%B6%E9%97%B4%E6%9D%83%E5%90%91%E9%87%8F%E4%B8%8E%E6%9C%80%E7%BB%88%E8%AF%84%E4%BB%B7%E5%80%BC"><span class="toc-number">1.9.3.</span> <span class="toc-text">复现比对表
+3：时间权向量与最终评价值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%8D%E7%8E%B0%E6%AF%94%E5%AF%B9%E8%A1%A8-4%E6%9C%80%E7%BB%88%E5%8A%A8%E6%80%81%E8%AF%84%E4%BB%B7%E5%80%BC%E4%B8%8E%E6%8E%92%E5%BA%8F%E4%B8%AD%E9%83%A8%E5%85%AD%E7%9C%81"><span class="toc-number">1.9.4.</span> <span class="toc-text">复现比对表
+4：最终动态评价值与排序（中部六省）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%8D%E7%8E%B0%E6%AF%94%E5%AF%B9%E8%A1%A8-5topsis-%E5%AF%B9%E7%85%A7%E7%BB%93%E6%9E%9C4.1.6"><span class="toc-number">1.9.5.</span> <span class="toc-text">复现比对表 5：TOPSIS
+对照结果（4.1.6）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%8D%E7%8E%B0%E6%AF%94%E5%AF%B9%E8%A1%A8-6%E8%A1%A8-5-%E4%B8%89%E7%A7%8D-towa-%E7%AE%97%E5%AD%90%E6%8E%92%E5%BA%8F%E8%A5%BF%E9%83%A8-12-%E7%9C%81%E5%B8%82"><span class="toc-number">1.9.6.</span> <span class="toc-text">复现比对表
+6：表 5 三种 TOWA 算子排序（西部 12 省市）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E5%A4%8D%E7%8E%B0%E7%BB%93%E8%AE%BA%E4%B8%8E%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C"><span class="toc-number">1.10.</span> <span class="toc-text">十、复现结论与能力边界</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E8%BF%99%E5%A5%97%E6%96%B9%E6%B3%95%E9%80%82%E5%90%88%E8%B0%81%E7%94%A8"><span class="toc-number">1.11.</span> <span class="toc-text">十一、这套方法，适合谁用？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%A0%E5%8F%AF%E4%BB%A5%E8%BF%99%E6%A0%B7%E5%BC%80%E5%A7%8B"><span class="toc-number">1.11.1.</span> <span class="toc-text">你可以这样开始</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/14/%E5%85%B7%E6%9C%89%E8%B6%8B%E4%BC%98%E7%89%B9%E5%BE%81%E7%9A%84%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%96%B9%E6%B3%95%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法">动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法</a><time datetime="2026-09-14T00:00:00.000Z" title="发表于 2026-09-14 08:00:00">2026-09-14</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/02/%E8%B4%9F%E6%95%B0%E6%8D%AE%E9%80%86DEA-R%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：负数据下的逆DEA-R模型（Inverse ratio-based DEA for negative data）">DEA模型复现介绍：负数据下的逆DEA-R模型（Inverse ratio-based DEA for negative data）</a><time datetime="2026-09-02T00:00:00.000Z" title="发表于 2026-09-02 08:00:00">2026-09-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/25/Shannon%E7%86%B5DEA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D/" title="DEA模型复现介绍：Shannon 熵提高DEA判别力综合效率评价模型">DEA模型复现介绍：Shannon 熵提高DEA判别力综合效率评价模型</a><time datetime="2026-08-25T00:00:00.000Z" title="发表于 2026-08-25 08:00:00">2026-08-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/24/ACDEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0/" title="指标太多，DEA还怎么用？一种能自动‘挑变量’的进攻型方法">指标太多，DEA还怎么用？一种能自动‘挑变量’的进攻型方法</a><time datetime="2026-08-24T00:00:00.000Z" title="发表于 2026-08-24 08:00:00">2026-08-24</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/23/HHFS_ORESTE_GRA_DEMATEL%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="多源异构模糊决策模型复现介绍：HHFS-ORESTE + GRA-DEMATEL 低碳供应链合作伙伴选择">多源异构模糊决策模型复现介绍：HHFS-ORESTE + GRA-DEMATEL 低碳供应链合作伙伴选择</a><time datetime="2026-08-23T00:00:00.000Z" title="发表于 2026-08-23 08:00:00">2026-08-23</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div id="ft"><div class="ft-item-1"><div class="t-top"><div class="t-t-l"><p class="ft-t t-l-t">联系方式</p><div class="bg-ad"><div class="contact-info"><div class="contact-item">公众号: 工具视界</div><div class="contact-item">邮箱: 1503329642@qq.com</div><div class="contact-item">微信: canglang12002</div></div></div></div><div class="t-t-r"></div></div></div><div class="ft-item-2"></div></div><div class="copyright">&copy;2020 - 2026  <i id="heartbeat" class="fa fas fa-heartbeat"></i> 任公子</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, '']
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script><script>(()=>{
+  const getGiscusTheme = theme => {
+    return theme === 'dark' ? 'dark' : 'light'
+  }
+
+  const loadGiscus = () => {
+    const config = Object.assign({
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'gongju128/gongju128.github.io',
+      'data-repo-id': 'R_kgDOLZkzyw',
+      'data-category-id': 'DIC_kwDOLZkzy84Cdncw',
+      'data-mapping': 'pathname',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true
+    },{"mapping":"https://gongju128.github.io","reactions-enabled":1,"input-position":"end"})
+
+    const ele = document.createElement('script')
+    for (let key in config) {
+      ele.setAttribute(key, config[key])
+    }
+    document.getElementById('giscus-wrap').appendChild(ele)
+  }
+
+  const changeGiscusTheme = theme => {
+    const sendMessage = message => {
+      const iframe = document.querySelector('iframe.giscus-frame')
+      if (!iframe) return
+      iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+    }
+
+    sendMessage({
+      setConfig: {
+        theme: getGiscusTheme(theme)
+      }
+    });
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment= loadGiscus
+  }
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
