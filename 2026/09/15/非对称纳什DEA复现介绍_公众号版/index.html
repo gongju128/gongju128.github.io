@@ -1,0 +1,1054 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型（固定成本 + 可变成本） | 工具视界</title><meta name="author" content="任公子"><meta name="copyright" content="任公子"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="文献复现介绍：非对称纳什讨价还价 DEA 成本分摊的三个递进模型，含核心公式、Julia + JuMP 复现结果，以及对论文两处数值问题的定位与修正方案。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型（固定成本 + 可变成本）">
+<meta property="og:url" content="http://gongju128.github.io/2026/09/15/%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80DEA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/index.html">
+<meta property="og:site_name" content="工具视界">
+<meta property="og:description" content="文献复现介绍：非对称纳什讨价还价 DEA 成本分摊的三个递进模型，含核心公式、Julia + JuMP 复现结果，以及对论文两处数值问题的定位与修正方案。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://gongju128.github.io/img/zhuang.png">
+<meta property="article:published_time" content="2026-09-15T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-09-15T04:11:30.660Z">
+<meta property="article:author" content="任公子">
+<meta property="article:tag" content="DEA">
+<meta property="article:tag" content="模型复现">
+<meta property="article:tag" content="成本分摊">
+<meta property="article:tag" content="非对称纳什讨价还价">
+<meta property="article:tag" content="核心">
+<meta property="article:tag" content="合作博弈">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://gongju128.github.io/img/zhuang.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://gongju128.github.io/2026/09/15/%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80DEA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型（固定成本 + 可变成本）',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-09-15 12:11:30'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/zhuang.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">109</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">181</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">19</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="工具视界"><span class="site-name">工具视界</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型（固定成本 + 可变成本）</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-09-15T00:00:00.000Z" title="发表于 2026-09-15 08:00:00">2026-09-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-09-15T04:11:30.660Z" title="更新于 2026-09-15 12:11:30">2026-09-15</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/DEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0/">DEA模型复现</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型（固定成本 + 可变成本）"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="post-content" id="article-container"><h1
+id="dea模型复现介绍非对称纳什-核心讨价还价成本分摊三模型">DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型</h1>
+<h2 id="一论文基本信息">一、论文基本信息</h2>
+<p><strong>论文题目：</strong>
+<em>基于非对称纳什合作博弈理论的DEA成本分摊研究</em>（Cost allocation
+method using asymmetrical Nash bargaining DEA game）
+<strong>作者：</strong> 王青筠（导师：孟凡永 教授）
+<strong>单位：</strong> 中南大学 管理科学与工程 <strong>年份：</strong>
+2024 年 5 月（硕士学位论文，71 页，2 图 18 表 83 篇参考文献）
+<strong>同题英文期刊版：</strong> <em>Fixed cost allocation using
+asymmetrical core-Nash bargaining DEA game</em>, Journal of the
+Operational Research Society, 2023/2024</p>
+<p>这篇论文做的是成本分摊里一个非常经典、又非常容易被做浅的问题：</p>
+<blockquote>
+<p>一组同质的决策单元（DMU）共同使用一个平台、共享一套资源时，产生的共同成本应该怎么分，才能让所有人都愿意继续合作？</p>
+</blockquote>
+<p>它给出的答案是：<strong>把 DEA
+的效率评价能力，和合作博弈的分配理论缝在一起</strong>——用 DEA
+客观测算"谁承担得起多少"，用<strong>非对称纳什讨价还价</strong>决定"谁该分多少"，再用<strong>核心（Core）</strong>保证"这个方案没人想反悔"。</p>
+<hr />
+<h2
+id="二这篇论文为什么要做三套模型">二、这篇论文为什么要做三套模型？</h2>
+<p>成本分摊的痛点，论文概括为一个词：<strong>"自私困境"（self-interest
+dilemma）</strong>。</p>
+<p>传统 DEA 的特点是完全独立决策：每个 DMU 只优化自己。于是当每个 DMU
+都试图少分摊一点时，总成本无法被完整分配，中央决策者的目标落空。</p>
+<p>论文的解决路径是一条<strong>递进的三级台阶</strong>：</p>
+<ol type="1">
+<li><strong>模型一（第 3
+章）</strong>：先解决"公平"——引入<strong>不满意度</strong>与<strong>非对称议价能力</strong>，让分配结果唯一且可解释；</li>
+<li><strong>模型二（第 4
+章）</strong>：再解决"稳定"——只有公平还不够，还要保证<strong>大联盟不会分裂</strong>，于是构造<strong>具有非空核心</strong>的联盟合作博弈；</li>
+<li><strong>模型三（第 5
+章）</strong>：最后解决"现实"——很多情况下成本不是固定的，DMU
+合作后成本会<strong>下降</strong>，这时该怎么分？</li>
+</ol>
+<p>三套模型共享同一条主线：</p>
+<blockquote>
+<p><strong>用 DEA
+算出客观边界，用非对称纳什讨价还价选出唯一公平解，用核心锁住联盟稳定性。</strong></p>
+</blockquote>
+<hr />
+<h2 id="三三个模型的核心公式">三、三个模型的核心公式</h2>
+<p>这一部分是整篇论文的技术骨架。如果你只想要"一眼看懂它在干什么"，看这三个公式就够了。</p>
+<h3 id="模型一基于不满意度的非对称纳什讨价还价-dea-固定成本分摊">3.1
+模型一：基于不满意度的非对称纳什讨价还价 DEA 固定成本分摊</h3>
+<p><strong>第一步，先给每个 DMU 定出"能承受的区间"。</strong>
+论文从效率最大化视角，求解每个 DMU 分摊成本的上下界：</p>
+<p><span class="math display">\[
+\begin{aligned}
+\max\Big/\min\;\; &amp; R_d \\
+\text{s.t.}\;\; &amp;
+R_j=\sum_{r=1}^{q}u_ry_{rj}-\sum_{i=1}^{m}v_ix_{ij},\quad j=1,\dots,n\\
+&amp; \sum_{j=1}^{n}R_j=R\\
+&amp; v_i\ge 0,\;\; u_r\ge 0,\;\; R_j\ge 0
+\end{aligned}
+\]</span></p>
+<p>其中 <span class="math inline">\(R\)</span>
+是待分摊的固定成本总额，<span class="math inline">\(u_r\)</span>、<span
+class="math inline">\(v_i\)</span> 是对所有 DMU
+共同的产出/投入权重。解出上界 <span
+class="math inline">\(\overline{R}_j\)</span> 与下界 <span
+class="math inline">\(\underline{R}_j\)</span>
+后，<strong>不满意度</strong>定义为：</p>
+<p><span class="math display">\[
+\rho_j=\frac{R_j-\underline{R}_j}{\overline{R}_j-\underline{R}_j},\qquad
+j=1,\dots,n
+\]</span></p>
+<p>这个定义很巧：它把每个 DMU
+分摊到的成本，映射成它在"最理想"与"最不愿接受"之间的相对位置，取值恰好落在
+<span class="math inline">\([0,1]\)</span>。</p>
+<p><strong>第二步，用交叉效率定义议价能力。</strong>
+论文没有人为预设权重，而是用<strong>仁慈型交叉效率</strong>中的自评效率
+<span class="math inline">\(E_j^{*}\)</span> 与同行评价效率 <span
+class="math inline">\(E_j^{peer*}\)</span> 之差来刻画"这个 DMU
+有多容易被别人质疑"：</p>
+<p><span class="math display">\[
+\varphi_j=\frac{E_j^{*}-E_j^{peer*}}{\sum_{j=1}^{n}\left(E_j^{*}-E_j^{peer*}\right)},\qquad
+\sum_{j=1}^{n}\varphi_j=1
+\]</span></p>
+<p><strong>第三步，把两者放进非对称纳什讨价还价模型：</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+\max\;\; &amp;
+\prod_{j=1}^{n}\left(\frac{R_j-\underline{R}_j}{\overline{R}_j-\underline{R}_j}\right)^{\varphi_j}
+\\
+\text{s.t.}\;\; &amp;
+R_j=\sum_{r=1}^{q}u_ry_{rj}-\sum_{i=1}^{m}v_ix_{ij},\quad j=1,\dots,n\\
+&amp; \sum_{j=1}^{n}R_j=R,\qquad v_i\ge 0,\;\; u_r\ge 0
+\end{aligned}
+\]</span></p>
+<p>论文 <strong>定理 3-1</strong>
+证明：取对数后目标函数是严格凸规划，因此该模型<strong>存在全局唯一最优解</strong>。</p>
+<blockquote>
+<p>这一步是全文的"方法论心脏"：<strong>指数 <span
+class="math inline">\(\varphi_j\)</span> 让议价能力强的 DMU
+承担更多成本</strong>，而乘积形式保证所有 DMU 的不满意度被"均衡化"。</p>
+</blockquote>
+<hr />
+<h3 id="模型二核心-非对称纳什讨价还价-dea-固定成本分摊">3.2
+模型二：核心-非对称纳什讨价还价 DEA 固定成本分摊</h3>
+<p>模型一保证了公平与唯一，但它只强调<strong>个体理性</strong>与<strong>帕累托有效</strong>——<strong>不保证大联盟的稳定</strong>。</p>
+<p>论文的补救方式很漂亮：<strong>构造一个具有非空核心的合作博弈</strong>。</p>
+<p><strong>先定义议价能力（这一章升级为双因素）：</strong></p>
+<p><span class="math display">\[
+\varphi_j=\lambda P_j+(1-\lambda)Q_j
+\]</span></p>
+<p>其中 <span class="math inline">\(Q_j\)</span>
+是标准化后的自评-他评差距，<span class="math inline">\(P_j\)</span>
+是<strong>运营规模</strong>：</p>
+<p><span class="math display">\[
+P_j=\sum_{i=1}^{m}\hat{x}_{ij}+\sum_{r=1}^{q}\hat{y}_{rj},\qquad
+\hat{x}_{ij}=\frac{x_{ij}}{\sum_{j=1}^{n}x_{ij}},\qquad
+\hat{y}_{rj}=\frac{y_{rj}}{\sum_{j=1}^{n}y_{rj}}
+\]</span></p>
+<p>论文取 <span
+class="math inline">\(\lambda=0.5\)</span>，即"规模"与"被质疑程度"等权。</p>
+<p><strong>再构造联盟成本上界 <span
+class="math inline">\(C(K)\)</span>：</strong> 对任意联盟 <span
+class="math inline">\(K\)</span>，在所有 DMU
+分摊后效率不降低的前提下，求该联盟能承担的最大成本：</p>
+<p><span class="math display">\[
+\begin{aligned}
+C(K):\;\;\max\;\; &amp; \sum_{j\in K}R_j \\
+\text{s.t.}\;\; &amp;
+\sum_{r=1}^{q}u_ry_{rj}-E_j^{*}\Big(\sum_{i=1}^{m}v_ix_{ij}+R_j\Big)\ge
+0,\quad \forall j\\
+&amp; \sum_{r=1}^{q}u_ry_{rj}-\sum_{i=1}^{m}v_ix_{ij}-R_j\le 0,\quad
+\forall j\\
+&amp; \sum_{r=1}^{q}u_r\sum_{j\in K}y_{rj}-\sum_{i=1}^{m}v_i\sum_{j\in
+K}x_{ij}-\sum_{j\in K}R_j=0\\
+&amp; \sum_{j=1}^{n}R_j=R
+\end{aligned}
+\]</span></p>
+<p><strong>特征函数（收益型博弈）：</strong></p>
+<p><span class="math display">\[
+v(K)=\sum_{j\in K}C_j-C(K)
+\]</span></p>
+<p>论文证明 <span class="math inline">\(v\)</span>
+具有<strong>超可加性</strong>、且是<strong>均衡博弈</strong>（定理 4-1 ~
+4-3），从而<strong>核心非空</strong>。最后把核心约束嵌进讨价还价模型：</p>
+<p><span class="math display">\[
+\begin{aligned}
+\max\;\; &amp;
+\prod_{j=1}^{n}\left(\frac{C_j-R_j}{R}\right)^{1/\varphi_j}\\
+\text{s.t.}\;\; &amp;
+\sum_{r=1}^{q}u_ry_{rj}-E_j^{*}\Big(\sum_{i=1}^{m}v_ix_{ij}+R_j\Big)\ge
+0,\quad\forall j\\
+&amp; \sum_{j\in K}R_j\le C(K),\qquad \forall K\in P(N)\setminus N\\
+&amp; \sum_{j=1}^{n}R_j=R,\qquad R_j\ge0
+\end{aligned}
+\]</span></p>
+<blockquote>
+<p>注意指数从 <span class="math inline">\(\varphi_j\)</span> 变成了
+<span
+class="math inline">\(1/\varphi_j\)</span>：因为效用从"成本型"<span
+class="math inline">\(R_j\)</span> 换成了"利润型"<span
+class="math inline">\(C_j-R_j\)</span>，议价能力的方向要做倒数处理（论文注释
+4-2 给出了完整的单调性证明）。</p>
+</blockquote>
+<p><strong>定理 4-5</strong> 同样证明了全局唯一最优解。</p>
+<hr />
+<h3 id="模型三核心-非对称纳什讨价还价-dea-可变成本分摊">3.3
+模型三：核心-非对称纳什讨价还价 DEA 可变成本分摊</h3>
+<p>现实里更常见的是：<strong>DMU
+通过合作共享信息、互相学习，成本会下降</strong>。这时"共同成本"本身是待测量的。</p>
+<p>论文先用 DEA 求出联盟 <span class="math inline">\(K\)</span>
+的<strong>理想（最低）成本</strong>：</p>
+<p><span class="math display">\[
+C(K)=\min\;\sum_{i=1}^{m}p_i\sum_{d\in K}x&#39;_{id}
+\quad\text{s.t.}\quad
+\sum_{j\in K}\lambda_jx_{ij}\le\sum_{d\in K}x&#39;_{id},\;\;
+\sum_{j\in K}\lambda_jy_{rj}\ge\sum_{d\in K}y_{rd}
+\]</span></p>
+<p>其中 <span class="math inline">\(p_i\)</span> 是投入单价，<span
+class="math inline">\(x&#39;_{id}\)</span>
+是合作后的理想投入（决策变量）。</p>
+<p><strong>成本效率（即议价能力）：</strong></p>
+<p><span class="math display">\[
+\varphi_j=\rho_j(N)=\frac{\sum_{i=1}^{m}p_ix&#39;^{N*}_{ij}}{\sum_{i=1}^{m}p_ix_{ij}}
+\]</span></p>
+<p><strong>成本型特征函数：</strong></p>
+<p><span class="math display">\[
+v(K)=\sum_{i=1}^{m}p_i\sum_{d\in K}x&#39;^{*}_{id}
+\]</span></p>
+<p>与第 4 章不同，这里是<strong>次可加</strong>的（定理
+5-2）——合作越充分，总成本越低。论文进一步证明其<strong>核心非空</strong>（定理
+5-3）。</p>
+<p><strong>最终分摊模型：</strong></p>
+<p><span class="math display">\[
+\max\;\prod_{j=1}^{n}\left(\frac{h_j-h_j^{l}}{h_j^{u}-h_j^{l}}\right)^{1/\varphi_j}
+\quad\text{s.t.}\quad
+\sum_{j\in K}h_j\le v(K),\;\;\forall K,\qquad
+\sum_{j\in N}h_j=v(N)
+\]</span></p>
+<p>其中 <span class="math inline">\(h_j^{l}\)</span>、<span
+class="math inline">\(h_j^{u}\)</span>
+由<strong>谈判破裂点模型</strong>给出，是每个 DMU
+能接受的成本下界与上界。</p>
+<hr />
+<h2 id="四三个模型的递进关系">四、三个模型的递进关系</h2>
+<p>把三套模型放在一起看，逻辑非常清晰：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>模型一（第3章）</th>
+<th>模型二（第4章）</th>
+<th>模型三（第5章）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分摊对象</strong></td>
+<td>固定成本</td>
+<td>固定成本</td>
+<td><strong>可变成本</strong></td>
+</tr>
+<tr>
+<td><strong>议价能力来源</strong></td>
+<td>交叉效率自评-他评差距</td>
+<td>差距 + <strong>运营规模</strong></td>
+<td><strong>成本效率</strong></td>
+</tr>
+<tr>
+<td><strong>效用</strong></td>
+<td>不满意度</td>
+<td>利润 <span class="math inline">\(C_j-R_j\)</span></td>
+<td>相对理想成本的改善</td>
+</tr>
+<tr>
+<td><strong>博弈类型</strong></td>
+<td>非对称纳什讨价还价</td>
+<td><strong>非对称纳什 + 核心</strong></td>
+<td><strong>非对称纳什 + 核心</strong></td>
+</tr>
+<tr>
+<td><strong>保证性质</strong></td>
+<td>唯一性、公平性</td>
+<td>唯一性、公平性、<strong>联盟稳定性</strong></td>
+<td>同左，且刻画<strong>合作降本</strong></td>
+</tr>
+<tr>
+<td><strong>理论支撑</strong></td>
+<td>定理 3-1</td>
+<td>定理 4-1 ~ 4-5</td>
+<td>定理 5-1 ~ 5-4</td>
+</tr>
+</tbody>
+</table>
+<p>一句话概括递进逻辑：</p>
+<blockquote>
+<p><strong>模型一解决"分得公不公平"；模型二解决"分了之后会不会有人退出"；模型三解决"合作本身让成本变了怎么办"。</strong></p>
+</blockquote>
+<hr />
+<h2 id="五这套模型难复现在哪里">五、这套模型难复现在哪里</h2>
+<p>从复现者角度，这篇论文的难度不在公式本身，而在<strong>三个隐蔽的工程陷阱</strong>：</p>
+<h3 id="三层嵌套的求解结构">1. 三层嵌套的求解结构</h3>
+<p>每个模型都不是"一个 LP 一次性吐结果"，而是：</p>
+<ul>
+<li>外层：非线性纳什讨价还价（需 NLP 求解器）；</li>
+<li>中层：<strong>联盟特征函数</strong>——对 <span
+class="math inline">\(2^n\)</span> 个子集逐个求解 LP（12 个 DMU 就是
+4095 个 LP）；</li>
+<li>内层：DEA 效率评价与交叉效率（每个 DMU 一次 LP）。</li>
+</ul>
+<p>以第 4 章为例，核心约束多达 <strong>4094
+条</strong>，配合非线性目标，是一道标准的"大规模 MINLP 味道"的题。</p>
+<h3 id="目标函数的数值尺度陷阱最关键">2.
+目标函数的数值尺度陷阱（最关键）</h3>
+<p>这一点在论文正文里<strong>完全看不出来</strong>，但它是复现成败的分水岭：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>章节</th>
+<th>目标函数形式</th>
+<th>指数之和</th>
+<th>目标值量级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 3 章</td>
+<td><span class="math inline">\(\prod(\cdot)^{\varphi_j}\)</span></td>
+<td><span class="math inline">\(\sum\varphi_j=1\)</span></td>
+<td><span class="math inline">\(\approx 0.51\)</span></td>
+</tr>
+<tr>
+<td>第 4 章</td>
+<td><span class="math inline">\(\prod(\cdot)^{1/\varphi_j}\)</span></td>
+<td><span class="math inline">\(\sum 1/\varphi_j=51.6\)</span></td>
+<td><span class="math inline">\(\approx 1.3\times10^{-53}\)</span></td>
+</tr>
+<tr>
+<td>第 5 章</td>
+<td><span class="math inline">\(\prod(\cdot)^{1/\varphi_j}\)</span></td>
+<td><span class="math inline">\(\sum 1/\varphi_j=49.5\)</span></td>
+<td><span class="math inline">\(\approx 10^{-45}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>第 4、5 章的目标值落在 <span
+class="math inline">\(10^{-53}\)</span>
+量级</strong>——这是通用非线性求解器（LINGO、Excel
+Solver）的噩梦：梯度下溢、收敛判据失效、迭代提前终止。而第 3
+章因为指数是 <span class="math inline">\(\varphi_j\)</span>（和为
+1），目标值在 0.5 量级，求解非常稳定。</p>
+<p><strong>这就是为什么第 3 章能逐项复现，而第 4、5
+章的最终结果对不上。</strong>（详见第八节）</p>
+<h3 id="唯一解的背后其实是凸规划">3. "唯一解"的背后其实是凸规划</h3>
+<p>论文反复强调"全局唯一最优解"，这不是装饰——它意味着：</p>
+<ul>
+<li>只要模型写对，解就是<strong>确定的</strong>，不存在"求解器不同结果不同"的借口；</li>
+<li>反过来说，<strong>一旦结果对不上，问题一定出在模型形式或求解精度上</strong>，而不是"算法选择"。</li>
+</ul>
+<p>这条性质在复现中极其有用：它把"数值对不上"从一个模糊问题变成了一个<strong>可以精确定位的技术问题</strong>。</p>
+<hr />
+<h2 id="六这次复现做了什么">六、这次复现做了什么</h2>
+<p>技术栈：</p>
+<ul>
+<li><strong>Julia 1.12.1</strong></li>
+<li><strong>JuMP 1.29.3</strong></li>
+<li><strong>HiGHS
+1.20.1</strong>（全部线性规划：CCR、交叉效率、上下界、联盟成本、核心极值）</li>
+<li><strong>Ipopt 1.13.0</strong>（全部非线性分摊模型）</li>
+</ul>
+<p>覆盖论文第 3、4、5 章的<strong>全部 6 个算例</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>算例</th>
+<th>规模</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.3 数值算例</td>
+<td>12 DMU / 3 投入 2 产出 / <span
+class="math inline">\(R=100\)</span></td>
+<td>Cook &amp; Kress 经典数据集</td>
+</tr>
+<tr>
+<td>3.4 案例分析</td>
+<td>10 条生产线 / 4 投入 2 产出 / <span
+class="math inline">\(R=2000\)</span></td>
+<td>安徽某钢铁公司设备升级改造</td>
+</tr>
+<tr>
+<td>4.3 数值算例</td>
+<td>12 DMU / 同上 / <span class="math inline">\(R=100\)</span></td>
+<td>同数据集，验证核心约束</td>
+</tr>
+<tr>
+<td>4.4 案例分析</td>
+<td>11 省市 / 5 投入 3 产出 / <span
+class="math inline">\(R=26\)</span></td>
+<td>长江经济带水污染治理</td>
+</tr>
+<tr>
+<td>5.3 数值算例</td>
+<td>3 DMU / 2 投入 2 产出</td>
+<td>可变成本基础算例</td>
+</tr>
+<tr>
+<td>5.4 案例分析</td>
+<td>12 家供货商 / 3 投入 2 产出</td>
+<td>联合库存成本分摊</td>
+</tr>
+</tbody>
+</table>
+<p>复现脚本完成的完整工作链：</p>
+<ol type="1">
+<li>实现 CCR
+自评效率、<strong>仁慈型交叉效率</strong>、不满意度、运营规模、议价能力；</li>
+<li>对 <span class="math inline">\(2^n-1\)</span>
+个联盟<strong>逐个求解</strong>特征函数 <span
+class="math inline">\(v(K)\)</span>；</li>
+<li>求解核心上下界（Core 的极值 LP）；</li>
+<li>用 Ipopt 求解三个非对称纳什讨价还价模型；</li>
+<li>输出<strong>与论文逐项对照</strong>的结果表（复现值 /
+论文值并排）。</li>
+</ol>
+<hr />
+<h2 id="七复现结果哪些对上了">七、复现结果：哪些对上了</h2>
+<h3 id="第-3-章两组算例逐项吻合">7.1 第 3 章：两组算例逐项吻合</h3>
+<p>12 个 DMU 的固定成本分摊结果（<span
+class="math inline">\(R=100\)</span>）：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr>
+<th>DMU</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>论文 <span class="math inline">\(R^*\)</span></td>
+<td>7.54</td>
+<td>8.57</td>
+<td>8.13</td>
+<td>8.51</td>
+<td>8.74</td>
+<td>10.16</td>
+<td>7.13</td>
+<td>9.22</td>
+<td>9.65</td>
+<td>8.21</td>
+<td>1.82</td>
+<td>12.34</td>
+</tr>
+<tr>
+<td><strong>复现</strong></td>
+<td>7.540</td>
+<td>8.565</td>
+<td>8.131</td>
+<td>8.514</td>
+<td>8.735</td>
+<td>10.163</td>
+<td>7.134</td>
+<td>9.216</td>
+<td>9.638</td>
+<td>8.207</td>
+<td>1.821</td>
+<td>12.336</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>最大绝对偏差 <strong>0.0117</strong>；<span
+class="math inline">\(\sum R^*=100.000000\)</span> 精确成立</li>
+<li>组距 <strong>10.52</strong>（论文 10.52）、平均差
+<strong>1.472</strong>（论文 1.474）</li>
+<li>中间量 <span class="math inline">\(E^*\)</span>、<span
+class="math inline">\(E^{peer*}\)</span>、<span
+class="math inline">\(\varphi_j\)</span>、上下界
+<strong>全部吻合</strong></li>
+</ul>
+<p>安徽钢铁 10 条生产线算例（<span
+class="math inline">\(R=2000\)</span>）同样逐项复现，最大偏差
+<strong>0.0375</strong>，效用值偏差 ≤ 0.0007。</p>
+<h3 id="第-5-章数值算例完全复现">7.2 第 5 章数值算例：完全复现</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>DMU</th>
+<th><span class="math inline">\(C_j\)</span></th>
+<th><span class="math inline">\(\varphi_j\)</span></th>
+<th><span class="math inline">\(h_j^{l}\)</span></th>
+<th><span class="math inline">\(h_j^{u}\)</span></th>
+<th>论文 <span class="math inline">\(h^*\)</span></th>
+<th><strong>复现 <span class="math inline">\(h^*\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>59.00</td>
+<td>0.7382</td>
+<td>13.65</td>
+<td>59.00</td>
+<td>44.00</td>
+<td><strong>44.038</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>50.00</td>
+<td>1.0000</td>
+<td>20.09</td>
+<td>50.00</td>
+<td>42.55</td>
+<td><strong>42.527</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>49.00</td>
+<td>1.0000</td>
+<td>3.65</td>
+<td>49.00</td>
+<td>26.10</td>
+<td><strong>26.082</strong></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(C(N)=112.6471\)</span>（论文
+112.65），<span class="math inline">\(\sum h^*\)</span> 精确等于 <span
+class="math inline">\(C(N)\)</span>。</p>
+<h3 id="第-4-章中间量全对最终解发现论文问题">7.3 第 4
+章：中间量全对，最终解发现论文问题</h3>
+<p>第 4 章的全部中间量都精确复现：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>量</th>
+<th>论文值</th>
+<th>复现值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\varphi_j\)</span>（议价能力）</td>
+<td>0.26 0.23 0.23 0.22 0.19 0.34 0.31 0.20 0.21 0.33 0.13 0.34</td>
+<td>0.2569 0.2254 0.2335 0.2206 0.1898 0.3435 0.3112 0.2040 0.2091
+0.3297 0.1341 0.3422</td>
+</tr>
+<tr>
+<td><span class="math inline">\(C_j\)</span>（单干上界）</td>
+<td>8.79 13.14 10.37 20.95 21.80 29.95 13.08 20.56 65.13 19.09 3.95
+24.35</td>
+<td>8.7859 13.1422 10.3673 20.9474 21.8032 29.9487 13.0807 20.5599
+65.1331 19.0923 3.9468 24.3453</td>
+</tr>
+<tr>
+<td>长江案例运营规模 <span
+class="math inline">\(P_{\text{江苏}}\)</span></td>
+<td>1.49</td>
+<td><strong>1.4925</strong></td>
+</tr>
+</tbody>
+</table>
+<p>但<strong>最终的 <span class="math inline">\(R^*\)</span>
+对不上</strong>——而且我们发现：<strong>问题出在论文这一侧</strong>。详见下一节。</p>
+<hr />
+<h2
+id="八这次复现最有价值的发现论文的两处数值问题">八、这次复现最有价值的发现：论文的两处数值问题</h2>
+<p>复现到位的标志，不是"数字对上了"，而是<strong>知道为什么对不上</strong>。</p>
+<h3 id="第-4-章论文报告的解不是模型的最优解">8.1 第 4
+章：论文报告的解不是模型的最优解</h3>
+<p>我们对论文给出的 12 个 <span class="math inline">\(R^*\)</span>
+做了三项检验：</p>
+<p><strong>证据一：论文解是可行的。</strong>
+在模型全部约束下，最小违反量仅
+<strong>0.0022</strong>（数值零），核心约束最大违反
+0.0165（两位小数舍入量级）。</p>
+<p><strong>证据二：论文解精确满足一条"论文里没写"的约束。</strong> 用
+<span class="math inline">\(R_j=\sum_r u_ry_{rj}-\sum_i
+v_ix_{ij}\)</span> 拟合论文解，残差 RMS 仅 <strong>0.0030</strong>（12
+个方程、5 个未知权重）。而这正是论文表 4-2 中"所有 DMU 分摊后效率 <span
+class="math inline">\(E_{post}\equiv
+1.00\)</span>"的原因——<strong>真实模型含有共同权重等式约束，但论文的模型
+(4-11) 只写了不等式。</strong></p>
+<p><strong>证据三：论文解不是最优解。</strong></p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>目标函数值 <span
+class="math inline">\(\sum\frac{1}{\varphi_j}\ln\frac{C_j-R_j}{R}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>论文 <span class="math inline">\(R^*\)</span></td>
+<td><strong>−125.73</strong></td>
+</tr>
+<tr>
+<td>本次复现（论文模型口径）</td>
+<td><strong>−120.05</strong></td>
+</tr>
+<tr>
+<td>本次复现（补充共同权重约束后）</td>
+<td><strong>−120.68</strong></td>
+</tr>
+</tbody>
+</table>
+<p>论文解比最优解<strong>差
+4.7%</strong>。而且从论文解出发，求解器会<strong>立即移开</strong>并收敛到最优解——说明它连局部最优都不是。</p>
+<p><strong>根因判断</strong>：第 4 章的目标是 12 项乘积、指数为 <span
+class="math inline">\(1/\varphi_j\)</span>，目标值落在 <span
+class="math inline">\(10^{-53}\)</span>
+量级。这种尺度下，通用求解器（LINGO / Excel
+Solver）极易梯度下溢、提前终止，返回一个"可行但远非最优"的点——这与我们观察到的现象完全吻合。作为对照，第
+3 章因为指数是 <span class="math inline">\(\varphi_j\)</span>（目标值
+0.5 量级），求解完全稳定、逐项复现。</p>
+<p><strong>我们的处理</strong>：给模型补上共同权重约束，重新求解并给出可用的分摊方案。</p>
+<h3 id="第-5-章案例论文的联盟成本口径差-14.5">8.2 第 5
+章案例：论文的联盟成本口径差 14.5%</h3>
+<p>第 5 章数值算例完全复现，但 12 家供货商案例中，论文报告 <span
+class="math inline">\(C(N)=76.05\)</span>，而按论文模型 (5-4) 计算为
+<span class="math inline">\(88.8976\)</span>，比值为</p>
+<p><span class="math display">\[
+\alpha=\frac{76.05}{88.8976}=0.8554786
+\]</span></p>
+<p>这个 <span class="math inline">\(\alpha\)</span>
+不是巧合，用三重证据交叉验证：</p>
+<p><strong>证据一</strong>：<span class="math inline">\(5.3\)</span>
+数值算例中 <span class="math inline">\(\alpha=1.0000261\approx
+1\)</span>——说明模型实现无误，<span
+class="math inline">\(\alpha\)</span> 是 5.4 案例特有的。</p>
+<p><strong>证据二</strong>：把复现的 <span
+class="math inline">\(h^{l}\)</span> 乘以 <span
+class="math inline">\(\alpha\)</span>，与论文的 <span
+class="math inline">\(h^{l}\)</span>
+<strong>逐项吻合</strong>，最大偏差从 2.3932 降到
+<strong>0.0050</strong>：</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr>
+<th>DMU</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>论文 <span class="math inline">\(h^{l}\)</span></td>
+<td>14.17</td>
+<td>5.07</td>
+<td>9.53</td>
+<td>4.01</td>
+<td>2.73</td>
+<td>4.74</td>
+<td>8.56</td>
+<td>5.19</td>
+<td>3.25</td>
+<td>7.50</td>
+<td>7.80</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>模型解</td>
+<td>16.56</td>
+<td>5.93</td>
+<td>11.14</td>
+<td>4.69</td>
+<td>3.20</td>
+<td>5.54</td>
+<td>10.00</td>
+<td>6.06</td>
+<td>3.79</td>
+<td>8.77</td>
+<td>9.12</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\alpha\times\)</span>模型解</td>
+<td><strong>14.17</strong></td>
+<td><strong>5.07</strong></td>
+<td><strong>9.53</strong></td>
+<td><strong>4.01</strong></td>
+<td><strong>2.73</strong></td>
+<td><strong>4.74</strong></td>
+<td><strong>8.55</strong></td>
+<td><strong>5.19</strong></td>
+<td><strong>3.25</strong></td>
+<td><strong>7.50</strong></td>
+<td><strong>7.80</strong></td>
+<td><strong>0.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>证据三</strong>：由论文 <span
+class="math inline">\(h^{l}\)</span>、<span
+class="math inline">\(h^{u}\)</span> 反推的联盟成本下界，与 <span
+class="math inline">\(\alpha\cdot v_{model}(K)\)</span> 在 22 个 <span
+class="math inline">\(|K|\ge10\)</span> 的联盟中，有 20 个比值精确等于
+<strong>1.000</strong>。</p>
+<p>采用该口径后，复现结果与论文 <strong>11/12 个 DMU 的偏差 ≤
+0.63</strong>（占 <span class="math inline">\(C(N)=76.05\)</span> 的
+0.83%），<span class="math inline">\(\sum h^*=76.0500\)</span>
+精确等于论文的 <span class="math inline">\(C(N)\)</span>。</p>
+<p><strong>同时我们还发现</strong>：论文的 <span
+class="math inline">\(h^*\)</span> 前 11 个分量只比下界 <span
+class="math inline">\(h^{l}\)</span> 高出
+0.04~0.12（几乎贴着下界），差额全塞给了
+DMU12——这是"求解器从下界出发、未真正迭代"的典型特征，与该章目标值 <span
+class="math inline">\(10^{-45}\)</span> 量级的数值困境相互印证。</p>
+<hr />
+<h2 id="九这套复现适合谁">九、这套复现适合谁</h2>
+<ul>
+<li><strong>做 DEA
+成本分摊方向的研究生</strong>：三个模型可以直接作为方法章节的基线，公式、定理、代码全部对齐；</li>
+<li><strong>需要复现这篇论文的同学</strong>：我们踩过的坑（数值尺度、共同权重约束、联盟成本口径）你可以直接跳过；</li>
+<li><strong>做合作博弈 + DEA 交叉方向的研究者</strong>：这是一份"DEA
+测边界 + 博弈定分配"的完整工程范例，<span
+class="math inline">\(2^n\)</span> 联盟枚举 + 核心 LP +
+非线性纳什的整套流水线可以直接迁移。</li>
+</ul>
+<hr />
+<h2 id="十复现资料包包含什么">十、复现资料包包含什么</h2>
+<ul>
+<li><strong>Julia 复现脚本</strong>（模块化，可直接运行）：
+<ul>
+<li><code>dea_utils.jl</code>：CCR
+自评效率、仁慈型交叉效率、议价差距、运营规模、子集枚举</li>
+<li><code>chapter3.jl</code> / <code>chapter4.jl</code> /
+<code>chapter5.jl</code>：三章模型完整实现</li>
+<li><code>run_all.jl</code>：<strong>一键复现全部 6
+个算例</strong>（实测约 75 秒）</li>
+<li><code>ch5_paper_scale.jl</code>：论文口径复现（<span
+class="math inline">\(v(K)\)</span> 按 <span
+class="math inline">\(\alpha\)</span> 缩放）</li>
+</ul></li>
+<li><strong>诊断脚本</strong>：<code>diag4c/diag4d/diag4e.jl</code>（第
+4 章 16 种口径搜索 +
+迭代轨迹实验）、<code>diag5b/diag5c/diag5d.jl</code>（第 5
+章联盟成本反推）</li>
+<li><strong>6
+张结果对照表</strong>（CSV）：复现值与论文值并排，可逐项核对</li>
+<li><strong>两份报告</strong>：<code>复现报告.md</code>（逐章结果）、<code>诊断报告.md</code>（两处数值问题的完整证据链）</li>
+</ul>
+<p>运行环境：Julia 1.12 + JuMP 1.29 + HiGHS + Ipopt，全部开源免费。</p>
+<hr />
+<h2 id="十一复现小结">十一、复现小结</h2>
+<p>这篇论文最值得把握的主线，可以概括成一句话：</p>
+<blockquote>
+<p><strong>用 DEA
+客观测出"能承担多少"，用非对称纳什讨价还价决定"该分多少"，再用核心保证"没人愿意退出"。</strong></p>
+</blockquote>
+<p>三个模型层层递进：从不满意度到核心稳定性，从固定成本到可变成本，构成了一套完整的成本分摊方法论。</p>
+<p>而从复现角度，这篇论文给我们的最大启示不是它的公式，而是这条经验：</p>
+<blockquote>
+<p><strong>当模型的"唯一最优解"是理论保证的，那么数值对不上就一定有原因——找到这个原因，比把数字凑对有价值得多。</strong></p>
+</blockquote>
+<p>这次我们不仅把第 3 章做到了逐项吻合、第 5 章数值算例完全复现，还把第
+4、5 章论文侧的数值问题定位到了具体机制（<span
+class="math inline">\(1/\varphi_j\)</span>
+指数导致的目标函数数值下溢、未写明的共同权重约束、联盟成本口径差异），并给出了修正方案。</p>
+<p><strong>复现的最高境界，是比原论文更懂它的模型。</strong></p>
+<hr />
+<p>如果需要完整代码与复现资料包，请联系微信 <strong>canglang12002
+任公子</strong></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://gongju128.github.io">任公子</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://gongju128.github.io/2026/09/15/%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80DEA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/">http://gongju128.github.io/2026/09/15/%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80DEA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="http://gongju128.github.io" target="_blank">工具视界</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/DEA/">DEA</a><a class="post-meta__tags" href="/tags/%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0/">模型复现</a><a class="post-meta__tags" href="/tags/%E6%88%90%E6%9C%AC%E5%88%86%E6%91%8A/">成本分摊</a><a class="post-meta__tags" href="/tags/%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80%E8%AE%A8%E4%BB%B7%E8%BF%98%E4%BB%B7/">非对称纳什讨价还价</a><a class="post-meta__tags" href="/tags/%E6%A0%B8%E5%BF%83/">核心</a><a class="post-meta__tags" href="/tags/%E5%90%88%E4%BD%9C%E5%8D%9A%E5%BC%88/">合作博弈</a></div><div class="post_share"><div class="social-share" data-image="/img/zhuang.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/09/14/%E5%85%B7%E6%9C%89%E8%B6%8B%E4%BC%98%E7%89%B9%E5%BE%81%E7%9A%84%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%96%B9%E6%B3%95%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/03/13/B2_DEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_next%E5%8D%9A%E5%AE%A2%E7%89%88/" title="DEA模型复现介绍：部分集中化资源配置模型（Partial Centralization DEA）"><img class="cover" src="https://github.com/cmyf122/picx-images-hosting/raw/master/image.6m4gfmxddh.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-13</div><div class="title">DEA模型复现介绍：部分集中化资源配置模型（Partial Centralization DEA）</div></div></a></div><div><a href="/2026/03/15/C2_DEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_next%E5%8D%9A%E5%AE%A2%E7%89%88/" title="DEA模型复现介绍：共享权重逆向 DEA 合并分析模型（CSW-Inverse DEA）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-15</div><div class="title">DEA模型复现介绍：共享权重逆向 DEA 合并分析模型（CSW-Inverse DEA）</div></div></a></div><div><a href="/2026/03/25/G1%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：随机双层DEA如何同时做好资源配置、目标设定与效率管理？"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-25</div><div class="title">DEA模型复现介绍：随机双层DEA如何同时做好资源配置、目标设定与效率管理？</div></div></a></div><div><a href="/2026/03/22/F1%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：NEEFDEA with bargaining-based selection 固定总和产出效率评价模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-22</div><div class="title">DEA模型复现介绍：NEEFDEA with bargaining-based selection 固定总和产出效率评价模型</div></div></a></div><div><a href="/2026/03/19/GEEFDEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：GEEFDEA固定总和产出效率评价模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-19</div><div class="title">DEA模型复现介绍：GEEFDEA固定总和产出效率评价模型</div></div></a></div><div><a href="/2026/09/02/%E8%B4%9F%E6%95%B0%E6%8D%AE%E9%80%86DEA-R%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：负数据下的逆DEA-R模型（Inverse ratio-based DEA for negative data）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-02</div><div class="title">DEA模型复现介绍：负数据下的逆DEA-R模型（Inverse ratio-based DEA for negative data）</div></div></a></div></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/zhuang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">任公子</div><div class="author-info__description">经济、金融领域模型的实现工具及代码。<br>微信: canglang12002</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">109</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">181</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">19</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="http://www.gongju128.cn/"><i class="fab fa-github"></i><span>欢迎访问!</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">大家有什么问题或者建议，欢迎联系我们!</div></div><div class="card-widget user-map"><div class="item-headline"><i class="fas fa-qrcode"></i><span>公众号--工具视界</span></div><div class="item-content"><img src="/img/gong.jpg" alt="公众号二维码"></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#dea%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80-%E6%A0%B8%E5%BF%83%E8%AE%A8%E4%BB%B7%E8%BF%98%E4%BB%B7%E6%88%90%E6%9C%AC%E5%88%86%E6%91%8A%E4%B8%89%E6%A8%A1%E5%9E%8B"><span class="toc-number">1.</span> <span class="toc-text">DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E8%AE%BA%E6%96%87%E5%9F%BA%E6%9C%AC%E4%BF%A1%E6%81%AF"><span class="toc-number">1.1.</span> <span class="toc-text">一、论文基本信息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E8%BF%99%E7%AF%87%E8%AE%BA%E6%96%87%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%81%9A%E4%B8%89%E5%A5%97%E6%A8%A1%E5%9E%8B"><span class="toc-number">1.2.</span> <span class="toc-text">二、这篇论文为什么要做三套模型？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%A0%B8%E5%BF%83%E5%85%AC%E5%BC%8F"><span class="toc-number">1.3.</span> <span class="toc-text">三、三个模型的核心公式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A8%A1%E5%9E%8B%E4%B8%80%E5%9F%BA%E4%BA%8E%E4%B8%8D%E6%BB%A1%E6%84%8F%E5%BA%A6%E7%9A%84%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80%E8%AE%A8%E4%BB%B7%E8%BF%98%E4%BB%B7-dea-%E5%9B%BA%E5%AE%9A%E6%88%90%E6%9C%AC%E5%88%86%E6%91%8A"><span class="toc-number">1.3.1.</span> <span class="toc-text">3.1
+模型一：基于不满意度的非对称纳什讨价还价 DEA 固定成本分摊</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A8%A1%E5%9E%8B%E4%BA%8C%E6%A0%B8%E5%BF%83-%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80%E8%AE%A8%E4%BB%B7%E8%BF%98%E4%BB%B7-dea-%E5%9B%BA%E5%AE%9A%E6%88%90%E6%9C%AC%E5%88%86%E6%91%8A"><span class="toc-number">1.3.2.</span> <span class="toc-text">3.2
+模型二：核心-非对称纳什讨价还价 DEA 固定成本分摊</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A8%A1%E5%9E%8B%E4%B8%89%E6%A0%B8%E5%BF%83-%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80%E8%AE%A8%E4%BB%B7%E8%BF%98%E4%BB%B7-dea-%E5%8F%AF%E5%8F%98%E6%88%90%E6%9C%AC%E5%88%86%E6%91%8A"><span class="toc-number">1.3.3.</span> <span class="toc-text">3.3
+模型三：核心-非对称纳什讨价还价 DEA 可变成本分摊</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%80%92%E8%BF%9B%E5%85%B3%E7%B3%BB"><span class="toc-number">1.4.</span> <span class="toc-text">四、三个模型的递进关系</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E8%BF%99%E5%A5%97%E6%A8%A1%E5%9E%8B%E9%9A%BE%E5%A4%8D%E7%8E%B0%E5%9C%A8%E5%93%AA%E9%87%8C"><span class="toc-number">1.5.</span> <span class="toc-text">五、这套模型难复现在哪里</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%E5%B1%82%E5%B5%8C%E5%A5%97%E7%9A%84%E6%B1%82%E8%A7%A3%E7%BB%93%E6%9E%84"><span class="toc-number">1.5.1.</span> <span class="toc-text">1. 三层嵌套的求解结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%9B%AE%E6%A0%87%E5%87%BD%E6%95%B0%E7%9A%84%E6%95%B0%E5%80%BC%E5%B0%BA%E5%BA%A6%E9%99%B7%E9%98%B1%E6%9C%80%E5%85%B3%E9%94%AE"><span class="toc-number">1.5.2.</span> <span class="toc-text">2.
+目标函数的数值尺度陷阱（最关键）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%94%AF%E4%B8%80%E8%A7%A3%E7%9A%84%E8%83%8C%E5%90%8E%E5%85%B6%E5%AE%9E%E6%98%AF%E5%87%B8%E8%A7%84%E5%88%92"><span class="toc-number">1.5.3.</span> <span class="toc-text">3. &quot;唯一解&quot;的背后其实是凸规划</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E8%BF%99%E6%AC%A1%E5%A4%8D%E7%8E%B0%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">1.6.</span> <span class="toc-text">六、这次复现做了什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E5%A4%8D%E7%8E%B0%E7%BB%93%E6%9E%9C%E5%93%AA%E4%BA%9B%E5%AF%B9%E4%B8%8A%E4%BA%86"><span class="toc-number">1.7.</span> <span class="toc-text">七、复现结果：哪些对上了</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-3-%E7%AB%A0%E4%B8%A4%E7%BB%84%E7%AE%97%E4%BE%8B%E9%80%90%E9%A1%B9%E5%90%BB%E5%90%88"><span class="toc-number">1.7.1.</span> <span class="toc-text">7.1 第 3 章：两组算例逐项吻合</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-5-%E7%AB%A0%E6%95%B0%E5%80%BC%E7%AE%97%E4%BE%8B%E5%AE%8C%E5%85%A8%E5%A4%8D%E7%8E%B0"><span class="toc-number">1.7.2.</span> <span class="toc-text">7.2 第 5 章数值算例：完全复现</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-4-%E7%AB%A0%E4%B8%AD%E9%97%B4%E9%87%8F%E5%85%A8%E5%AF%B9%E6%9C%80%E7%BB%88%E8%A7%A3%E5%8F%91%E7%8E%B0%E8%AE%BA%E6%96%87%E9%97%AE%E9%A2%98"><span class="toc-number">1.7.3.</span> <span class="toc-text">7.3 第 4
+章：中间量全对，最终解发现论文问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E8%BF%99%E6%AC%A1%E5%A4%8D%E7%8E%B0%E6%9C%80%E6%9C%89%E4%BB%B7%E5%80%BC%E7%9A%84%E5%8F%91%E7%8E%B0%E8%AE%BA%E6%96%87%E7%9A%84%E4%B8%A4%E5%A4%84%E6%95%B0%E5%80%BC%E9%97%AE%E9%A2%98"><span class="toc-number">1.8.</span> <span class="toc-text">八、这次复现最有价值的发现：论文的两处数值问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-4-%E7%AB%A0%E8%AE%BA%E6%96%87%E6%8A%A5%E5%91%8A%E7%9A%84%E8%A7%A3%E4%B8%8D%E6%98%AF%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%9C%80%E4%BC%98%E8%A7%A3"><span class="toc-number">1.8.1.</span> <span class="toc-text">8.1 第 4
+章：论文报告的解不是模型的最优解</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-5-%E7%AB%A0%E6%A1%88%E4%BE%8B%E8%AE%BA%E6%96%87%E7%9A%84%E8%81%94%E7%9B%9F%E6%88%90%E6%9C%AC%E5%8F%A3%E5%BE%84%E5%B7%AE-14.5"><span class="toc-number">1.8.2.</span> <span class="toc-text">8.2 第 5
+章案例：论文的联盟成本口径差 14.5%</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E8%BF%99%E5%A5%97%E5%A4%8D%E7%8E%B0%E9%80%82%E5%90%88%E8%B0%81"><span class="toc-number">1.9.</span> <span class="toc-text">九、这套复现适合谁</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E5%A4%8D%E7%8E%B0%E8%B5%84%E6%96%99%E5%8C%85%E5%8C%85%E5%90%AB%E4%BB%80%E4%B9%88"><span class="toc-number">1.10.</span> <span class="toc-text">十、复现资料包包含什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E5%A4%8D%E7%8E%B0%E5%B0%8F%E7%BB%93"><span class="toc-number">1.11.</span> <span class="toc-text">十一、复现小结</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/15/%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80DEA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型（固定成本 + 可变成本）">DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型（固定成本 + 可变成本）</a><time datetime="2026-09-15T00:00:00.000Z" title="发表于 2026-09-15 08:00:00">2026-09-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/14/%E5%85%B7%E6%9C%89%E8%B6%8B%E4%BC%98%E7%89%B9%E5%BE%81%E7%9A%84%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%96%B9%E6%B3%95%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法">动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法</a><time datetime="2026-09-14T00:00:00.000Z" title="发表于 2026-09-14 08:00:00">2026-09-14</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/02/%E8%B4%9F%E6%95%B0%E6%8D%AE%E9%80%86DEA-R%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：负数据下的逆DEA-R模型（Inverse ratio-based DEA for negative data）">DEA模型复现介绍：负数据下的逆DEA-R模型（Inverse ratio-based DEA for negative data）</a><time datetime="2026-09-02T00:00:00.000Z" title="发表于 2026-09-02 08:00:00">2026-09-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/25/Shannon%E7%86%B5DEA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D/" title="DEA模型复现介绍：Shannon 熵提高DEA判别力综合效率评价模型">DEA模型复现介绍：Shannon 熵提高DEA判别力综合效率评价模型</a><time datetime="2026-08-25T00:00:00.000Z" title="发表于 2026-08-25 08:00:00">2026-08-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/24/ACDEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0/" title="指标太多，DEA还怎么用？一种能自动‘挑变量’的进攻型方法">指标太多，DEA还怎么用？一种能自动‘挑变量’的进攻型方法</a><time datetime="2026-08-24T00:00:00.000Z" title="发表于 2026-08-24 08:00:00">2026-08-24</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div id="ft"><div class="ft-item-1"><div class="t-top"><div class="t-t-l"><p class="ft-t t-l-t">联系方式</p><div class="bg-ad"><div class="contact-info"><div class="contact-item">公众号: 工具视界</div><div class="contact-item">邮箱: 1503329642@qq.com</div><div class="contact-item">微信: canglang12002</div></div></div></div><div class="t-t-r"></div></div></div><div class="ft-item-2"></div></div><div class="copyright">&copy;2020 - 2026  <i id="heartbeat" class="fa fas fa-heartbeat"></i> 任公子</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, '']
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script><script>(()=>{
+  const getGiscusTheme = theme => {
+    return theme === 'dark' ? 'dark' : 'light'
+  }
+
+  const loadGiscus = () => {
+    const config = Object.assign({
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'gongju128/gongju128.github.io',
+      'data-repo-id': 'R_kgDOLZkzyw',
+      'data-category-id': 'DIC_kwDOLZkzy84Cdncw',
+      'data-mapping': 'pathname',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true
+    },{"mapping":"https://gongju128.github.io","reactions-enabled":1,"input-position":"end"})
+
+    const ele = document.createElement('script')
+    for (let key in config) {
+      ele.setAttribute(key, config[key])
+    }
+    document.getElementById('giscus-wrap').appendChild(ele)
+  }
+
+  const changeGiscusTheme = theme => {
+    const sendMessage = message => {
+      const iframe = document.querySelector('iframe.giscus-frame')
+      if (!iframe) return
+      iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+    }
+
+    sendMessage({
+      setConfig: {
+        theme: getGiscusTheme(theme)
+      }
+    });
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment= loadGiscus
+  }
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
