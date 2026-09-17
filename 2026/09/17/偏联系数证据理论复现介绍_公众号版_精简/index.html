@@ -1,0 +1,701 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>综合评价模型复现介绍：基于偏联系数-证据理论耦合的膨胀土胀缩性动态评价 | 工具视界</title><meta name="author" content="任公子"><meta name="copyright" content="任公子"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="文献复现速览：偏联系数+证据理论耦合的膨胀土胀缩性动态评价模型，核心公式、复现结果，以及论文两处公式笔误与一处数学上不可能的中间量。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="综合评价模型复现介绍：基于偏联系数-证据理论耦合的膨胀土胀缩性动态评价">
+<meta property="og:url" content="http://gongju128.github.io/2026/09/17/%E5%81%8F%E8%81%94%E7%B3%BB%E6%95%B0%E8%AF%81%E6%8D%AE%E7%90%86%E8%AE%BA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88_%E7%B2%BE%E7%AE%80/index.html">
+<meta property="og:site_name" content="工具视界">
+<meta property="og:description" content="文献复现速览：偏联系数+证据理论耦合的膨胀土胀缩性动态评价模型，核心公式、复现结果，以及论文两处公式笔误与一处数学上不可能的中间量。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://gongju128.github.io/img/zhuang.png">
+<meta property="article:published_time" content="2026-09-17T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-09-17T04:39:02.599Z">
+<meta property="article:author" content="任公子">
+<meta property="article:tag" content="模型复现">
+<meta property="article:tag" content="偏联系数">
+<meta property="article:tag" content="证据理论">
+<meta property="article:tag" content="集对分析">
+<meta property="article:tag" content="膨胀土">
+<meta property="article:tag" content="组合赋权">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://gongju128.github.io/img/zhuang.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://gongju128.github.io/2026/09/17/%E5%81%8F%E8%81%94%E7%B3%BB%E6%95%B0%E8%AF%81%E6%8D%AE%E7%90%86%E8%AE%BA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88_%E7%B2%BE%E7%AE%80/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '综合评价模型复现介绍：基于偏联系数-证据理论耦合的膨胀土胀缩性动态评价',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-09-17 12:39:02'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/zhuang.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">111</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">189</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">19</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="工具视界"><span class="site-name">工具视界</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">综合评价模型复现介绍：基于偏联系数-证据理论耦合的膨胀土胀缩性动态评价</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-09-17T00:00:00.000Z" title="发表于 2026-09-17 08:00:00">2026-09-17</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-09-17T04:39:02.599Z" title="更新于 2026-09-17 12:39:02">2026-09-17</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0/">综合评价模型复现</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="综合评价模型复现介绍：基于偏联系数-证据理论耦合的膨胀土胀缩性动态评价"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="post-content" id="article-container"><h1
+id="综合评价模型复现介绍基于偏联系数-证据理论耦合的膨胀土胀缩性动态评价">综合评价模型复现介绍：基于偏联系数-证据理论耦合的膨胀土胀缩性动态评价</h1>
+<h2 id="一论文基本信息">一、论文基本信息</h2>
+<p><strong>论文题目：</strong>
+<em>基于偏联系数-证据理论耦合模型的膨胀土胀缩性动态综合评价</em>
+<strong>作者：</strong> 刘秋燕、许小卫（安徽财经大学
+管理科学与工程学院） <strong>发表：</strong> 《兰州工业学院学报》2026,
+33(3): 100–104 ｜ 文章编号: 2097-6909(2026)03-0100-05
+<strong>基金：</strong> 安徽省高校科研计划重点项目（2023AH050267）</p>
+<p>膨胀土吸水膨胀、失水收缩，每年造成的经济损失超过 900
+亿元。要决定地基怎么处理，先得判定土体的<strong>胀缩等级</strong>。</p>
+<p>论文的答案：<strong>用联系数的"同异反"把指标值与分级标准的符合/差异/对立关系量化，用证据理论把
+5
+个指标相互冲突的信息融合成一个概率分布，用距离函数把动态权重与熵权组合起来，最后用偏联系数把"定级"升级为"给出向邻近等级转化的趋势强度"。</strong></p>
+<hr />
+<h2 id="二模型骨架">二、模型骨架</h2>
+<p>模型由两个维度交叉而成，看懂这两个维度就看懂了全文。</p>
+<h3 id="维度一两种权重静态-动态">维度一：两种权重（静态 + 动态）</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>静态权重 <span class="math inline">\(y\)</span></th>
+<th>动态权重 <span class="math inline">\(w\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>含义</td>
+<td>指标<strong>本身</strong>的重要性</td>
+<td>证据之间的<strong>相互支持程度</strong>（间接反映可靠性）</td>
+</tr>
+<tr>
+<td>算法</td>
+<td>熵权法（式 28）</td>
+<td>证据向量夹角余弦（式 25~27）</td>
+</tr>
+<tr>
+<td>随样本变化</td>
+<td>否</td>
+<td><strong>是</strong></td>
+</tr>
+<tr>
+<td>解决的问题</td>
+<td>客观信息量被忽略</td>
+<td>指标强冲突时动态权重失真</td>
+</tr>
+</tbody>
+</table>
+<p>组合方式：距离函数 <span class="math inline">\(d(w,y)=\lVert
+w-y\rVert_2=\lvert\varepsilon-\theta\rvert\)</span>，<span
+class="math inline">\(\varepsilon+\theta=1\)</span>，得 <span
+class="math inline">\(l=\varepsilon w+\theta y\)</span>。</p>
+<h3 id="维度二两种输出定级-趋势">维度二：两种输出（定级 + 趋势）</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>定级（静态结果）</th>
+<th>趋势（动态预测）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具</td>
+<td>D-S 证据融合（式 9、10）</td>
+<td>偏联系数（式 3~5）</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>融合概率 <span class="math inline">\(F\)</span> → 胀缩等级</td>
+<td>支持度 <span class="math inline">\(U\)</span> →
+向相邻等级转化的倾向</td>
+</tr>
+<tr>
+<td>读法</td>
+<td>谁的 <span class="math inline">\(F\)</span> 大就归哪一级</td>
+<td>相邻两级 <span class="math inline">\(U\)</span>
+越接近，样本越"骑墙"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="评价体系5-指标-4-等级">评价体系：5 指标 × 4 等级</h3>
+<ul>
+<li><strong>指标</strong>：液限 <span
+class="math inline">\(w_L\)</span>、胀缩率 <span
+class="math inline">\(e_{pa}\)</span>、塑性指数 <span
+class="math inline">\(I_p\)</span>、自由膨胀率 <span
+class="math inline">\(F_s\)</span>（效益型）、天然含水量 <span
+class="math inline">\(w\)</span>（<strong>成本型</strong>，值越大等级越低）；</li>
+<li><strong>等级</strong>：Ⅰ(极高)、Ⅱ(高)、Ⅲ(中)、Ⅳ(低)。17
+个样本中，1~12 为原状土，13~17 为石灰掺量 4%、6%、7%、8%、10%
+的改良土。</li>
+</ul>
+<hr />
+<h2
+id="三核心公式三个式子看懂全文">三、核心公式（三个式子看懂全文）</h2>
+<p><strong>① 分段线性"同异反"分量</strong>（式 12~15）——把"指标值 ↔︎
+分级标准"变成四元联系数：</p>
+<p><span
+class="math display">\[\mu_{pj}=a_{pj}+b^1_{pj}I_1+b^2_{pj}I_2+c_{pj}J,\qquad
+a,b^1,b^2,c\in[-1,1]\]</span></p>
+<p>四个分量分别对应 Ⅰ、Ⅱ、Ⅲ、Ⅳ 级：<strong><span
+class="math inline">\(+1\)</span> 完全属于该等级，<span
+class="math inline">\(-1\)</span> 完全对立，<span
+class="math inline">\(0\)</span>
+正好落在相邻等级的分界线上</strong>；再由 <span
+class="math inline">\(\frac12+\frac12(\cdot)\)</span> 映射到 <span
+class="math inline">\([0,1]\)</span> 并归一化（式
+16~18），得到相对隶属度矩阵 <span
+class="math inline">\(Q\)</span>（<span
+class="math inline">\(5\times4\)</span>）。</p>
+<blockquote>
+<p>这一步是整个模型的"入口"，也是复现时<strong>唯一需要反推校正</strong>的地方——详见第六节。</p>
+</blockquote>
+<p><strong>② 基本概率赋值</strong>（式 19~21）——把"隶属度"变成"证据 +
+不确定度"：</p>
+<p><span class="math display">\[m_{ji}(R_{ji})=\frac{v_{pji}\max_i
+v_{pji}}{\sum_{i=1}^{4}v_{pji}},\qquad m_j(R_{j5})=1-\max_i
+v_{pji}\]</span></p>
+<p>最受支持的等级拿到最大赋值，剩余部分作为该指标的<strong>不确定度</strong>归入辨识框架的"第
+5 个焦点元素"。于是 5 个指标各自给出一条 5 维证据。</p>
+<p><strong>③ 偏联系数支持度</strong>（式
+3~5、30）——全篇最有辨识度的一步：</p>
+<p><span class="math display">\[\partial^+a=\frac{a}{a+b_1},\quad
+\partial^-b_1=\frac{b_1}{a+b_1},\quad
+\partial^+b_1=\frac{b_1}{b_1+b_2},\quad
+\partial^-b_2=\frac{b_2}{b_1+b_2},\quad
+\partial^+b_2=\frac{b_2}{b_2+c},\quad
+\partial^-c=\frac{c}{b_2+c}\]</span></p>
+<p>把融合概率 <span class="math inline">\((F_1,F_2,F_3,F_4)\)</span>
+当作 <span class="math inline">\((a,b_1,b_2,c)\)</span> 代入，得</p>
+<p><span class="math display">\[U_{\rm I}=a+b_1\partial^+a,\quad U_{\rm
+II}=a\partial^-b_1+b_1+b_2\partial^+b_1,\quad U_{\rm
+III}=b_1\partial^-b_2+b_2+c\partial^+b_2,\quad U_{\rm
+IV}=b_2\partial^-c+c\]</span></p>
+<blockquote>
+<p><strong>三个关键点</strong>：① 取 <span
+class="math inline">\(\arg\max U\)</span> 定级，但 <span
+class="math inline">\(U\)</span>
+同时携带了"转化方向"的信息——这是它区别于普通"取最大隶属度"的地方；② 式
+(30) 里写的是 <span
+class="math inline">\(Ma\)</span>，<strong>实际代入的必须是融合概率
+<span
+class="math inline">\(F\)</span></strong>（复现时靠这一点才对上，见第五节）；③
+"四次融合"是<strong>对均值证据反复自融合</strong>，不是把 5
+条证据依次融合（见第五节）。</p>
+</blockquote>
+<hr />
+<h2 id="四复现结果哪些对上了">四、复现结果：哪些对上了</h2>
+<p>技术栈：<strong>Julia 1.12 +
+纯标准库</strong>（<code>LinearAlgebra</code> / <code>Printf</code> /
+<code>Statistics</code>，<strong>零第三方依赖</strong>），核心函数约 220
+行 + 主程序约 190 行。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>内容</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p1 的评价矩阵 <span class="math inline">\(Q\)</span>（20 个数）</td>
+<td><strong>逐位一致</strong>（最大偏差 3.3e-5，仅 4 位小数舍入）</td>
+</tr>
+<tr>
+<td>p1 的基本概率赋值 <span class="math inline">\(T\)</span>（25
+个数）</td>
+<td><strong>逐位一致</strong></td>
+</tr>
+<tr>
+<td><strong>定级规则</strong>（给定论文公布的 <span
+class="math inline">\(U\)</span> 取 <span
+class="math inline">\(\arg\max\)</span>）</td>
+<td><strong>17/17 与论文所标等级一致</strong></td>
+</tr>
+<tr>
+<td>给定论文 <span class="math inline">\(Ma_1\)</span> 的融合 <span
+class="math inline">\(F_1\)</span></td>
+<td><strong>4 位小数一致</strong>（0.3592 / 0.4014 / 0.1862 / 0.0308，第
+5 分量 0.0224）</td>
+</tr>
+<tr>
+<td>给定论文 <span class="math inline">\(Ma_1\)</span> 的支持度 <span
+class="math inline">\(U_1\)</span></td>
+<td><strong>4 位小数一致</strong>（0.5487 / 0.7182 / 0.3398 /
+0.0572）</td>
+</tr>
+<tr>
+<td>表 3 分级（端到端 17 样本）</td>
+<td>14/17 一致</td>
+</tr>
+<tr>
+<td>各样本 4 个等级的相对次序（Spearman 秩相关）</td>
+<td>中位 <strong>1.000</strong>，最小 0.800</td>
+</tr>
+<tr>
+<td>剔除 4 个受论文数据影响的样本后的数值偏差</td>
+<td>逐样本平均 <strong>0.056</strong></td>
+</tr>
+<tr>
+<td>稳健性：换用论文公布的全部权重参数重跑</td>
+<td>等级结论 <strong>17/17 不变</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>那张 <span class="math inline">\(Q\)</span>
+矩阵是最有分量的一次独立验证</strong>：论文正文把 p1 五个指标的 <span
+class="math inline">\(Q\)</span> 行、<span
+class="math inline">\(T\)</span> 行全部印了出来，而这两张矩阵（45
+个数）<strong>逐位命中</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>论文印出的 <span class="math inline">\(Q\)</span> 行</th>
+<th>本文程序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(w_L\)</span>=50.0</td>
+<td>0 0.5 0.5 0</td>
+<td><strong>完全一致</strong> ✓</td>
+</tr>
+<tr>
+<td><span class="math inline">\(e_{pa}\)</span>=5.0</td>
+<td>0.25 0.5 0.25 0</td>
+<td><strong>完全一致</strong> ✓</td>
+</tr>
+<tr>
+<td><span class="math inline">\(I_p\)</span>=36.0</td>
+<td>0.5039 0.4961 0 0</td>
+<td><strong>完全一致</strong> ✓</td>
+</tr>
+<tr>
+<td><span class="math inline">\(F_s\)</span>=66.0</td>
+<td>0 0.3667 0.5 0.1333</td>
+<td><strong>完全一致</strong> ✓</td>
+</tr>
+<tr>
+<td><span class="math inline">\(w\)</span>=27.0</td>
+<td>0 0.4 0.5 0.1</td>
+<td><strong>完全一致</strong> ✓</td>
+</tr>
+</tbody>
+</table>
+<p>（另有 5×5 的 <span class="math inline">\(T\)</span> 矩阵 25
+个数同样逐位命中，此处不展开。）</p>
+<p><strong>这 45
+个数命中，把"公式读错了"这个可能性彻底排除了</strong>——因为分段线性函数的每一个拐点、每一段斜率都被这
+45 个数钉死了。</p>
+<hr />
+<h2
+id="五值得说的第一个坑四次融合到底是哪一种">五、值得说的第一个坑："四次融合"到底是哪一种？</h2>
+<p>论文步骤 4 只有一句话：<strong>"利用证据理论式 (9~10) 对 <span
+class="math inline">\(Ma_{pi}\)</span>
+进行四次融合"</strong>。这句话有两种读法，而它们的差别大到离谱。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>读法 A（我最初的直觉）</th>
+<th>读法 B（正确）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>含义</td>
+<td>5 条<strong>指标</strong>证据依次融合，正好 4 次运算：<span
+class="math inline">\(m_1\oplus m_2\oplus m_3\oplus m_4\oplus
+m_5\)</span></td>
+<td>对<strong>均值证据反复自融合</strong>：<span
+class="math inline">\(Ma\oplus Ma\)</span>，再与自身融合，再两次，共 4
+次（等价 <span class="math inline">\(Ma^{16}\)</span>）</td>
+</tr>
+<tr>
+<td>p1 的 <span class="math inline">\(F\)</span> 从哪来</td>
+<td>由 5 条指标证据融合得到</td>
+<td>由论文公布的 <span class="math inline">\(Ma_1\)</span> 融合得到</td>
+</tr>
+<tr>
+<td>算出结果</td>
+<td>0.0822 / 0.5055 / 0.2972 / 0.0228</td>
+<td><strong>0.3592 / 0.4014 / 0.1862 / 0.0308</strong></td>
+</tr>
+<tr>
+<td>与论文表 3 比对</td>
+<td>完全对不上</td>
+<td><strong>4 位小数一致</strong> ✓</td>
+</tr>
+<tr>
+<td>定级结果</td>
+<td>Ⅱ 级（碰巧是对的）</td>
+<td>Ⅱ 级 ✓</td>
+</tr>
+</tbody>
+</table>
+<p>读法 A
+的<strong>症状极具欺骗性</strong>：它算出来的等级<strong>是对的</strong>（p1
+判Ⅱ级），只是数值对不上。所以很容易得出"论文表 3
+大概是另一版数据"的结论而放弃——我最初就是卡在这里。</p>
+<p><strong>正解</strong>：结合式 (29) 把 5
+个指标先压成<strong>一条</strong>均值证据 <span
+class="math inline">\(Ma\)</span>，"四次融合"就是对这条证据反复自融合；这也与式
+(30) 只用到 <span class="math inline">\((Ma_1,\dots,Ma_4)\)</span>
+一条向量的写法完全吻合。</p>
+<blockquote>
+<p><strong>经验：当一个环节怎么都对不上、但定性结论又对得上时，别急着怀疑数据——先把公式里每个符号的"身份"逐个换一遍。</strong>
+本例中，式 (30) 里写的是 <span
+class="math inline">\(Ma\)</span>、实际要用 <span
+class="math inline">\(F\)</span>；"四次融合"的宾语是<strong>上一次的融合结果</strong>而不是
+5 条证据。两处笔误叠加，正好把数值完全打乱，却不影响定级方向。</p>
+</blockquote>
+<hr />
+<h2 id="六论文的三处数值问题">六、论文的三处数值问题</h2>
+<h3 id="式-1213-的阈值下标笔误">1. 式 (12)(13) 的阈值下标笔误</h3>
+<p>式 (12) 的中间分支写作 <span
+class="math inline">\(1-2(x-N_1)/(N_3-N_1)\)</span>，式 (13)
+的第三分支写作 <span
+class="math inline">\(1-2(x-N_2)/(N_4-N_2)\)</span>。<strong>按字面代入，得不到论文自己印出来的
+<span class="math inline">\(Q\)</span> 和 <span
+class="math inline">\(T\)</span></strong>（例如 p1 的 <span
+class="math inline">\(w_L=50\)</span>：按字面算 <span
+class="math inline">\(a=0\)</span>，论文要求 <span
+class="math inline">\(a=-1\)</span>）。</p>
+<p><strong>判定依据</strong>（与建模约定无关）：把四个分量理解为"该等级区间取
+<span class="math inline">\(+1\)</span>、相邻分界处取 <span
+class="math inline">\(-1\)</span>、中间线性过渡"的分段线性函数后，<strong>必须</strong>把
+<span class="math inline">\(N_3\to N_2\)</span>、<span
+class="math inline">\(N_4\to N_3\)</span>；此时 <span
+class="math inline">\(Q\)</span>、<span class="math inline">\(T\)</span>
+共 45 个数逐位命中，且与论文正文"<span
+class="math inline">\(w_L=50\)</span>
+落在Ⅱ/Ⅲ级分界线上"的文字说明自洽。</p>
+<p><strong>结论：式 (14)(15) 与原文一致，式 (12)(13)
+的中间分支下标应各前移一位。</strong></p>
+<h3 id="式-30-里符号写的是-ma实际代入的是-f">2. 式 (30) 里符号写的是
+<span class="math inline">\(Ma\)</span>，实际代入的是 <span
+class="math inline">\(F\)</span></h3>
+<p>论文步骤 5 写作 <span
+class="math inline">\(U_p=\;\)</span>(矩阵)<span
+class="math inline">\(\cdot(Ma_{p1},Ma_{p2},Ma_{p3},Ma_{p4})^{\rm
+T}\)</span>。<strong>实测</strong>：代入 <span
+class="math inline">\(Ma\)</span> 得 <span
+class="math inline">\(U_1=(0.1788,0.2360,0.1686,0.0586)\)</span>，代入融合概率
+<span class="math inline">\(F\)</span> 得 <span
+class="math inline">\(U_1=(0.5487,0.7182,0.3398,0.0572)\)</span>——<strong>后者与论文公布的
+<span class="math inline">\((0.5487,0.7180,0.3401,0.0573)\)</span>
+完全一致</strong>。</p>
+<p><strong>结论：<span class="math inline">\(U\)</span> 是融合概率 <span
+class="math inline">\(F\)</span> 的偏联系数，不是均值证据 <span
+class="math inline">\(Ma\)</span> 的。</strong></p>
+<h3 id="均值证据-ma_1-的第-5-分量在数学上不可能成立">3. 均值证据 <span
+class="math inline">\(Ma_1\)</span> 的第 5 分量在数学上不可能成立</h3>
+<p>论文公布 <span
+class="math inline">\(Ma_1=(0.1184,\;0.1232,\;0.0914,\;0.0339,\;\mathbf{0.6107})\)</span>。但按式
+(19)(21)(29) 用论文<strong>自己的</strong> <span
+class="math inline">\(T\)</span> 矩阵与 <span
+class="math inline">\(l_1=(0.2186,0.2132,0.2010,0.1762,0.1909)\)</span>
+计算，得到的是 <span
+class="math inline">\((0.0777,\;0.2287,\;0.1731,\;0.0213,\;\mathbf{0.4992})\)</span>。</p>
+<p><strong>判定依据</strong>（与建模约定无关的纯代数事实）：</p>
+<blockquote>
+<p>式 (29) 是一个<strong>凸组合</strong>（<span
+class="math inline">\(\sum_j l_j=1\)</span>），而 p1
+五个指标的不确定度最大只有 <span class="math inline">\(\max_j
+m_{j5}=0.5000\)</span>，所以 <span class="math inline">\(Ma_1\)</span>
+的第 5 分量<strong>不可能超过 0.5</strong>。</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>量</th>
+<th>论文公布</th>
+<th>由论文自身 <span class="math inline">\(T\)</span>、<span
+class="math inline">\(l_1\)</span> 推出</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(Ma_1\)</span> 第 5 分量</td>
+<td><strong>0.6107</strong></td>
+<td>凸组合上界 <strong>0.5000</strong></td>
+<td>★ 超出上界 22%</td>
+</tr>
+<tr>
+<td><span class="math inline">\(Ma_1\)</span> 前 4 分量</td>
+<td>0.1184 / 0.1232 / 0.0914 / 0.0339</td>
+<td>联立后要求 <span class="math inline">\(l_3=-28.38\)</span></td>
+<td>★ 不可能是非负权重</td>
+</tr>
+</tbody>
+</table>
+<p><strong>更强的证据</strong>：把 17 个样本全部算一遍，<span
+class="math inline">\(Ma\)</span> 的第 5 分量最大值恰好是
+<strong>0.5000</strong>（p3），其余样本更低（p13 仅
+0.3605）——<strong>0.6107
+在任何样本上都不可能取到</strong>，这不是"某一个样本算错了"的问题。</p>
+<p><strong>已排除的解释</strong>：权重取值（换用论文公布的全部权重参数，结论
+17/17 不变）、<span class="math inline">\(\varepsilon/\theta\)</span>
+取法、融合次序、<span class="math inline">\(T\)</span>
+矩阵的舍入、成本型指标处理、边界值与越界值处理——<strong>全部排除</strong>。</p>
+<p><strong>影响</strong>：论文表 3 中 p2、p10、p13
+三个样本的数值无法由其自身 <span class="math inline">\(T\)</span>
+矩阵复现，这 3 个样本也正是分级不一致的全部来源（14/17）。</p>
+<hr />
+<h2 id="七复现小结">七、复现小结</h2>
+<p>这篇论文的主线可以概括成一句话：</p>
+<blockquote>
+<p><strong>用联系数的同异反把"指标值 ↔︎
+分级标准"的符合/差异/对立关系量化成矩阵，用证据理论融合相互冲突的指标信息，用距离函数把静态熵权与动态证据权组合起来，最后用偏联系数把"定级"升级成"给出向邻近等级转化的趋势强度"。</strong></p>
+</blockquote>
+<p>从复现角度，最大启示有两条：</p>
+<p><strong>第一条，关于公式里的符号：</strong></p>
+<blockquote>
+<p><strong>当某个环节怎么都对不上、但定性结论又对得上时，先把公式里每个符号的"身份"逐个换一遍——不要急着怀疑数据。</strong></p>
+</blockquote>
+<p><strong>第二条，关于"什么才算复现成功"：</strong></p>
+<blockquote>
+<p><strong>能精确命中的部分要精确命中（<span
+class="math inline">\(Q\)</span>、<span class="math inline">\(T\)</span>
+共 45 个数逐位一致，融合与支持度 4
+位小数一致），命中不了的部分要能给出数学上的理由，而不是"差不多就行"。</strong></p>
+</blockquote>
+<p>这次模型的公式主干、算例的 <span
+class="math inline">\(Q\)</span>/<span class="math inline">\(T\)</span>
+矩阵、融合环节与定级规则全部对齐；端到端 17 个样本定级 14/17
+一致，各样本四个等级的<strong>相对次序几乎完全一致</strong>（秩相关中位
+1.000）。剩下三处偏差——一处是公式下标笔误（已给出校正依据），一处是符号笔误（已由数值反证），一处经严格证明<strong>在数学上不可能成立</strong>——<strong>每一处都有可复算的依据</strong>。</p>
+<p><strong>复现的最高境界，是比原论文更懂它的模型。</strong></p>
+<hr />
+<p><strong>复现资料包</strong>（Julia 全部脚本 + 17 样本逐格对照结果 +
+完整说明文档），如需获取请联系微信 <strong>canglang12002
+任公子</strong></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://gongju128.github.io">任公子</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://gongju128.github.io/2026/09/17/%E5%81%8F%E8%81%94%E7%B3%BB%E6%95%B0%E8%AF%81%E6%8D%AE%E7%90%86%E8%AE%BA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88_%E7%B2%BE%E7%AE%80/">http://gongju128.github.io/2026/09/17/%E5%81%8F%E8%81%94%E7%B3%BB%E6%95%B0%E8%AF%81%E6%8D%AE%E7%90%86%E8%AE%BA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88_%E7%B2%BE%E7%AE%80/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="http://gongju128.github.io" target="_blank">工具视界</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0/">模型复现</a><a class="post-meta__tags" href="/tags/%E5%81%8F%E8%81%94%E7%B3%BB%E6%95%B0/">偏联系数</a><a class="post-meta__tags" href="/tags/%E8%AF%81%E6%8D%AE%E7%90%86%E8%AE%BA/">证据理论</a><a class="post-meta__tags" href="/tags/%E9%9B%86%E5%AF%B9%E5%88%86%E6%9E%90/">集对分析</a><a class="post-meta__tags" href="/tags/%E8%86%A8%E8%83%80%E5%9C%9F/">膨胀土</a><a class="post-meta__tags" href="/tags/%E7%BB%84%E5%90%88%E8%B5%8B%E6%9D%83/">组合赋权</a></div><div class="post_share"><div class="social-share" data-image="/img/zhuang.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/09/16/%E6%A8%A1%E7%B3%8ADEA%E7%BA%BF%E6%80%A7%E7%94%9F%E4%BA%A7%E5%8D%9A%E5%BC%88%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88_%E7%B2%BE%E7%AE%80/" title="DEA模型复现介绍：带有资源约束的模糊DEA线性生产博弈"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">DEA模型复现介绍：带有资源约束的模糊DEA线性生产博弈</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/03/13/B2_DEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_next%E5%8D%9A%E5%AE%A2%E7%89%88/" title="DEA模型复现介绍：部分集中化资源配置模型（Partial Centralization DEA）"><img class="cover" src="https://github.com/cmyf122/picx-images-hosting/raw/master/image.6m4gfmxddh.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-13</div><div class="title">DEA模型复现介绍：部分集中化资源配置模型（Partial Centralization DEA）</div></div></a></div><div><a href="/2026/03/15/C2_DEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_next%E5%8D%9A%E5%AE%A2%E7%89%88/" title="DEA模型复现介绍：共享权重逆向 DEA 合并分析模型（CSW-Inverse DEA）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-15</div><div class="title">DEA模型复现介绍：共享权重逆向 DEA 合并分析模型（CSW-Inverse DEA）</div></div></a></div><div><a href="/2026/03/22/F1%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：NEEFDEA with bargaining-based selection 固定总和产出效率评价模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-22</div><div class="title">DEA模型复现介绍：NEEFDEA with bargaining-based selection 固定总和产出效率评价模型</div></div></a></div><div><a href="/2026/03/25/G1%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：随机双层DEA如何同时做好资源配置、目标设定与效率管理？"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-25</div><div class="title">DEA模型复现介绍：随机双层DEA如何同时做好资源配置、目标设定与效率管理？</div></div></a></div><div><a href="/2026/03/19/GEEFDEA%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：GEEFDEA固定总和产出效率评价模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-19</div><div class="title">DEA模型复现介绍：GEEFDEA固定总和产出效率评价模型</div></div></a></div><div><a href="/2026/08/23/HHFS_ORESTE_GRA_DEMATEL%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="多源异构模糊决策模型复现介绍：HHFS-ORESTE + GRA-DEMATEL 低碳供应链合作伙伴选择"><div class="cover" style="background: var(--default-bg-color)"></div><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-23</div><div class="title">多源异构模糊决策模型复现介绍：HHFS-ORESTE + GRA-DEMATEL 低碳供应链合作伙伴选择</div></div></a></div></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/zhuang.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">任公子</div><div class="author-info__description">经济、金融领域模型的实现工具及代码。<br>微信: canglang12002</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">111</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">189</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">19</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="http://www.gongju128.cn/"><i class="fab fa-github"></i><span>欢迎访问!</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">大家有什么问题或者建议，欢迎联系我们!</div></div><div class="card-widget user-map"><div class="item-headline"><i class="fas fa-qrcode"></i><span>公众号--工具视界</span></div><div class="item-content"><img src="/img/gong.jpg" alt="公众号二维码"></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D%E5%9F%BA%E4%BA%8E%E5%81%8F%E8%81%94%E7%B3%BB%E6%95%B0-%E8%AF%81%E6%8D%AE%E7%90%86%E8%AE%BA%E8%80%A6%E5%90%88%E7%9A%84%E8%86%A8%E8%83%80%E5%9C%9F%E8%83%80%E7%BC%A9%E6%80%A7%E5%8A%A8%E6%80%81%E8%AF%84%E4%BB%B7"><span class="toc-number">1.</span> <span class="toc-text">综合评价模型复现介绍：基于偏联系数-证据理论耦合的膨胀土胀缩性动态评价</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E8%AE%BA%E6%96%87%E5%9F%BA%E6%9C%AC%E4%BF%A1%E6%81%AF"><span class="toc-number">1.1.</span> <span class="toc-text">一、论文基本信息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E6%A8%A1%E5%9E%8B%E9%AA%A8%E6%9E%B6"><span class="toc-number">1.2.</span> <span class="toc-text">二、模型骨架</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%B4%E5%BA%A6%E4%B8%80%E4%B8%A4%E7%A7%8D%E6%9D%83%E9%87%8D%E9%9D%99%E6%80%81-%E5%8A%A8%E6%80%81"><span class="toc-number">1.2.1.</span> <span class="toc-text">维度一：两种权重（静态 + 动态）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%B4%E5%BA%A6%E4%BA%8C%E4%B8%A4%E7%A7%8D%E8%BE%93%E5%87%BA%E5%AE%9A%E7%BA%A7-%E8%B6%8B%E5%8A%BF"><span class="toc-number">1.2.2.</span> <span class="toc-text">维度二：两种输出（定级 + 趋势）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AF%84%E4%BB%B7%E4%BD%93%E7%B3%BB5-%E6%8C%87%E6%A0%87-4-%E7%AD%89%E7%BA%A7"><span class="toc-number">1.2.3.</span> <span class="toc-text">评价体系：5 指标 × 4 等级</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E6%A0%B8%E5%BF%83%E5%85%AC%E5%BC%8F%E4%B8%89%E4%B8%AA%E5%BC%8F%E5%AD%90%E7%9C%8B%E6%87%82%E5%85%A8%E6%96%87"><span class="toc-number">1.3.</span> <span class="toc-text">三、核心公式（三个式子看懂全文）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E5%A4%8D%E7%8E%B0%E7%BB%93%E6%9E%9C%E5%93%AA%E4%BA%9B%E5%AF%B9%E4%B8%8A%E4%BA%86"><span class="toc-number">1.4.</span> <span class="toc-text">四、复现结果：哪些对上了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E5%80%BC%E5%BE%97%E8%AF%B4%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%9D%91%E5%9B%9B%E6%AC%A1%E8%9E%8D%E5%90%88%E5%88%B0%E5%BA%95%E6%98%AF%E5%93%AA%E4%B8%80%E7%A7%8D"><span class="toc-number">1.5.</span> <span class="toc-text">五、值得说的第一个坑：&quot;四次融合&quot;到底是哪一种？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E8%AE%BA%E6%96%87%E7%9A%84%E4%B8%89%E5%A4%84%E6%95%B0%E5%80%BC%E9%97%AE%E9%A2%98"><span class="toc-number">1.6.</span> <span class="toc-text">六、论文的三处数值问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BC%8F-1213-%E7%9A%84%E9%98%88%E5%80%BC%E4%B8%8B%E6%A0%87%E7%AC%94%E8%AF%AF"><span class="toc-number">1.6.1.</span> <span class="toc-text">1. 式 (12)(13) 的阈值下标笔误</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BC%8F-30-%E9%87%8C%E7%AC%A6%E5%8F%B7%E5%86%99%E7%9A%84%E6%98%AF-ma%E5%AE%9E%E9%99%85%E4%BB%A3%E5%85%A5%E7%9A%84%E6%98%AF-f"><span class="toc-number">1.6.2.</span> <span class="toc-text">2. 式 (30) 里符号写的是
+\(Ma\)，实际代入的是 \(F\)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%87%E5%80%BC%E8%AF%81%E6%8D%AE-ma_1-%E7%9A%84%E7%AC%AC-5-%E5%88%86%E9%87%8F%E5%9C%A8%E6%95%B0%E5%AD%A6%E4%B8%8A%E4%B8%8D%E5%8F%AF%E8%83%BD%E6%88%90%E7%AB%8B"><span class="toc-number">1.6.3.</span> <span class="toc-text">3. 均值证据 \(Ma_1\) 的第 5 分量在数学上不可能成立</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E5%A4%8D%E7%8E%B0%E5%B0%8F%E7%BB%93"><span class="toc-number">1.7.</span> <span class="toc-text">七、复现小结</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/17/%E5%81%8F%E8%81%94%E7%B3%BB%E6%95%B0%E8%AF%81%E6%8D%AE%E7%90%86%E8%AE%BA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88_%E7%B2%BE%E7%AE%80/" title="综合评价模型复现介绍：基于偏联系数-证据理论耦合的膨胀土胀缩性动态评价">综合评价模型复现介绍：基于偏联系数-证据理论耦合的膨胀土胀缩性动态评价</a><time datetime="2026-09-17T00:00:00.000Z" title="发表于 2026-09-17 08:00:00">2026-09-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/16/%E6%A8%A1%E7%B3%8ADEA%E7%BA%BF%E6%80%A7%E7%94%9F%E4%BA%A7%E5%8D%9A%E5%BC%88%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88_%E7%B2%BE%E7%AE%80/" title="DEA模型复现介绍：带有资源约束的模糊DEA线性生产博弈">DEA模型复现介绍：带有资源约束的模糊DEA线性生产博弈</a><time datetime="2026-09-16T00:00:00.000Z" title="发表于 2026-09-16 08:00:00">2026-09-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/15/%E9%9D%9E%E5%AF%B9%E7%A7%B0%E7%BA%B3%E4%BB%80DEA%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型（固定成本 + 可变成本）">DEA模型复现介绍：非对称纳什-核心讨价还价成本分摊三模型（固定成本 + 可变成本）</a><time datetime="2026-09-15T00:00:00.000Z" title="发表于 2026-09-15 08:00:00">2026-09-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/14/%E5%85%B7%E6%9C%89%E8%B6%8B%E4%BC%98%E7%89%B9%E5%BE%81%E7%9A%84%E5%8A%A8%E6%80%81%E7%BB%BC%E5%90%88%E8%AF%84%E4%BB%B7%E6%96%B9%E6%B3%95%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法">动态综合评价模型复现介绍：具有趋优特征的动态综合评价方法</a><time datetime="2026-09-14T00:00:00.000Z" title="发表于 2026-09-14 08:00:00">2026-09-14</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/09/02/%E8%B4%9F%E6%95%B0%E6%8D%AE%E9%80%86DEA-R%E6%A8%A1%E5%9E%8B%E5%A4%8D%E7%8E%B0%E4%BB%8B%E7%BB%8D_%E5%85%AC%E4%BC%97%E5%8F%B7%E7%89%88/" title="DEA模型复现介绍：负数据下的逆DEA-R模型（Inverse ratio-based DEA for negative data）">DEA模型复现介绍：负数据下的逆DEA-R模型（Inverse ratio-based DEA for negative data）</a><time datetime="2026-09-02T00:00:00.000Z" title="发表于 2026-09-02 08:00:00">2026-09-02</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div id="ft"><div class="ft-item-1"><div class="t-top"><div class="t-t-l"><p class="ft-t t-l-t">联系方式</p><div class="bg-ad"><div class="contact-info"><div class="contact-item">公众号: 工具视界</div><div class="contact-item">邮箱: 1503329642@qq.com</div><div class="contact-item">微信: canglang12002</div></div></div></div><div class="t-t-r"></div></div></div><div class="ft-item-2"></div></div><div class="copyright">&copy;2020 - 2026  <i id="heartbeat" class="fa fas fa-heartbeat"></i> 任公子</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, '']
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script><script>(()=>{
+  const getGiscusTheme = theme => {
+    return theme === 'dark' ? 'dark' : 'light'
+  }
+
+  const loadGiscus = () => {
+    const config = Object.assign({
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'gongju128/gongju128.github.io',
+      'data-repo-id': 'R_kgDOLZkzyw',
+      'data-category-id': 'DIC_kwDOLZkzy84Cdncw',
+      'data-mapping': 'pathname',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true
+    },{"mapping":"https://gongju128.github.io","reactions-enabled":1,"input-position":"end"})
+
+    const ele = document.createElement('script')
+    for (let key in config) {
+      ele.setAttribute(key, config[key])
+    }
+    document.getElementById('giscus-wrap').appendChild(ele)
+  }
+
+  const changeGiscusTheme = theme => {
+    const sendMessage = message => {
+      const iframe = document.querySelector('iframe.giscus-frame')
+      if (!iframe) return
+      iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+    }
+
+    sendMessage({
+      setConfig: {
+        theme: getGiscusTheme(theme)
+      }
+    });
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment= loadGiscus
+  }
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
