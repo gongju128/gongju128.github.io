@@ -187,10 +187,11 @@
   color:#fff !important; font-size:14.5px; font-weight:600; text-decoration:none !important;
   box-shadow:0 2px 10px rgba(76,141,255,.3); margin:0 10px 6px 0;
 }
-#semstudio-banner .ss-btn.ghost{
-  background:transparent; border:1px solid var(--ss-border);
-  color:var(--ss-chip-fg) !important; box-shadow:none;
+#semstudio-banner .ss-contact{
+  display:inline-block; margin:0 0 6px; font-size:14px; color:var(--ss-text);
+  vertical-align:middle;
 }
+#semstudio-banner .ss-contact b{color:var(--ss-chip-fg); font-weight:600;}
 html[data-theme="dark"] #semstudio-banner{
   --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
   --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
@@ -209,186 +210,142 @@ html[data-theme="dark"] #semstudio-banner{
   #semstudio-banner .ss-desc{font-size:13.5px;}
 }
 </style>
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/zhuang.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">114</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">195</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">21</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="工具视界"><span class="site-name">工具视界</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout hide-aside" id="content-inner"><div id="page"><h1 class="page-title">SemStudio —— 结构方程建模软件（PLS-SEM 与 CB-SEM）</h1><div id="article-container"><div style="max-width:960px;margin:0 auto;">
-<div style="padding:28px 0 8px;">
-<p style="font-size:15px;color:#888;margin:0 0 6px;">
-结构方程建模桌面工作台
-</p>
-<h1 style="font-size:34px;margin:0 0 14px;line-height:1.3;">
-SemStudio
-</h1>
-<p style="font-size:17px;line-height:1.85;margin:0 0 20px;">
-把 <b>PLS-SEM</b> 与 <b>CB-SEM</b> 放进同一张画布：拖拽建模型 →
-导入问卷数据 → 一键估计 → 导出 APA 三线表与中文判读报告。
-自研估计引擎，<b>零 R 依赖</b>，Windows 桌面软件。
-</p>
-<p style="margin:0 0 24px;">
-<span
-style="display:inline-block;padding:6px 14px;margin:0 8px 8px 0;background:rgba(76,141,255,.12);color:#4C8DFF;border-radius:16px;font-size:14px;">自研引擎与
-cSEM 对齐 1.8e-8</span> <span
-style="display:inline-block;padding:6px 14px;margin:0 8px 8px 0;background:rgba(76,141,255,.12);color:#4C8DFF;border-radius:16px;font-size:14px;">RMSEA
-按 lavaan 口径统一</span> <span
-style="display:inline-block;padding:6px 14px;margin:0 8px 8px 0;background:rgba(76,141,255,.12);color:#4C8DFF;border-radius:16px;font-size:14px;">SRMR
-自行实现（Bentler 定义）</span>
-</p>
-</div>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/zhuang.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">114</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">195</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">21</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="工具视界"><span class="site-name">工具视界</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout hide-aside" id="content-inner"><div id="page"><h1 class="page-title">SemStudio —— 结构方程建模软件（PLS-SEM 与 CB-SEM）</h1><div id="article-container"><h2 id="一句话">一句话</h2>
+<p><strong>SemStudio</strong> 是一款 Windows
+桌面结构方程建模软件：在一张画布上画好模型，导入问卷数据，一键完成估计，并导出
+APA 三线表与中文判读报告。支持 <strong>PLS-SEM</strong> 与
+<strong>CB-SEM</strong> 两种范式，估计引擎自研，<strong>不需要安装 R 或
+Python 环境</strong>。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>Windows 桌面程序（内测中）</td>
+</tr>
+<tr>
+<td>方法</td>
+<td>PLS-SEM（Mode A/B，path / factorial / centroid 加权）与 CB-SEM（ML
+估计）</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>CSV / Excel / SPSS（.sav）/ Parquet</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>Word / HTML / Markdown 报告，含 APA 三线表、模型图、判读正文</td>
+</tr>
+<tr>
+<td>依赖</td>
+<td>零 R 依赖；CB-SEM 与高级分析可选用 R 组件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="它解决的问题">它解决的问题</h2>
+<p>结构方程模型的估计本身只占几分钟，真正耗时的是<strong>把结果整理成论文能用的形式</strong>：载荷、α、ρA、ρc、AVE、HTMT、Fornell-Larcker、VIF、f²、R²、Q²、间接效应——十几张表、上百个数字，逐个手抄，任何一个抄错都要返工。</p>
+<p>SemStudio
+把这部分自动化：估计完成后，表格、判定（通过/未通过）、以及可直接改写的判读句一起生成。</p>
+<p>下面是一段软件实际输出的判读文本（未经手工修改）：</p>
+<blockquote>
+<p>H1：PEOU 对 PU 的影响为正向且显著（β = 0.408***；t = 8.04，p &lt;
+0.001，95% CI [0.297, 0.500]，f² = 0.200），假设得到支持。</p>
+</blockquote>
+<blockquote>
+<p>结构模型方面，BI 的 R² = 0.316（弱）、ATT 的 R² = 0.232（很弱）、PU
+的 R² = 0.160（很弱）。Stone-Geisser Q² 介于 0.090–0.188，全部大于
+0，说明模型对上述内生构念具有样本外预测相关性。</p>
+</blockquote>
+<h2 id="功能清单">功能清单</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>模块</th>
+<th>能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PLS-SEM</strong></td>
+<td>Mode A（反映性）/ Mode B（形成性）；path、factorial、centroid
+三种内模型加权方案</td>
+</tr>
+<tr>
+<td><strong>信度与效度</strong></td>
+<td>标准化 Cronbach's
+α、ρA（Dijkstra–Henseler）、ρc、AVE、Fornell-Larcker、HTMT、交叉载荷、VIF</td>
+</tr>
+<tr>
+<td><strong>统计推断</strong></td>
+<td>bootstrap 置信区间（percentile / BC /
+BCa），<strong>含间接效应的区间</strong>；f² 效应量；blindfolding
+Q²</td>
+</tr>
+<tr>
+<td><strong>预测能力</strong></td>
+<td>PLSpredict 等价实现（K 折 × R 次交叉验证 + 线性回归基准对比）；IPMA
+重要性–绩效分析</td>
+</tr>
+<tr>
+<td><strong>复杂模型</strong></td>
+<td>高阶构念（两阶段法 /
+重复指标法）；调节效应（乘积指标法自动展开）；多组分析（MGA 置换检验 +
+MICOM）</td>
+</tr>
+<tr>
+<td><strong>CB-SEM</strong></td>
+<td>ML
+估计；χ²、p、CFI、TLI、RMSEA、SRMR、GFI、AGFI、NFI、AIC、BIC；精确
+R²</td>
+</tr>
+<tr>
+<td><strong>报告</strong></td>
+<td>APA 三线表、Fornell-Larcker / HTMT 下三角矩阵、模型图嵌入、runKey
+溯源</td>
+</tr>
+<tr>
+<td><strong>可复现</strong></td>
+<td>纯文本工程文件（可 diff、可进 Git）；每次运行留存 R
+脚本快照与环境指纹</td>
+</tr>
+<tr>
+<td><strong>命令行</strong></td>
+<td>可不启动界面直接跑批量分析并生成报告</td>
+</tr>
+</tbody>
+</table>
+<h2 id="结果示例">结果示例</h2>
+<p>PLS-SEM 的结构模型结果（路径系数、bootstrap 置信区间、f²
+与显著性判定在一张表内）：</p>
 <figure>
 <img src="/semstudio/images/01-results.png"
-alt="SemStudio 路径系数结果" />
-<figcaption aria-hidden="true">SemStudio 路径系数结果</figcaption>
+alt="PLS-SEM 路径系数结果" />
+<figcaption aria-hidden="true">PLS-SEM 路径系数结果</figcaption>
 </figure>
-<p style="text-align:center;color:#999;font-size:13px;margin:-10px 0 34px;">
-路径系数、bootstrap 置信区间、f² 效应量、显著性判定，一张表出全
-</p>
-<hr />
-<h2 id="它解决什么问题">它解决什么问题</h2>
-<p>跑完结构方程模型，最耗时的不是估计，而是<strong>把十几张表手工抄进论文</strong>——载荷、α、ρA、ρc、AVE、HTMT、Fornell-Larcker、VIF、f²、R²、Q²、间接效应，每一个都可能抄错。</p>
-<p>SemStudio
-的做法是：<strong>估计完成后，表格、判定、判读句一起生成</strong>。</p>
-<details style="margin-bottom:28px;">
-<summary style="cursor:pointer;color:#4C8DFF;font-size:15px;">
-看一段真实生成的中文判读（点开）
-</summary>
-<div
-style="background:rgba(127,127,127,.08);border-left:3px solid #4C8DFF;padding:14px 18px;margin-top:12px;font-size:14px;line-height:1.9;">
-<p style="margin:0;">
-H1：PEOU 对 PU 的影响为正向且显著（β = 0.408***；t = 8.04，p &lt;
-0.001，95% CI [0.297, 0.500]，f² = 0.200），假设得到支持。
-</p>
-<p style="margin:8px 0 0;">
-结构模型方面，BI 的 R² = 0.316（弱）、ATT 的 R² = 0.232（很弱）、PU 的
-R² = 0.160（很弱）。Stone-Geisser Q² 介于 0.090–0.188，全部大于
-0，说明模型对上述内生构念具有样本外预测相关性。
-</p>
-</div>
-</details>
-<h2 id="功能">功能</h2>
-<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:30px;">
-<tr style="background:rgba(127,127,127,.08);">
-<th style="padding:10px;border-bottom:1px solid #ddd;text-align:left;width:24%;">
-模块
-</th>
-<th style="padding:10px;border-bottom:1px solid #ddd;text-align:left;">
-能力
-</th>
-</tr>
-<tr>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>PLS-SEM</b>
-</td>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-Mode A（反映性）/ Mode B（形成性）；path、factorial、centroid
-三种加权方案
-</td>
-</tr>
-<tr>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>信度与效度</b>
-</td>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-标准化 Cronbach's
-α、ρA（Dijkstra–Henseler）、ρc、AVE、Fornell-Larcker、HTMT、交叉载荷、VIF
-</td>
-</tr>
-<tr>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>推断</b>
-</td>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-bootstrap 置信区间（percentile / BC / BCa），<b>含间接效应的区间</b>；f²
-效应量；blindfolding Q²
-</td>
-</tr>
-<tr>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>预测</b>
-</td>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-PLSpredict 等价实现（K 折 × R 次交叉验证 + 线性回归基准）；IPMA
-重要性–绩效分析
-</td>
-</tr>
-<tr>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>复杂模型</b>
-</td>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-高阶构念（两阶段法 /
-重复指标法）；调节效应（乘积指标法自动展开）；多组分析（MGA 置换检验 +
-MICOM）
-</td>
-</tr>
-<tr>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>CB-SEM</b>
-</td>
-<td style="padding:10px;border-bottom:1px solid rgba(127,127,127,.15);">
-ML 估计；χ²、p、CFI、TLI、RMSEA、SRMR、GFI、AGFI、NFI、AIC、BIC；精确 R²
-</td>
-</tr>
-<tr>
-<td style="padding:10px;">
-<b>报告</b>
-</td>
-<td style="padding:10px;">
-APA 三线表、Fornell-Larcker / HTMT 下三角矩阵、模型图嵌入、runKey
-溯源；输出 Word / HTML / Markdown
-</td>
-</tr>
-</table>
+<p>建模时画布右侧会实时校验识别性、指标数、样本量与共线性，不必等运行完才发现模型有问题：</p>
 <figure>
 <img src="/semstudio/images/02-canvas.png" alt="画布建模与实时诊断" />
 <figcaption aria-hidden="true">画布建模与实时诊断</figcaption>
 </figure>
-<p style="text-align:center;color:#999;font-size:13px;margin:-10px 0 34px;">
-画完即校验：识别性、指标数、样本量、共线性，右侧实时提示并给出修改建议
-</p>
-<figure>
-<img src="/semstudio/images/03-validity.png" alt="信度与区分效度" />
-<figcaption aria-hidden="true">信度与区分效度</figcaption>
-</figure>
-<p style="text-align:center;color:#999;font-size:13px;margin:-10px 0 34px;">
-α / ρA / ρc / AVE、HTMT 与 Fornell-Larcker
-矩阵，按判定标准自动标注通过与否
-</p>
-<figure>
-<img src="/semstudio/images/04-multigroup.png" alt="多组分析" />
-<figcaption aria-hidden="true">多组分析</figcaption>
-</figure>
-<p style="text-align:center;color:#999;font-size:13px;margin:-10px 0 34px;">
-MGA 置换检验 + MICOM 测量不变性，附 Bonferroni 校正
-</p>
-<figure>
-<img src="/semstudio/images/05-cbsem-dark.png" alt="CB-SEM 拟合指标" />
-<figcaption aria-hidden="true">CB-SEM 拟合指标</figcaption>
-</figure>
-<p style="text-align:center;color:#999;font-size:13px;margin:-10px 0 34px;">
-CB-SEM 完整拟合指标（深色模式）
-</p>
-<hr />
-<h2 id="方法论上的三条取舍">方法论上的三条取舍</h2>
-<p>软件之间的差别，往往不在"有没有某个功能"，而在<strong>口径是否说得清</strong>。</p>
-<h3 id="一口径统一">一、口径统一</h3>
-<p>同一个模型，<code>semopy</code> 用 <code>df·(N−1)</code> 计算
-RMSEA，<code>lavaan</code> / <code>AMOS</code> 用
-<code>df·N</code>，同一份数据会得出 0.0923 与 0.0921
-两个数——作者面对两个数无从解释。</p>
-<p>SemStudio 在 CB-SEM 侧<strong>统一按 lavaan 口径重算
-RMSEA</strong>，并在报告的复现说明里写明这一点。</p>
-<h3 id="二不做缺了就不给">二、不做"缺了就不给"</h3>
-<p><code>semopy</code> 不提供 SRMR。与其在报告里留一个"—"，不如按
-Bentler 的定义自己实现：</p>
-<p><span class="math display">\[ \mathrm{SRMR} =
-\sqrt{\frac{1}{p(p+1)/2}\sum_{i \le
-j}\left[\frac{s_{ij}-\sigma_{ij}}{\sqrt{s_{ii}s_{jj}}}\right]^2}
-\]</span></p>
-<p>CB-SEM 的 R² 也按 <span class="math inline">\(\beta&#39;\Phi\beta /
-(\beta&#39;\Phi\beta + \psi)\)</span> 精确计算，而不是用 <span
-class="math inline">\(\sum \beta^2\)</span>
-近似（后者忽略前驱之间的相关）。</p>
-<h3 id="三数值可验">三、数值可验</h3>
-<p>自研 PLS 引擎与 R 的 <code>cSEM</code> 在 <code>satisfaction</code>
-数据集（n=250，6 构念，27 指标）上逐项比对：</p>
+<h2 id="数值验证">数值验证</h2>
+<p>软件之间的差别，往往不在"有没有某个功能"，而在<strong>口径是否说得清、数值是否可验</strong>。</p>
+<h3 id="与-r-的-csem-对比">与 R 的 cSEM 对比</h3>
+<p>在 cSEM 自带数据集 <code>satisfaction</code>（n=250，6 构念，27
+个指标）上，用相同设置（PLS-PM、Mode A、path 加权、不做
+disattenuation）逐项比对：</p>
 <table>
 <thead>
 <tr>
@@ -415,193 +372,141 @@ class="math inline">\(\sum \beta^2\)</span>
 </tr>
 </tbody>
 </table>
-<p>该量级即 cSEM 自身的收敛容差，可视为数值等价。R 侧引擎与
-<code>lavaan</code> 的 CFA 拟合指标偏差为 2.73e-11。</p>
-<hr />
-<h2 id="与-smartpls-4-amos-的差异">与 SmartPLS 4 / AMOS 的差异</h2>
-<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:30px;">
-<tr style="background:rgba(127,127,127,.08);">
-<th style="padding:10px;border-bottom:1px solid #ddd;text-align:left;">
-能力
-</th>
-<th style="padding:10px;border-bottom:1px solid #ddd;text-align:center;">
-SemStudio
-</th>
-<th style="padding:10px;border-bottom:1px solid #ddd;text-align:center;">
-SmartPLS 4
-</th>
-<th style="padding:10px;border-bottom:1px solid #ddd;text-align:center;">
-AMOS
-</th>
+<p>该量级即 cSEM 自身的收敛容差，可视为数值等价。R 侧引擎与 lavaan 的
+CFA 拟合指标偏差为 <strong>2.73e-11</strong>。</p>
+<h3 id="三处口径处理">三处口径处理</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>问题</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RMSEA 的分母</td>
+<td>semopy 用 <code>df·(N−1)</code>、lavaan/AMOS 用
+<code>df·N</code>，同一数据会得出 0.0923 与 0.0921
+两个值。本软件<strong>统一按 lavaan
+口径重算</strong>，并在报告中注明</td>
 </tr>
 <tr>
-<td style="padding:9px;border-bottom:1px solid rgba(127,127,127,.15);">
-PLS-SEM 全流程
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✓
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✓
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✗
-</td>
+<td>SRMR</td>
+<td>semopy 不提供。按 Bentler 定义自行实现：<span
+class="math inline">\(\mathrm{SRMR}=\sqrt{\frac{1}{p(p+1)/2}\sum_{i\le
+j}\left[\frac{s_{ij}-\sigma_{ij}}{\sqrt{s_{ii}s_{jj}}}\right]^2}\)</span></td>
 </tr>
 <tr>
-<td style="padding:9px;border-bottom:1px solid rgba(127,127,127,.15);">
-CB-SEM（ML）
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✓
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✓
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✓
-</td>
+<td>CB-SEM 的 R²</td>
+<td>按 <span
+class="math inline">\(\beta&#39;\Phi\beta/(\beta&#39;\Phi\beta+\psi)\)</span>
+精确计算，而非 <span class="math inline">\(\sum\beta^2\)</span>
+近似（后者忽略前驱之间的相关）</td>
 </tr>
-<tr>
-<td style="padding:9px;border-bottom:1px solid rgba(127,127,127,.15);">
-高阶构念 / 调节 / MGA / MICOM
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✓
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✓
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-部分
-</td>
-</tr>
-<tr>
-<td style="padding:9px;border-bottom:1px solid rgba(127,127,127,.15);">
-序数指标 WLSMV / 多组测量不变性 / FIML
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-开发中
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-部分
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-部分
-</td>
-</tr>
-<tr>
-<td style="padding:9px;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>纯文本工程文件（可 diff、可进 Git）</b>
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>✓</b>
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✗
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✗
-</td>
-</tr>
-<tr>
-<td style="padding:9px;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>runKey 结果溯源 + R 脚本快照</b>
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>✓</b>
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✗
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✗
-</td>
-</tr>
-<tr>
-<td style="padding:9px;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>中文判读报告（假设逐条结论）</b>
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-<b>✓</b>
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✗
-</td>
-<td style="text-align:center;border-bottom:1px solid rgba(127,127,127,.15);">
-✗
-</td>
-</tr>
-<tr>
-<td style="padding:9px;">
-命令行 / 无界面批量运行
-</td>
-<td style="text-align:center;">
-✓
-</td>
-<td style="text-align:center;">
-✗
-</td>
-<td style="text-align:center;">
-✗
-</td>
-</tr>
+</tbody>
 </table>
-<h2 id="当前的边界如实说明">当前的边界（如实说明）</h2>
-<p>一个诚实的软件应该告诉你它<strong>还做不到什么</strong>：</p>
-<ul>
+<h2 id="与-smartpls-4-amos-的对照">与 SmartPLS 4 / AMOS 的对照</h2>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th style="text-align: center;">SemStudio</th>
+<th style="text-align: center;">SmartPLS 4</th>
+<th style="text-align: center;">AMOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLS-SEM 全流程</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>CB-SEM（ML）与完整拟合指标</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>高阶构念 / 调节 / MGA / MICOM</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">部分</td>
+</tr>
+<tr>
+<td>序数指标 WLSMV / 多组测量不变性 / FIML</td>
+<td style="text-align: center;">开发中</td>
+<td style="text-align: center;">部分</td>
+<td style="text-align: center;">部分</td>
+</tr>
+<tr>
+<td>纯文本工程文件（可 diff、可进 Git）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>runKey 结果溯源 + R 脚本快照</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>中文判读报告（假设逐条结论）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>命令行批量运行</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+</tbody>
+</table>
+<h2 id="当前的边界">当前的边界</h2>
+<p>一个诚实的软件应当说明它<strong>还做不到什么</strong>：</p>
+<ol type="1">
 <li><strong>CB-SEM 只到 ML 这一档</strong>：序数/分类指标的
-WLSMV、多组测量不变性的完整流程、FIML 缺失处理，仍在开发中</li>
+WLSMV、多组测量不变性的完整流程、FIML 缺失处理仍在开发中。</li>
 <li><strong>Q²
 为近似实现</strong>（省略单元格以列均值填补），方向与量级可用，数值不宜与
-SmartPLS 逐位比对</li>
-<li><strong>HTMT 未做 bootstrap 偏倚校正</strong></li>
-<li><strong>p 值来自 bootstrap 标准误的正态近似</strong>，非 t 分布</li>
-<li><strong>调节效应仅实现乘积指标法</strong>，未含潜交互（LMS/QML）</li>
-<li>目前为 <strong>Windows 桌面版</strong>，内测阶段</li>
-</ul>
-<h2 id="获取">获取</h2>
-<p>Windows 内测中。有需要可以通过以下方式联系：</p>
-<ul>
-<li>微信：<strong>canglang12002</strong></li>
-<li>也可以在下方留言，或通过本站「关于」页面的邮箱联系</li>
-</ul>
-<p>如果你做的是
-PLS-SEM（问卷、量表、中介/调节、多组比较），现在就可以直接用它写完一篇论文的分析部分。</p>
-<hr />
-<figure>
-<img src="/semstudio/images/overview.png" alt="功能总览" />
-<figcaption aria-hidden="true">功能总览</figcaption>
-</figure>
-</div>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "SemStudio",
-  "applicationCategory": "ScienceApplication",
-  "applicationSubCategory": "Structural Equation Modeling",
-  "operatingSystem": "Windows",
-  "description": "结构方程建模桌面软件，支持 PLS-SEM 全流程（Mode A/B、BCa bootstrap、Q²、HTMT、IPMA、PLSpredict、MGA/MICOM、高阶构念、调节效应）与 CB-SEM 最大似然估计（CFI、TLI、RMSEA、SRMR 完整拟合指标）。自研估计引擎与 cSEM 数值对齐至 1e-8，一键导出 APA 三线表与中文判读报告。",
-  "softwareVersion": "0.9",
-  "inLanguage": "zh-CN",
-  "keywords": "结构方程模型, PLS-SEM, CB-SEM, SmartPLS, AMOS, lavaan, cSEM, 中介效应, 调节效应, 信效度",
-  "offers": {
-    "@type": "Offer",
-    "availability": "https://schema.org/PreOrder",
-    "description": "Windows 内测中，联系作者获取"
-  },
-  "featureList": [
-    "PLS-SEM：Mode A/B、path/factorial/centroid 加权",
-    "信度与效度：α、ρA、ρc、AVE、Fornell-Larcker、HTMT、交叉载荷、VIF",
-    "bootstrap BCa 置信区间（含间接效应）",
-    "blindfolding Q²、PLSpredict 交叉验证、IPMA",
-    "高阶构念（两阶段法/重复指标法）、调节效应（乘积指标法）、MGA + MICOM",
-    "CB-SEM：ML 估计与完整拟合指标",
-    "APA 三线表与中文判读报告导出（Word/HTML/Markdown）"
-  ]
-}
-</script>
+SmartPLS 逐位比对。</li>
+<li><strong>HTMT 未做 bootstrap 偏倚校正</strong>。</li>
+<li><strong>p 值来自 bootstrap 标准误的正态近似</strong>，而非 t
+分布。</li>
+<li><strong>调节效应仅实现乘积指标法</strong>，未含潜交互（LMS/QML）。</li>
+<li>目前为 <strong>Windows 桌面版</strong>，内测阶段；macOS / Linux
+尚未提供。</li>
+</ol>
+<h2 id="获取与联系">获取与联系</h2>
+<p>Windows 内测中，可以直接加微信获取安装包与使用说明：</p>
+<table>
+<thead>
+<tr>
+<th>联系方式</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>微信</td>
+<td><strong>canglang12002</strong></td>
+</tr>
+<tr>
+<td>称呼</td>
+<td>任公子</td>
+</tr>
+</tbody>
+</table>
+<p>加好友时说明用途（例如"结构方程建模软件"）即可。使用中遇到问题、或者对某个方法学的实现有疑问，也欢迎直接反馈——尤其是
+<strong>PLS-SEM / CB-SEM 的口径问题</strong>，这类反馈最有价值。</p>
 </div></div></main><footer id="footer"><div id="footer-wrap"><div id="ft"><div class="ft-item-1"><div class="t-top"><div class="t-t-l"><p class="ft-t t-l-t">联系方式</p><div class="bg-ad"><div class="contact-info"><div class="contact-item">公众号: 工具视界</div><div class="contact-item">邮箱: 1503329642@qq.com</div><div class="contact-item">微信: canglang12002</div></div></div></div><div class="t-t-r"></div></div></div><div class="ft-item-2"></div></div><div class="copyright">&copy;2020 - 2026  <i id="heartbeat" class="fa fas fa-heartbeat"></i> 任公子</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
   window.MathJax = {
     tex: {
