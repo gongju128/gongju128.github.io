@@ -1,0 +1,900 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>fsQCA Studio —— 模糊集定性比较分析软件（fsQCA / QCA） | 工具视界</title><meta name="author" content="任公子"><meta name="copyright" content="任公子"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="fsQCA Studio 是一款 Windows 桌面模糊集定性比较分析软件（第三版 v3.0）。七步走完 fsQCA 全流程：三锚点校准 → 必要性（含 RoN、四象限、组合必要性）→ 真值表（PRI 风险行、阈值推荐）→ 三种解与 ● ⊗ • ⊘ 组态表 → 30 项稳健性 → 导出 Word 三线表、Excel 与可复现 R 脚本。另含面板&#x2F;时序 QCA 五种做法与动态 QCA。内置 R 运">
+<meta property="og:type" content="website">
+<meta property="og:title" content="fsQCA Studio —— 模糊集定性比较分析软件（fsQCA &#x2F; QCA）">
+<meta property="og:url" content="http://gongju128.github.io/fsqca/index.html">
+<meta property="og:site_name" content="工具视界">
+<meta property="og:description" content="fsQCA Studio 是一款 Windows 桌面模糊集定性比较分析软件（第三版 v3.0）。七步走完 fsQCA 全流程：三锚点校准 → 必要性（含 RoN、四象限、组合必要性）→ 真值表（PRI 风险行、阈值推荐）→ 三种解与 ● ⊗ • ⊘ 组态表 → 30 项稳健性 → 导出 Word 三线表、Excel 与可复现 R 脚本。另含面板&#x2F;时序 QCA 五种做法与动态 QCA。内置 R 运">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://gongju128.github.io/img/zhuang.png">
+<meta property="article:published_time" content="2026-12-08T14:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-08T14:00:00.000Z">
+<meta property="article:author" content="任公子">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://gongju128.github.io/img/zhuang.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://gongju128.github.io/fsqca/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'fsQCA Studio —— 模糊集定性比较分析软件（fsQCA / QCA）',
+  isPost: false,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: false,
+  postUpdate: '2026-12-08 22:00:00'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><!-- hexo injector head_end start -->
+<style>
+#semstudio-banner{
+  --ss-title:#1f2937; --ss-text:#5b6472; --ss-chip-bg:rgba(76,141,255,.12);
+  --ss-chip-fg:#3b6fd4; --ss-border:rgba(76,141,255,.35);
+  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.10) 0%,rgba(124,58,237,.08) 100%);
+  box-sizing:border-box; width:100% !important; max-width:100% !important;
+  flex:0 0 100% !important; display:block; clear:both;
+  margin:0 0 26px !important; border-radius:14px; overflow:hidden;
+  border:1px solid var(--ss-border); background:var(--ss-bg);
+}
+#semstudio-banner .ss-inner{padding:24px 26px;}
+#semstudio-banner .ss-head{display:block; margin:0 0 10px;}
+#semstudio-banner .ss-badge{
+  display:inline-block; padding:3px 10px; border-radius:11px; background:#4C8DFF;
+  color:#fff; font-size:12px; font-weight:600; vertical-align:middle; margin-right:10px;
+}
+#semstudio-banner h2{
+  display:inline; margin:0; font-size:21px; line-height:1.5;
+  font-weight:700; color:var(--ss-title); vertical-align:middle;
+}
+#semstudio-banner .ss-desc{
+  margin:0 0 14px; font-size:14.5px; line-height:1.9; color:var(--ss-text);
+}
+#semstudio-banner .ss-chips{margin:0 0 18px; font-size:13px;}
+#semstudio-banner .ss-chips span{
+  display:inline-block; padding:4px 12px; margin:0 8px 6px 0; border-radius:14px;
+  background:var(--ss-chip-bg); color:var(--ss-chip-fg);
+}
+#semstudio-banner .ss-actions{display:block;}
+#semstudio-banner .ss-btn{
+  display:inline-block; padding:10px 22px; border-radius:8px; background:#4C8DFF;
+  color:#fff !important; font-size:14.5px; font-weight:600; text-decoration:none !important;
+  box-shadow:0 2px 10px rgba(76,141,255,.3); margin:0 10px 6px 0;
+}
+#semstudio-banner .ss-btn.buy{
+  background:transparent; border:1px solid #4C8DFF;
+  color:var(--ss-chip-fg) !important; box-shadow:none;
+}
+#semstudio-banner .ss-contact{
+  display:inline-block; margin:0 0 6px; font-size:14px; color:var(--ss-text);
+  vertical-align:middle;
+}
+#semstudio-banner .ss-contact b{color:var(--ss-chip-fg); font-weight:600;}
+html[data-theme="dark"] #semstudio-banner{
+  --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
+  --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
+  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) #semstudio-banner{
+    --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
+    --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
+    --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
+  }
+}
+@media (max-width:768px){
+  #semstudio-banner .ss-inner{padding:18px 16px;}
+  #semstudio-banner h2{font-size:18px; display:block; margin-top:8px;}
+  #semstudio-banner .ss-desc{font-size:13.5px;}
+}
+</style>
+
+<style>
+/* ---------- 布局修正：让横幅独占一行 ---------- */
+@media screen and (min-width: 901px) {
+  main#content-inner.layout { flex-wrap: wrap; }
+  main#content-inner.layout > #semstudio-banner,
+  main#content-inner.layout > #fsqca-banner {
+    flex: 0 0 100% !important; width: 100% !important;
+    max-width: 100% !important; align-self: flex-start;
+  }
+}
+@media screen and (max-width: 900px) {
+  main#content-inner.layout > #semstudio-banner,
+  main#content-inner.layout > #fsqca-banner {
+    flex: 0 0 auto !important; height: auto !important; width: 100% !important;
+  }
+}
+
+/* ---------- 通用卡壳 ---------- */
+#semstudio-banner, #fsqca-banner {
+  box-sizing: border-box; display: block; clear: both;
+  margin: 0 0 26px !important; border-radius: 14px; overflow: hidden;
+}
+#semstudio-banner .ss-inner, #fsqca-banner .fq-inner { padding: 24px 26px; }
+#semstudio-banner .ss-head, #fsqca-banner .fq-head { display: block; margin: 0 0 10px; }
+#semstudio-banner h2, #fsqca-banner h2 {
+  display: inline; margin: 0; font-size: 21px; line-height: 1.5;
+  font-weight: 700; vertical-align: middle;
+}
+#semstudio-banner .ss-badge, #fsqca-banner .fq-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 11px;
+  color: #fff; font-size: 12px; font-weight: 600; vertical-align: middle; margin-right: 10px;
+}
+#semstudio-banner .ss-desc, #fsqca-banner .fq-desc {
+  margin: 0 0 14px; font-size: 14.5px; line-height: 1.9;
+}
+#semstudio-banner .ss-chips, #fsqca-banner .fq-chips { margin: 0 0 18px; font-size: 13px; }
+#semstudio-banner .ss-chips span, #fsqca-banner .fq-chips span {
+  display: inline-block; padding: 4px 12px; margin: 0 8px 6px 0; border-radius: 14px;
+}
+#semstudio-banner .ss-actions, #fsqca-banner .fq-actions { display: block; }
+#semstudio-banner .ss-btn, #fsqca-banner .fq-btn {
+  display: inline-block; padding: 10px 22px; border-radius: 8px;
+  color: #fff !important; font-size: 14.5px; font-weight: 600; text-decoration: none !important;
+  margin: 0 10px 6px 0;
+}
+#semstudio-banner .ss-btn.buy, #fsqca-banner .fq-btn.buy {
+  background: transparent !important; box-shadow: none !important;
+}
+#semstudio-banner .ss-contact, #fsqca-banner .fq-contact {
+  display: inline-block; margin: 0 0 6px; font-size: 14px; vertical-align: middle;
+}
+#semstudio-banner .ss-contact b, #fsqca-banner .fq-contact b { font-weight: 600; }
+
+/* ---------- SemStudio：蓝 ---------- */
+#semstudio-banner {
+  --ss-title:#1f2937; --ss-text:#5b6472; --ss-chip-bg:rgba(76,141,255,.12);
+  --ss-chip-fg:#3b6fd4; --ss-border:rgba(76,141,255,.35);
+  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.10) 0%,rgba(124,58,237,.08) 100%);
+  border:1px solid var(--ss-border); background:var(--ss-bg);
+}
+#semstudio-banner h2 { color: var(--ss-title); }
+#semstudio-banner .ss-badge { background:#4C8DFF; }
+#semstudio-banner .ss-desc { color: var(--ss-text); }
+#semstudio-banner .ss-chips span { background:var(--ss-chip-bg); color:var(--ss-chip-fg); }
+#semstudio-banner .ss-btn { background:#4C8DFF; box-shadow:0 2px 10px rgba(76,141,255,.3); }
+#semstudio-banner .ss-btn.buy { border:1px solid #4C8DFF; color:var(--ss-chip-fg) !important; }
+#semstudio-banner .ss-contact { color: var(--ss-text); }
+#semstudio-banner .ss-contact b { color: var(--ss-chip-fg); }
+
+/* ---------- fsQCA：绿 ---------- */
+#fsqca-banner {
+  --fq-title:#1f2937; --fq-text:#5b6472; --fq-chip-bg:rgba(18,160,90,.12);
+  --fq-chip-fg:#0e8a52; --fq-border:rgba(18,160,90,.35);
+  --fq-bg:linear-gradient(135deg,rgba(18,160,90,.11) 0%,rgba(13,148,136,.09) 100%);
+  border:1px solid var(--fq-border); background:var(--fq-bg);
+}
+#fsqca-banner h2 { color: var(--fq-title); }
+#fsqca-banner .fq-badge { background:#12A05A; }
+#fsqca-banner .fq-desc { color: var(--fq-text); }
+#fsqca-banner .fq-chips span { background:var(--fq-chip-bg); color:var(--fq-chip-fg); }
+#fsqca-banner .fq-btn { background:#12A05A; box-shadow:0 2px 10px rgba(18,160,90,.3); }
+#fsqca-banner .fq-btn.buy { border:1px solid #12A05A; color:var(--fq-chip-fg) !important; }
+#fsqca-banner .fq-contact { color: var(--fq-text); }
+#fsqca-banner .fq-contact b { color: var(--fq-chip-fg); }
+
+/* ---------- 深色模式 ---------- */
+html[data-theme="dark"] #semstudio-banner{
+  --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
+  --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
+  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
+}
+html[data-theme="dark"] #fsqca-banner{
+  --fq-title:#e8ecf2; --fq-text:#a8b2c1; --fq-chip-bg:rgba(18,160,90,.20);
+  --fq-chip-fg:#5fd6a0; --fq-border:rgba(18,160,90,.32);
+  --fq-bg:linear-gradient(135deg,rgba(18,160,90,.16) 0%,rgba(13,148,136,.12) 100%);
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) #semstudio-banner{
+    --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
+    --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
+    --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
+  }
+  html:not([data-theme="light"]) #fsqca-banner{
+    --fq-title:#e8ecf2; --fq-text:#a8b2c1; --fq-chip-bg:rgba(18,160,90,.20);
+    --fq-chip-fg:#5fd6a0; --fq-border:rgba(18,160,90,.32);
+    --fq-bg:linear-gradient(135deg,rgba(18,160,90,.16) 0%,rgba(13,148,136,.12) 100%);
+  }
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:768px){
+  #semstudio-banner .ss-inner, #fsqca-banner .fq-inner { padding:18px 16px; }
+  #semstudio-banner h2, #fsqca-banner h2 { font-size:18px; display:block; margin-top:8px; }
+  #semstudio-banner .ss-desc, #fsqca-banner .fq-desc { font-size:13.5px; }
+}
+</style>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/zhuang.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">114</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">195</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">21</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div><div class="menus_item"><a class="site-page" href="/fsqca/"><i class="fa-fw fas fa-diagram-project"></i><span> fsQCA</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="工具视界"><span class="site-name">工具视界</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div><div class="menus_item"><a class="site-page" href="/fsqca/"><i class="fa-fw fas fa-diagram-project"></i><span> fsQCA</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout hide-aside" id="content-inner"><div id="page"><h1 class="page-title">fsQCA Studio —— 模糊集定性比较分析软件（fsQCA / QCA）</h1><div id="article-container"><h2 id="一句话">一句话</h2>
+<p><strong>fsQCA Studio</strong> 是一款 Windows
+桌面模糊集定性比较分析软件：导入 CSV /
+Excel，用三锚点把变量校准成隶属度，一路点完必要性 → 真值表 → 组态 →
+稳健性，最后导出 <strong>Word 三线表、Excel 全结果与可复现 R
+脚本</strong>。</p>
+<p>内置 R
+运行环境与全部依赖包，<strong>解压即用、离线可用</strong>——不需要装
+R，也不需要写代码。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>Windows 10 / 11（64 位），免安装绿色版，可整包拷到另一台电脑</td>
+</tr>
+<tr>
+<td>方法</td>
+<td>fsQCA（模糊集）/ csQCA（清晰集）；面板与时序 QCA 五种做法；动态
+QCA（TDQCA、成长 QCA）</td>
+</tr>
+<tr>
+<td>分析引擎</td>
+<td>调用 R <code>QCA</code> 包（<code>calibrate</code> /
+<code>truthTable</code> / <code>minimize</code> / <code>pof</code> /
+<code>superSubset</code>），口径与官方一致</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>CSV / Excel（.xlsx、.xls）/ 从 Excel
+直接粘贴；一行一个案例，面板数据为一行一个「个体-时期」</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>HTML 报告、Word 三线表、Excel（11 张工作表）、PDF
+图表册、<strong>可复现 R 脚本</strong></td>
+</tr>
+<tr>
+<td>依赖</td>
+<td>内置 R 4.4.2 + 149 个依赖包，离线可用；也可改用系统 R</td>
+</tr>
+<tr>
+<td>示例数据</td>
+<td>4 套内置示例（N=120 / 31 / 18 / 32），一键载入，跑通全流程</td>
+</tr>
+</tbody>
+</table>
+<h2 id="它解决的问题">它解决的问题</h2>
+<p>校准、真值表、布尔最小化本身几分钟就能跑完。真正花时间的是<strong>把结论说清楚、并且证明它站得住</strong>：</p>
+<p>锚点凭什么取 2 / 4 / 6？必要性 0.94
+的那个条件，是发现还是"平凡必要条件"？一致性达标但 PRI 只有 0.55
+的行，算不算同时子集关系？阈值换个 0.05
+结论还成立吗？以及最后——<strong>审稿人索要"数据与代码"的时候，你手上有东西可发吗</strong>？</p>
+<p>fsQCA Studio
+把这四件事做成了点按钮就能得到结果。下面两段是软件实际输出的文本（未经手工修改）：</p>
+<blockquote>
+<p>中间解 2 条组态：C1 高管支持 × 组织敏捷性（一致性 0.974、PRI
+0.964、原始覆盖度 0.502、29 个案例）；C2 数字人才 × 外部伙伴（0.962 /
+0.948 / 0.563、35 个案例）。<strong>解的一致性 0.960，解的覆盖度
+82.4%</strong>，核心条件：高管支持、组织敏捷性。</p>
+</blockquote>
+<blockquote>
+<p>稳健性检验：30 项检验（30 项成功）｜与基线完全一致率
+<strong>77%</strong>｜平均路径重叠 <strong>0.85</strong>｜基线路径保留率
+<strong>92%</strong>。判定为"较稳健"：23%
+的扰动下组态结构发生变化，但基线路径平均仍有 92%
+保留；建议在论文中报告稳健性矩阵并说明变化来源。</p>
+</blockquote>
+<h2 id="功能清单">功能清单</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>模块</th>
+<th>能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>校准</strong></td>
+<td>直接法（分位数
+5/50/95、10/50/90、2.5/50/97.5）、自定义理论锚点、二分、已是隶属度；逐变量设方法与方向（反向变量自动取反）；锚点落在
+0.5 的案例自动检测并提示微调；偏态变量告警</td>
+</tr>
+<tr>
+<td><strong>必要性</strong></td>
+<td>一致性、覆盖度、<strong>RoN（Relevance of Necessity）</strong>
+与"平凡必要条件"判定；必要性 XY 图；<strong>四象限图</strong>（一致性与
+RoN 一屏分清"必要且重要"与"必要但平凡"）；<strong>组合必要性 /
+组合充分性</strong>（<code>superSubset</code>，处理"单条件都不必要"的标准追问）</td>
+</tr>
+<tr>
+<td><strong>真值表</strong></td>
+<td>逻辑余项占比与有限多样性提示；自动标出<strong>一致性达标但 PRI &lt;
+0.70</strong>
+的行并说明"同时子集关系"；按一致性分数断层<strong>一键推荐阈值</strong>；阈值敏感性表</td>
+</tr>
+<tr>
+<td><strong>组态分析</strong></td>
+<td>复杂解 / 简约解 /
+中间解并列；中间解自动区分<strong>核心条件</strong>（●
+⊗）与<strong>边缘条件</strong>（• ⊘）；路径 XY
+图；<strong>等价解枚举</strong>（多组等价模型全列出 +
+共识条件）；<strong>运行对比（结果 diff）</strong>（改设定后保留 / 新增
+/ 消失的路径 + Jaccard）；<strong>组态隶属度矩阵</strong>（案例 ×
+组态）；📋 一键复制为制表符，直接粘进 Word</td>
+</tr>
+<tr>
+<td><strong>稳健性</strong></td>
+<td>五类扰动一键跑 20–40 项：校准锚点、一致性 / PRI /
+频数阈值、方向性期望、逐条剔除条件、留一法剔除案例；输出稳健性矩阵 +
+中文结论 + 最稳定的核心条件</td>
+</tr>
+<tr>
+<td><strong>面板 / 时序 QCA</strong></td>
+<td>面板体检、Pooled + 分群稳健性、三步法（pooled / between / within 及
+within 逐个体明细）、时序 QCA（趋势集 ↑/↓ 与滞后集）、两步
+QCA、二分阈值扫描</td>
+</tr>
+<tr>
+<td><strong>动态 QCA（第三版）</strong></td>
+<td><strong>TDQCA 时间差分</strong>、<strong>成长 QCA（LG-QCA /
+CG-QCA）</strong>、组态 → 组态的复杂中介、SEM
+中介内嵌（<code>lavaan</code>）</td>
+</tr>
+<tr>
+<td><strong>复杂中介衔接</strong></td>
+<td>组态隶属度 CSV + <strong>R 中介脚本</strong>（<code>mediation</code>
+逐路径 Bootstrap、<code>lavaan</code> 链式模板）+ <strong>SPSS
+语法</strong>（PROCESS Model 4 / 6 / 83 / 84）；Excel
+报告含「组态隶属度」「路径对照」两张表</td>
+</tr>
+<tr>
+<td><strong>出图与样式</strong></td>
+<td>组态路径图、必要性 XY 图、四象限图、隶属度分布图、路径 XY
+图、分组一致性趋势图等；<strong>标题 / 轴标签 / 图例名 / 系列名 / 字体 /
+字号</strong>都可改，导出 PNG（默认 300dpi）/ PDF / SVG，另有 PDF
+图表册</td>
+</tr>
+<tr>
+<td><strong>报告导出</strong></td>
+<td>HTML 报告、Word 三线表、Excel 11 张表（校准 / 必要性 / 真值表 / 组态
+/ 组态隶属度 / 路径对照 / 三种解 / 路径统计 / 精确检验 / 校准后数据 /
+参数快照）、<strong>可复现 R 脚本</strong></td>
+</tr>
+<tr>
+<td><strong>学习支持</strong></td>
+<td>9 节引导教程、22 条术语速查、13 项论文自查清单、8
+条常见错误自查、新手引导浮层；随包附 <strong>16 章 44
+张截图的手把手教程（PDF）</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="结果示例">结果示例</h2>
+<p>组态表是 fsQCA 论文的门面。软件直接画成审稿人熟悉的样子：●
+核心条件存在、⊗ 核心条件缺席、• 边缘条件存在、⊘
+边缘条件缺席，右侧接一致性、PRI、原始覆盖度、唯一覆盖度、案例数与典型案例：</p>
+<figure>
+<img src="/fsqca/images/05-result.png"
+alt="组态表（中间解）与核心条件" />
+<figcaption aria-hidden="true">组态表（中间解）与核心条件</figcaption>
+</figure>
+<p>改锚点、改阈值之后结论到底变没变，是答辩现场最容易被问倒的地方。勾一下要扰动的方面，30
+项检验一次跑完：</p>
+<figure>
+<img src="/fsqca/images/06-robustness.png" alt="稳健性检验矩阵与结论" />
+<figcaption aria-hidden="true">稳健性检验矩阵与结论</figcaption>
+</figure>
+<h2 id="七个步骤一条线走完">七个步骤，一条线走完</h2>
+<p>界面顶部是一条进度条，走完就得到论文要的东西：<strong>① 数据 → ② 校准
+→ ③ 必要性 → ④ 真值表 → ⑤ 组态 → ⑥ 稳健性 → ⑦
+报告导出</strong>。每一步左边是参数（每个参数旁有 <code>?</code>
+即时解释），右边是结果与"这一步在干什么"的提示。</p>
+<figure>
+<img src="/fsqca/images/01-data.png"
+alt="数据页：载入内置 120 家企业示例" />
+<figcaption aria-hidden="true">数据页：载入内置 120
+家企业示例</figcaption>
+</figure>
+<h3
+id="校准三个锚点实时告诉你哪里不对">校准：三个锚点，实时告诉你哪里不对</h3>
+<p>直接法支持分位数锚点与自定义理论锚点，逐变量设方向。软件当场检查三件事：有没有案例恰好落在
+0.5（"亦此亦彼"）、校准后是否严重偏态（该条件解释力弱）、锚点是否落在数据范围之外（最大值会被判成完全隶属）。</p>
+<figure>
+<img src="/fsqca/images/02-calibrate.png"
+alt="校准页：锚点与隶属度分布" />
+<figcaption aria-hidden="true">校准页：锚点与隶属度分布</figcaption>
+</figure>
+<h3 id="必要性多数软件没有的-ron">必要性：多数软件没有的 RoN</h3>
+<p>必要性不止看一致性 ≥ 0.90 与覆盖度，还给 <strong>RoN</strong>。RoN
+&lt; 0.5
+的条件是<strong>"平凡必要条件"</strong>——它在几乎所有案例里都成立（比如"存在组织"），一致性很高，却几乎没有解释价值。很多论文把这种条件当成核心发现，是审稿意见的高频靶子。</p>
+<figure>
+<img src="/fsqca/images/03-necessity.png"
+alt="必要性分析（含 RoN）与 XY 图" />
+<figcaption aria-hidden="true">必要性分析（含 RoN）与 XY 图</figcaption>
+</figure>
+<h3 id="真值表自动标出-pri-风险行">真值表：自动标出 PRI 风险行</h3>
+<p>内置示例（N=120，5 个条件）跑出来是 32 行真值表：结果成立 14
+行、逻辑余项 1 行、多样性 97%，其中 <strong>6 行一致性达标但 PRI &lt;
+0.70</strong>，软件在表中直接标红并提示处理建议。阈值拿不准就点「✨
+帮我推荐阈值」，它会在一致性分数的断层处给建议，同时给频数阈值建议。</p>
+<figure>
+<img src="/fsqca/images/04-truthtable.png"
+alt="真值表：阈值、逻辑余项与 PRI 诊断" />
+<figcaption aria-hidden="true">真值表：阈值、逻辑余项与 PRI
+诊断</figcaption>
+</figure>
+<h2
+id="换一套中文情境数据结论同样干净">换一套中文情境数据，结论同样干净</h2>
+<p><strong>31
+个省级行政区的数字政府建设绩效</strong>（条件：财政能力、数字基础设施、领导注意力、考核压力、跨部门协同）。中间解
+4 条路径，核心条件为财政能力与数字基础设施：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>组态</th>
+<th>表达式</th>
+<th>一致性</th>
+<th>原始覆盖度</th>
+<th>典型案例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>fiscal × infra × attention</td>
+<td>0.924</td>
+<td>0.340</td>
+<td>浙江</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>fiscal × infra × pressure</td>
+<td>0.933</td>
+<td>0.416</td>
+<td>黑龙江、上海、贵州、新疆</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>fiscal × infra × coop</td>
+<td>0.973</td>
+<td>0.456</td>
+<td>河北、上海</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>~fiscal × attention × pressure × coop</td>
+<td>0.950</td>
+<td>0.350</td>
+<td>吉林、云南</td>
+</tr>
+</tbody>
+</table>
+<p>解的一致性 0.942、覆盖度 73.7%。翻成人话：<strong>"有钱 +
+有底座"是主干，再叠加注意力、压力或协同中的任一项即可成事；而"没钱但注意力、压力、协同都到位"也是一条独立路径。</strong></p>
+<h2 id="面板-时序-qca五种做法同一页">面板 / 时序
+QCA：五种做法，同一页</h2>
+<p>把面板整理成一行一个「个体-时期」的长表（内置示例：31 省 × 10 年 =
+310 行），选好个体列与时间列即可：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>做法</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td><strong>面板体检</strong></td>
+<td>个体数 / 时期数、是否平衡、缺失单元格、重复观测</td>
+</tr>
+<tr>
+<td>②</td>
+<td><strong>Pooled + 分群稳健性</strong></td>
+<td>逐个剔除个体重算，检验结论是否靠某个个体撑着</td>
+</tr>
+<tr>
+<td>③</td>
+<td><strong>三步法</strong>（Garcia-Castro &amp; Ariño, 2016）</td>
+<td>pooled / between / within 三层对照；within 逐个体明细</td>
+</tr>
+<tr>
+<td>④</td>
+<td><strong>时序 QCA</strong></td>
+<td>趋势集（ΔX 的 ↑ / ↓）或滞后集（t-1 条件）</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td><strong>两步 QCA</strong>（Schneider &amp; Wagemann, 2006）</td>
+<td>远端条件先求组态，近端条件限在子样本内分析</td>
+</tr>
+</tbody>
+</table>
+<p>实测（省级面板，N=310）：</p>
+<ul>
+<li><strong>Pooled</strong>：解一致性 0.971；逐个剔除省份 15
+次，<strong>87% 完全一致</strong> → 高度稳健；</li>
+<li><strong>三步法</strong>：pooled 4 条路径，between 只剩 fiscal ×
+coop（0.999 / 0.434），<strong>pooled 与 between 的路径重叠 Jaccard =
+0.25</strong> → "什么样的省"和"省内怎么变"是两套逻辑；</li>
+<li><strong>时序</strong>：<code>fiscal_up * ~infra_up * infra_down * attention_up</code>（一致性
+0.880、覆盖度 0.270）；</li>
+<li><strong>两步</strong>：远端 fiscal → 子样本 29 个案例 → 近端
+attention × coop（0.828 / 0.854）。</li>
+</ul>
+<figure>
+<img src="/fsqca/images/07-panel.png"
+alt="面板 / 时序 QCA：趋势集组态表" />
+<figcaption aria-hidden="true">面板 / 时序
+QCA：趋势集组态表</figcaption>
+</figure>
+<h2 id="数值口径说得清也验得了">数值口径：说得清，也验得了</h2>
+<p>软件之间的差别，往往不在"有没有某个功能"，而在<strong>口径是否说得清、结果是否可复现</strong>。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>问题</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中间解到底取哪里</td>
+<td>中间解取自 <code>minimize()</code> 的
+<code>i.sol</code>。<strong>这是自写脚本最常踩的坑</strong>：该调用下
+<code>$solution</code>
+返回的是简约解，直接把"简约解"当中间解写进论文的例子不少见</td>
+</tr>
+<tr>
+<td>三种解的关系</td>
+<td>复杂解 / 简约解 /
+中间解并列展示，各自的一致性、PRI、覆盖度都在同一张表里，谁是哪个一眼可辨</td>
+</tr>
+<tr>
+<td>0.5 交叉点</td>
+<td>校准阶段即检测落在 0.5
+的案例，并提示把交叉点挪到两个最近观测值之间，避免"亦此亦彼"被强行二分</td>
+</tr>
+<tr>
+<td>PRI 偏低</td>
+<td>真值表自动标出"一致性达标但 PRI
+偏低"的行并解释这就是同时子集关系，不必等答辩时才被问到</td>
+</tr>
+<tr>
+<td>可复现</td>
+<td>导出的 R
+脚本把数据、锚点、阈值、方向性期望全部写死在代码里，换一台电脑运行得到完全相同的解（已对
+4 套内置示例逐字验证）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>经典结果复现</strong>：内置 Lipset
+民主稳定性数据（N=18，已是隶属度），中间解复现为
+<code>DEV*URB*LIT*STB + DEV*LIT*~IND*STB</code>，与 Ragin (2008)
+教材口径一致——可以拿它验证软件有没有跑偏。</p>
+<h2 id="与-fsqcaragin-官方-guir-qca-包的对照">与 fs/QCA（Ragin 官方
+GUI）、R <code>QCA</code> 包的对照</h2>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th style="text-align: center;">fsQCA Studio</th>
+<th style="text-align: center;">fs/QCA 官方 GUI</th>
+<th style="text-align: center;">R <code>QCA</code> 包</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中文界面与中文解读</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>必要性 RoN / 平凡必要条件判定</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">需自行计算</td>
+</tr>
+<tr>
+<td>PRI 风险行标注与阈值推荐</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>一键稳健性检验（20–40 项）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>组态隶属度矩阵（接回归 / 中介）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>面板 / 时序 QCA 五种做法</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">部分</td>
+</tr>
+<tr>
+<td>等价解枚举 / 运行对比</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">部分（需读 <code>i.sol</code>）</td>
+</tr>
+<tr>
+<td>可复现 R 脚本一键导出</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">本身即代码</td>
+</tr>
+<tr>
+<td>免安装（内置 R 运行时）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗（需装 R 与包）</td>
+</tr>
+<tr>
+<td>复杂中介（组态 → 回归 / SEM / PROCESS）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>表格只描述"开箱能不能点出来"，不评价方法学水平。R <code>QCA</code>
+包是这套软件的引擎，也是学术上最可信的实现之一；fsQCA Studio
+做的是把它的门槛降下来，并把容易被忽略的诊断项摆到台面上。</p>
+</blockquote>
+<h2 id="不会方法也能上手">不会方法也能上手</h2>
+<ul>
+<li><strong>新手引导</strong>：高亮讲解 6 个关键位置，Esc 退出；</li>
+<li><strong>⚡ 一键分析</strong>：自动载入示例数据，七步一次跑完；</li>
+<li><strong>9 节引导教程</strong>：5 分钟跑通全流程 → 锚点怎么定 →
+必要性与充分性的区别 → 真值表与逻辑余项 → 读懂组态表 → 稳健性怎么做 →
+论文写作清单；</li>
+<li><strong>22
+条术语速查</strong>（可搜索）：一致性、覆盖度、PRI、RoN、核心 /
+边缘条件、因果非对称、同时子集关系……</li>
+<li><strong>8 条常见错误自查</strong>（现象 → 原因 → 怎么办）+
+<strong>13 项论文自查清单</strong>。</li>
+</ul>
+<figure>
+<img src="/fsqca/images/08-tutorial.png"
+alt="教程页：引导教程与术语速查" />
+<figcaption aria-hidden="true">教程页：引导教程与术语速查</figcaption>
+</figure>
+<h2 id="当前的边界">当前的边界</h2>
+<p>一个诚实的软件应当说明它<strong>还做不到什么</strong>：</p>
+<ol type="1">
+<li><strong>结果依赖校准与理论论证</strong>，软件不能替代理论论证——锚点选错，跑得再顺也没意义；</li>
+<li><strong>mvQCA（多值集）没有专门界面</strong>：可在"校准 → 二分 /
+分档"里间接实现，但不是原生多值真值表；</li>
+<li><strong>两步 QCA 以"分层"形式提供</strong>，未实现 Schneider &amp;
+Wagemann 的完整两步流程；</li>
+<li><strong>TDQCA 只比较两个确定时点</strong>，中间波动被忽略；</li>
+<li>本实现的 <strong>CG-QCA 用参数化成长特征</strong>（线性 / 二次拟合 +
+残差波动）替代贝叶斯成长系数，可复现但不等同贝叶斯做法；</li>
+<li><strong>SEM
+中介的样本是"组态隶属度"</strong>，不是原始量表分；组态之间常高度相关，共线性明显时应改为逐条组态单建模；</li>
+<li>fsQCA 本身<strong>不产出 a×b 的间接效应</strong>——"复杂中介"是「QCA
+找组态 + 回归 / SEM 做效应检验」的混合设计，不是一条命令算出来的；</li>
+<li>目前为 <strong>Windows 64 位版本</strong>；macOS / Linux
+未提供。免安装版 exe 未做数字签名，首次运行会有 SmartScreen
+提示（点「更多信息 → 仍要运行」即可）。</li>
+</ol>
+<h2 id="获取与联系">获取与联系</h2>
+<p>如需购买或先申请试用，可以直接加微信：</p>
+<table>
+<thead>
+<tr>
+<th>联系方式</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>微信</td>
+<td><strong>canglang12002</strong></td>
+</tr>
+<tr>
+<td>称呼</td>
+<td>任公子</td>
+</tr>
+<tr>
+<td>版本与报价</td>
+<td><a href="/fsqca/buy/">申请购买 →</a></td>
+</tr>
+</tbody>
+</table>
+<p>加好友时说明用途（例如"fsQCA
+第三版"）即可。价格、授权方式与发票等细节见 <a
+href="/fsqca/buy/">申请购买</a> 页面。</p>
+<p>使用中遇到问题、或者对某个方法学的实现有疑问，也欢迎直接反馈——尤其是<strong>校准口径、PRI
+判定、稳健性设计</strong>这类反馈，最有价值。</p>
+</div></div></main><footer id="footer"><div id="footer-wrap"><div id="ft"><div class="ft-item-1"><div class="t-top"><div class="t-t-l"><p class="ft-t t-l-t">联系方式</p><div class="bg-ad"><div class="contact-info"><div class="contact-item">公众号: 工具视界</div><div class="contact-item">邮箱: 1503329642@qq.com</div><div class="contact-item">微信: canglang12002</div></div></div></div><div class="t-t-r"></div></div></div><div class="ft-item-2"></div></div><div class="copyright">&copy;2020 - 2026  <i id="heartbeat" class="fa fas fa-heartbeat"></i> 任公子</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, '']
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
