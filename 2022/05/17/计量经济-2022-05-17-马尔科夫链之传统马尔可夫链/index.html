@@ -154,6 +154,151 @@
       detectApple()
     })(window)</script><!-- hexo injector head_end start -->
 <style>
+/* ---------- 布局修正：让横幅独占一行 ---------- */
+@media screen and (min-width: 901px) {
+  main#content-inner.layout { flex-wrap: wrap; }
+  main#content-inner.layout > #semstudio-banner,
+  main#content-inner.layout > #fsqca-banner,
+  main#content-inner.layout > #spatial-banner {
+    flex: 0 0 100% !important; width: 100% !important;
+    max-width: 100% !important; align-self: flex-start;
+  }
+}
+@media screen and (max-width: 900px) {
+  main#content-inner.layout > #semstudio-banner,
+  main#content-inner.layout > #fsqca-banner,
+  main#content-inner.layout > #spatial-banner {
+    flex: 0 0 auto !important; height: auto !important; width: 100% !important;
+  }
+}
+
+/* ---------- 通用卡壳 ---------- */
+#semstudio-banner, #fsqca-banner, #spatial-banner {
+  box-sizing: border-box; display: block; clear: both;
+  margin: 0 0 26px !important; border-radius: 14px; overflow: hidden;
+}
+#semstudio-banner .ss-inner, #fsqca-banner .fq-inner, #spatial-banner .sp-inner { padding: 24px 26px; }
+#semstudio-banner .ss-head, #fsqca-banner .fq-head, #spatial-banner .sp-head { display: block; margin: 0 0 10px; }
+#semstudio-banner h2, #fsqca-banner h2, #spatial-banner h2 {
+  display: inline; margin: 0; font-size: 21px; line-height: 1.5;
+  font-weight: 700; vertical-align: middle;
+}
+#semstudio-banner .ss-badge, #fsqca-banner .fq-badge, #spatial-banner .sp-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 11px;
+  color: #fff; font-size: 12px; font-weight: 600; vertical-align: middle; margin-right: 10px;
+}
+#semstudio-banner .ss-desc, #fsqca-banner .fq-desc, #spatial-banner .sp-desc {
+  margin: 0 0 14px; font-size: 14.5px; line-height: 1.9;
+}
+#semstudio-banner .ss-chips, #fsqca-banner .fq-chips, #spatial-banner .sp-chips { margin: 0 0 18px; font-size: 13px; }
+#semstudio-banner .ss-chips span, #fsqca-banner .fq-chips span, #spatial-banner .sp-chips span {
+  display: inline-block; padding: 4px 12px; margin: 0 8px 6px 0; border-radius: 14px;
+}
+#semstudio-banner .ss-actions, #fsqca-banner .fq-actions, #spatial-banner .sp-actions { display: block; }
+#semstudio-banner .ss-btn, #fsqca-banner .fq-btn, #spatial-banner .sp-btn {
+  display: inline-block; padding: 10px 22px; border-radius: 8px;
+  color: #fff !important; font-size: 14.5px; font-weight: 600; text-decoration: none !important;
+  margin: 0 10px 6px 0;
+}
+#semstudio-banner .ss-btn.buy, #fsqca-banner .fq-btn.buy, #spatial-banner .sp-btn.buy {
+  background: transparent !important; box-shadow: none !important;
+}
+#semstudio-banner .ss-contact, #fsqca-banner .fq-contact, #spatial-banner .sp-contact {
+  display: inline-block; margin: 0 0 6px; font-size: 14px; vertical-align: middle;
+}
+#semstudio-banner .ss-contact b, #fsqca-banner .fq-contact b, #spatial-banner .sp-contact b { font-weight: 600; }
+
+/* ---------- SemStudio：蓝 ---------- */
+#semstudio-banner {
+  --ss-title:#1f2937; --ss-text:#5b6472; --ss-chip-bg:rgba(76,141,255,.12);
+  --ss-chip-fg:#3b6fd4; --ss-border:rgba(76,141,255,.35);
+  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.10) 0%,rgba(124,58,237,.08) 100%);
+  border:1px solid var(--ss-border); background:var(--ss-bg);
+}
+#semstudio-banner h2 { color: var(--ss-title); }
+#semstudio-banner .ss-badge { background:#4C8DFF; }
+#semstudio-banner .ss-desc { color: var(--ss-text); }
+#semstudio-banner .ss-chips span { background:var(--ss-chip-bg); color:var(--ss-chip-fg); }
+#semstudio-banner .ss-btn { background:#4C8DFF; box-shadow:0 2px 10px rgba(76,141,255,.3); }
+#semstudio-banner .ss-btn.buy { border:1px solid #4C8DFF; color:var(--ss-chip-fg) !important; }
+#semstudio-banner .ss-contact { color: var(--ss-text); }
+#semstudio-banner .ss-contact b { color: var(--ss-chip-fg); }
+
+/* ---------- fsQCA：绿 ---------- */
+#fsqca-banner {
+  --fq-title:#1f2937; --fq-text:#5b6472; --fq-chip-bg:rgba(18,160,90,.12);
+  --fq-chip-fg:#0e8a52; --fq-border:rgba(18,160,90,.35);
+  --fq-bg:linear-gradient(135deg,rgba(18,160,90,.11) 0%,rgba(13,148,136,.09) 100%);
+  border:1px solid var(--fq-border); background:var(--fq-bg);
+}
+#fsqca-banner h2 { color: var(--fq-title); }
+#fsqca-banner .fq-badge { background:#12A05A; }
+#fsqca-banner .fq-desc { color: var(--fq-text); }
+#fsqca-banner .fq-chips span { background:var(--fq-chip-bg); color:var(--fq-chip-fg); }
+#fsqca-banner .fq-btn { background:#12A05A; box-shadow:0 2px 10px rgba(18,160,90,.3); }
+#fsqca-banner .fq-btn.buy { border:1px solid #12A05A; color:var(--fq-chip-fg) !important; }
+#fsqca-banner .fq-contact { color: var(--fq-text); }
+#fsqca-banner .fq-contact b { color: var(--fq-chip-fg); }
+
+/* ---------- 空间计量工作台：琥珀 ---------- */
+#spatial-banner {
+  --sp-title:#1f2937; --sp-text:#5b6472; --sp-chip-bg:rgba(224,123,57,.13);
+  --sp-chip-fg:#b45309; --sp-border:rgba(224,123,57,.38);
+  --sp-bg:linear-gradient(135deg,rgba(224,123,57,.11) 0%,rgba(180,83,9,.08) 100%);
+  border:1px solid var(--sp-border); background:var(--sp-bg);
+}
+#spatial-banner h2 { color: var(--sp-title); }
+#spatial-banner .sp-badge { background:#E07B39; }
+#spatial-banner .sp-desc { color: var(--sp-text); }
+#spatial-banner .sp-chips span { background:var(--sp-chip-bg); color:var(--sp-chip-fg); }
+#spatial-banner .sp-btn { background:#E07B39; box-shadow:0 2px 10px rgba(224,123,57,.3); }
+#spatial-banner .sp-btn.buy { border:1px solid #E07B39; color:var(--sp-chip-fg) !important; }
+#spatial-banner .sp-contact { color: var(--sp-text); }
+#spatial-banner .sp-contact b { color:var(--sp-chip-fg); }
+
+/* ---------- 深色模式 ---------- */
+html[data-theme="dark"] #semstudio-banner{
+  --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
+  --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
+  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
+}
+html[data-theme="dark"] #fsqca-banner{
+  --fq-title:#e8ecf2; --fq-text:#a8b2c1; --fq-chip-bg:rgba(18,160,90,.20);
+  --fq-chip-fg:#5fd6a0; --fq-border:rgba(18,160,90,.32);
+  --fq-bg:linear-gradient(135deg,rgba(18,160,90,.16) 0%,rgba(13,148,136,.12) 100%);
+}
+html[data-theme="dark"] #spatial-banner{
+  --sp-title:#e8ecf2; --sp-text:#a8b2c1; --sp-chip-bg:rgba(224,123,57,.20);
+  --sp-chip-fg:#f0a868; --sp-border:rgba(224,123,57,.34);
+  --sp-bg:linear-gradient(135deg,rgba(224,123,57,.16) 0%,rgba(180,83,9,.12) 100%);
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) #semstudio-banner{
+    --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
+    --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
+    --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
+  }
+  html:not([data-theme="light"]) #fsqca-banner{
+    --fq-title:#e8ecf2; --fq-text:#a8b2c1; --fq-chip-bg:rgba(18,160,90,.20);
+    --fq-chip-fg:#5fd6a0; --fq-border:rgba(18,160,90,.32);
+    --fq-bg:linear-gradient(135deg,rgba(18,160,90,.16) 0%,rgba(13,148,136,.12) 100%);
+  }
+  html:not([data-theme="light"]) #spatial-banner{
+    --sp-title:#e8ecf2; --sp-text:#a8b2c1; --sp-chip-bg:rgba(224,123,57,.20);
+    --sp-chip-fg:#f0a868; --sp-border:rgba(224,123,57,.34);
+    --sp-bg:linear-gradient(135deg,rgba(224,123,57,.16) 0%,rgba(180,83,9,.12) 100%);
+  }
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:768px){
+  #semstudio-banner .ss-inner, #fsqca-banner .fq-inner, #spatial-banner .sp-inner { padding:18px 16px; }
+  #semstudio-banner h2, #fsqca-banner h2, #spatial-banner h2 { font-size:18px; display:block; margin-top:8px; }
+  #semstudio-banner .ss-desc, #fsqca-banner .fq-desc, #spatial-banner .sp-desc { font-size:13.5px; }
+}
+</style>
+
+<style>
 #semstudio-banner{
   --ss-title:#1f2937; --ss-text:#5b6472; --ss-chip-bg:rgba(76,141,255,.12);
   --ss-chip-fg:#3b6fd4; --ss-border:rgba(76,141,255,.35);
@@ -214,124 +359,7 @@ html[data-theme="dark"] #semstudio-banner{
   #semstudio-banner .ss-desc{font-size:13.5px;}
 }
 </style>
-
-<style>
-/* ---------- 布局修正：让横幅独占一行 ---------- */
-@media screen and (min-width: 901px) {
-  main#content-inner.layout { flex-wrap: wrap; }
-  main#content-inner.layout > #semstudio-banner,
-  main#content-inner.layout > #fsqca-banner {
-    flex: 0 0 100% !important; width: 100% !important;
-    max-width: 100% !important; align-self: flex-start;
-  }
-}
-@media screen and (max-width: 900px) {
-  main#content-inner.layout > #semstudio-banner,
-  main#content-inner.layout > #fsqca-banner {
-    flex: 0 0 auto !important; height: auto !important; width: 100% !important;
-  }
-}
-
-/* ---------- 通用卡壳 ---------- */
-#semstudio-banner, #fsqca-banner {
-  box-sizing: border-box; display: block; clear: both;
-  margin: 0 0 26px !important; border-radius: 14px; overflow: hidden;
-}
-#semstudio-banner .ss-inner, #fsqca-banner .fq-inner { padding: 24px 26px; }
-#semstudio-banner .ss-head, #fsqca-banner .fq-head { display: block; margin: 0 0 10px; }
-#semstudio-banner h2, #fsqca-banner h2 {
-  display: inline; margin: 0; font-size: 21px; line-height: 1.5;
-  font-weight: 700; vertical-align: middle;
-}
-#semstudio-banner .ss-badge, #fsqca-banner .fq-badge {
-  display: inline-block; padding: 3px 10px; border-radius: 11px;
-  color: #fff; font-size: 12px; font-weight: 600; vertical-align: middle; margin-right: 10px;
-}
-#semstudio-banner .ss-desc, #fsqca-banner .fq-desc {
-  margin: 0 0 14px; font-size: 14.5px; line-height: 1.9;
-}
-#semstudio-banner .ss-chips, #fsqca-banner .fq-chips { margin: 0 0 18px; font-size: 13px; }
-#semstudio-banner .ss-chips span, #fsqca-banner .fq-chips span {
-  display: inline-block; padding: 4px 12px; margin: 0 8px 6px 0; border-radius: 14px;
-}
-#semstudio-banner .ss-actions, #fsqca-banner .fq-actions { display: block; }
-#semstudio-banner .ss-btn, #fsqca-banner .fq-btn {
-  display: inline-block; padding: 10px 22px; border-radius: 8px;
-  color: #fff !important; font-size: 14.5px; font-weight: 600; text-decoration: none !important;
-  margin: 0 10px 6px 0;
-}
-#semstudio-banner .ss-btn.buy, #fsqca-banner .fq-btn.buy {
-  background: transparent !important; box-shadow: none !important;
-}
-#semstudio-banner .ss-contact, #fsqca-banner .fq-contact {
-  display: inline-block; margin: 0 0 6px; font-size: 14px; vertical-align: middle;
-}
-#semstudio-banner .ss-contact b, #fsqca-banner .fq-contact b { font-weight: 600; }
-
-/* ---------- SemStudio：蓝 ---------- */
-#semstudio-banner {
-  --ss-title:#1f2937; --ss-text:#5b6472; --ss-chip-bg:rgba(76,141,255,.12);
-  --ss-chip-fg:#3b6fd4; --ss-border:rgba(76,141,255,.35);
-  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.10) 0%,rgba(124,58,237,.08) 100%);
-  border:1px solid var(--ss-border); background:var(--ss-bg);
-}
-#semstudio-banner h2 { color: var(--ss-title); }
-#semstudio-banner .ss-badge { background:#4C8DFF; }
-#semstudio-banner .ss-desc { color: var(--ss-text); }
-#semstudio-banner .ss-chips span { background:var(--ss-chip-bg); color:var(--ss-chip-fg); }
-#semstudio-banner .ss-btn { background:#4C8DFF; box-shadow:0 2px 10px rgba(76,141,255,.3); }
-#semstudio-banner .ss-btn.buy { border:1px solid #4C8DFF; color:var(--ss-chip-fg) !important; }
-#semstudio-banner .ss-contact { color: var(--ss-text); }
-#semstudio-banner .ss-contact b { color: var(--ss-chip-fg); }
-
-/* ---------- fsQCA：绿 ---------- */
-#fsqca-banner {
-  --fq-title:#1f2937; --fq-text:#5b6472; --fq-chip-bg:rgba(18,160,90,.12);
-  --fq-chip-fg:#0e8a52; --fq-border:rgba(18,160,90,.35);
-  --fq-bg:linear-gradient(135deg,rgba(18,160,90,.11) 0%,rgba(13,148,136,.09) 100%);
-  border:1px solid var(--fq-border); background:var(--fq-bg);
-}
-#fsqca-banner h2 { color: var(--fq-title); }
-#fsqca-banner .fq-badge { background:#12A05A; }
-#fsqca-banner .fq-desc { color: var(--fq-text); }
-#fsqca-banner .fq-chips span { background:var(--fq-chip-bg); color:var(--fq-chip-fg); }
-#fsqca-banner .fq-btn { background:#12A05A; box-shadow:0 2px 10px rgba(18,160,90,.3); }
-#fsqca-banner .fq-btn.buy { border:1px solid #12A05A; color:var(--fq-chip-fg) !important; }
-#fsqca-banner .fq-contact { color: var(--fq-text); }
-#fsqca-banner .fq-contact b { color: var(--fq-chip-fg); }
-
-/* ---------- 深色模式 ---------- */
-html[data-theme="dark"] #semstudio-banner{
-  --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
-  --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
-  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
-}
-html[data-theme="dark"] #fsqca-banner{
-  --fq-title:#e8ecf2; --fq-text:#a8b2c1; --fq-chip-bg:rgba(18,160,90,.20);
-  --fq-chip-fg:#5fd6a0; --fq-border:rgba(18,160,90,.32);
-  --fq-bg:linear-gradient(135deg,rgba(18,160,90,.16) 0%,rgba(13,148,136,.12) 100%);
-}
-@media (prefers-color-scheme:dark){
-  html:not([data-theme="light"]) #semstudio-banner{
-    --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
-    --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
-    --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
-  }
-  html:not([data-theme="light"]) #fsqca-banner{
-    --fq-title:#e8ecf2; --fq-text:#a8b2c1; --fq-chip-bg:rgba(18,160,90,.20);
-    --fq-chip-fg:#5fd6a0; --fq-border:rgba(18,160,90,.32);
-    --fq-bg:linear-gradient(135deg,rgba(18,160,90,.16) 0%,rgba(13,148,136,.12) 100%);
-  }
-}
-
-/* ---------- 窄屏 ---------- */
-@media (max-width:768px){
-  #semstudio-banner .ss-inner, #fsqca-banner .fq-inner { padding:18px 16px; }
-  #semstudio-banner h2, #fsqca-banner h2 { font-size:18px; display:block; margin-top:8px; }
-  #semstudio-banner .ss-desc, #fsqca-banner .fq-desc { font-size:13.5px; }
-}
-</style>
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/zhuang.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">114</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">195</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">21</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div><div class="menus_item"><a class="site-page" href="/fsqca/"><i class="fa-fw fas fa-diagram-project"></i><span> fsQCA</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="工具视界"><span class="site-name">工具视界</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div><div class="menus_item"><a class="site-page" href="/fsqca/"><i class="fa-fw fas fa-diagram-project"></i><span> fsQCA</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">马尔科夫链之传统马尔可夫链</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2022-05-17T00:00:00.000Z" title="发表于 2022-05-17 08:00:00">2022-05-17</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2024-03-04T05:01:30.279Z" title="更新于 2024-03-04 13:01:30">2024-03-04</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/">计量经济</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="马尔科夫链之传统马尔可夫链"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="post-content" id="article-container"><p>今天推出的是传统马尔可夫链程序。</p>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/zhuang.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">114</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">195</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">21</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div><div class="menus_item"><a class="site-page" href="/spatial/"><i class="fa-fw fas fa-globe-asia"></i><span> 空间计量</span></a></div><div class="menus_item"><a class="site-page" href="/fsqca/"><i class="fa-fw fas fa-diagram-project"></i><span> fsQCA</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="工具视界"><span class="site-name">工具视界</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div><div class="menus_item"><a class="site-page" href="/spatial/"><i class="fa-fw fas fa-globe-asia"></i><span> 空间计量</span></a></div><div class="menus_item"><a class="site-page" href="/fsqca/"><i class="fa-fw fas fa-diagram-project"></i><span> fsQCA</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">马尔科夫链之传统马尔可夫链</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2022-05-17T00:00:00.000Z" title="发表于 2022-05-17 08:00:00">2022-05-17</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2024-03-04T05:01:30.279Z" title="更新于 2024-03-04 13:01:30">2024-03-04</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/">计量经济</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="马尔科夫链之传统马尔可夫链"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="post-content" id="article-container"><p>今天推出的是传统马尔可夫链程序。</p>
 <p>传统马尔科夫链作为一种在时间和状态均为离散条件下满足{X( t ),t ∈
 T}的随机过程，其取值是一个有限的集合M，即状态空间，而T
 则对应各个时期。</p>

@@ -1,0 +1,1350 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>空间计量工作台 —— 空间计量经济学分析软件（50 个模型规格） | 工具视界</title><meta name="author" content="任公子"><meta name="copyright" content="任公子"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="空间计量工作台（Spatial Econometrics Workbench）是一款 Windows 桌面空间计量分析软件，内置便携 R 运行时（298 个包），免安装 R、离线可用。50 个模型规格——横截面 24（SLX &#x2F; SAR &#x2F; SDM &#x2F; SEM &#x2F; SDEM &#x2F; SAC &#x2F; GNS &#x2F; CAR &#x2F; sphet GMM &#x2F; 贝叶斯 &#x2F; 空间 Probit &#x2F; regime）、多方程">
+<meta property="og:type" content="website">
+<meta property="og:title" content="空间计量工作台 —— 空间计量经济学分析软件（50 个模型规格）">
+<meta property="og:url" content="http://gongju128.github.io/spatial/index.html">
+<meta property="og:site_name" content="工具视界">
+<meta property="og:description" content="空间计量工作台（Spatial Econometrics Workbench）是一款 Windows 桌面空间计量分析软件，内置便携 R 运行时（298 个包），免安装 R、离线可用。50 个模型规格——横截面 24（SLX &#x2F; SAR &#x2F; SDM &#x2F; SEM &#x2F; SDEM &#x2F; SAC &#x2F; GNS &#x2F; CAR &#x2F; sphet GMM &#x2F; 贝叶斯 &#x2F; 空间 Probit &#x2F; regime）、多方程">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://gongju128.github.io/img/zhuang.png">
+<meta property="article:published_time" content="2026-12-09T02:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-09T02:30:00.000Z">
+<meta property="article:author" content="任公子">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://gongju128.github.io/img/zhuang.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://gongju128.github.io/spatial/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '空间计量工作台 —— 空间计量经济学分析软件（50 个模型规格）',
+  isPost: false,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: false,
+  postUpdate: '2026-12-09 10:30:00'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><!-- hexo injector head_end start -->
+<style>
+/* ---------- 布局修正：让横幅独占一行 ---------- */
+@media screen and (min-width: 901px) {
+  main#content-inner.layout { flex-wrap: wrap; }
+  main#content-inner.layout > #semstudio-banner,
+  main#content-inner.layout > #fsqca-banner,
+  main#content-inner.layout > #spatial-banner {
+    flex: 0 0 100% !important; width: 100% !important;
+    max-width: 100% !important; align-self: flex-start;
+  }
+}
+@media screen and (max-width: 900px) {
+  main#content-inner.layout > #semstudio-banner,
+  main#content-inner.layout > #fsqca-banner,
+  main#content-inner.layout > #spatial-banner {
+    flex: 0 0 auto !important; height: auto !important; width: 100% !important;
+  }
+}
+
+/* ---------- 通用卡壳 ---------- */
+#semstudio-banner, #fsqca-banner, #spatial-banner {
+  box-sizing: border-box; display: block; clear: both;
+  margin: 0 0 26px !important; border-radius: 14px; overflow: hidden;
+}
+#semstudio-banner .ss-inner, #fsqca-banner .fq-inner, #spatial-banner .sp-inner { padding: 24px 26px; }
+#semstudio-banner .ss-head, #fsqca-banner .fq-head, #spatial-banner .sp-head { display: block; margin: 0 0 10px; }
+#semstudio-banner h2, #fsqca-banner h2, #spatial-banner h2 {
+  display: inline; margin: 0; font-size: 21px; line-height: 1.5;
+  font-weight: 700; vertical-align: middle;
+}
+#semstudio-banner .ss-badge, #fsqca-banner .fq-badge, #spatial-banner .sp-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 11px;
+  color: #fff; font-size: 12px; font-weight: 600; vertical-align: middle; margin-right: 10px;
+}
+#semstudio-banner .ss-desc, #fsqca-banner .fq-desc, #spatial-banner .sp-desc {
+  margin: 0 0 14px; font-size: 14.5px; line-height: 1.9;
+}
+#semstudio-banner .ss-chips, #fsqca-banner .fq-chips, #spatial-banner .sp-chips { margin: 0 0 18px; font-size: 13px; }
+#semstudio-banner .ss-chips span, #fsqca-banner .fq-chips span, #spatial-banner .sp-chips span {
+  display: inline-block; padding: 4px 12px; margin: 0 8px 6px 0; border-radius: 14px;
+}
+#semstudio-banner .ss-actions, #fsqca-banner .fq-actions, #spatial-banner .sp-actions { display: block; }
+#semstudio-banner .ss-btn, #fsqca-banner .fq-btn, #spatial-banner .sp-btn {
+  display: inline-block; padding: 10px 22px; border-radius: 8px;
+  color: #fff !important; font-size: 14.5px; font-weight: 600; text-decoration: none !important;
+  margin: 0 10px 6px 0;
+}
+#semstudio-banner .ss-btn.buy, #fsqca-banner .fq-btn.buy, #spatial-banner .sp-btn.buy {
+  background: transparent !important; box-shadow: none !important;
+}
+#semstudio-banner .ss-contact, #fsqca-banner .fq-contact, #spatial-banner .sp-contact {
+  display: inline-block; margin: 0 0 6px; font-size: 14px; vertical-align: middle;
+}
+#semstudio-banner .ss-contact b, #fsqca-banner .fq-contact b, #spatial-banner .sp-contact b { font-weight: 600; }
+
+/* ---------- SemStudio：蓝 ---------- */
+#semstudio-banner {
+  --ss-title:#1f2937; --ss-text:#5b6472; --ss-chip-bg:rgba(76,141,255,.12);
+  --ss-chip-fg:#3b6fd4; --ss-border:rgba(76,141,255,.35);
+  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.10) 0%,rgba(124,58,237,.08) 100%);
+  border:1px solid var(--ss-border); background:var(--ss-bg);
+}
+#semstudio-banner h2 { color: var(--ss-title); }
+#semstudio-banner .ss-badge { background:#4C8DFF; }
+#semstudio-banner .ss-desc { color: var(--ss-text); }
+#semstudio-banner .ss-chips span { background:var(--ss-chip-bg); color:var(--ss-chip-fg); }
+#semstudio-banner .ss-btn { background:#4C8DFF; box-shadow:0 2px 10px rgba(76,141,255,.3); }
+#semstudio-banner .ss-btn.buy { border:1px solid #4C8DFF; color:var(--ss-chip-fg) !important; }
+#semstudio-banner .ss-contact { color: var(--ss-text); }
+#semstudio-banner .ss-contact b { color: var(--ss-chip-fg); }
+
+/* ---------- fsQCA：绿 ---------- */
+#fsqca-banner {
+  --fq-title:#1f2937; --fq-text:#5b6472; --fq-chip-bg:rgba(18,160,90,.12);
+  --fq-chip-fg:#0e8a52; --fq-border:rgba(18,160,90,.35);
+  --fq-bg:linear-gradient(135deg,rgba(18,160,90,.11) 0%,rgba(13,148,136,.09) 100%);
+  border:1px solid var(--fq-border); background:var(--fq-bg);
+}
+#fsqca-banner h2 { color: var(--fq-title); }
+#fsqca-banner .fq-badge { background:#12A05A; }
+#fsqca-banner .fq-desc { color: var(--fq-text); }
+#fsqca-banner .fq-chips span { background:var(--fq-chip-bg); color:var(--fq-chip-fg); }
+#fsqca-banner .fq-btn { background:#12A05A; box-shadow:0 2px 10px rgba(18,160,90,.3); }
+#fsqca-banner .fq-btn.buy { border:1px solid #12A05A; color:var(--fq-chip-fg) !important; }
+#fsqca-banner .fq-contact { color: var(--fq-text); }
+#fsqca-banner .fq-contact b { color: var(--fq-chip-fg); }
+
+/* ---------- 空间计量工作台：琥珀 ---------- */
+#spatial-banner {
+  --sp-title:#1f2937; --sp-text:#5b6472; --sp-chip-bg:rgba(224,123,57,.13);
+  --sp-chip-fg:#b45309; --sp-border:rgba(224,123,57,.38);
+  --sp-bg:linear-gradient(135deg,rgba(224,123,57,.11) 0%,rgba(180,83,9,.08) 100%);
+  border:1px solid var(--sp-border); background:var(--sp-bg);
+}
+#spatial-banner h2 { color: var(--sp-title); }
+#spatial-banner .sp-badge { background:#E07B39; }
+#spatial-banner .sp-desc { color: var(--sp-text); }
+#spatial-banner .sp-chips span { background:var(--sp-chip-bg); color:var(--sp-chip-fg); }
+#spatial-banner .sp-btn { background:#E07B39; box-shadow:0 2px 10px rgba(224,123,57,.3); }
+#spatial-banner .sp-btn.buy { border:1px solid #E07B39; color:var(--sp-chip-fg) !important; }
+#spatial-banner .sp-contact { color: var(--sp-text); }
+#spatial-banner .sp-contact b { color:var(--sp-chip-fg); }
+
+/* ---------- 深色模式 ---------- */
+html[data-theme="dark"] #semstudio-banner{
+  --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
+  --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
+  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
+}
+html[data-theme="dark"] #fsqca-banner{
+  --fq-title:#e8ecf2; --fq-text:#a8b2c1; --fq-chip-bg:rgba(18,160,90,.20);
+  --fq-chip-fg:#5fd6a0; --fq-border:rgba(18,160,90,.32);
+  --fq-bg:linear-gradient(135deg,rgba(18,160,90,.16) 0%,rgba(13,148,136,.12) 100%);
+}
+html[data-theme="dark"] #spatial-banner{
+  --sp-title:#e8ecf2; --sp-text:#a8b2c1; --sp-chip-bg:rgba(224,123,57,.20);
+  --sp-chip-fg:#f0a868; --sp-border:rgba(224,123,57,.34);
+  --sp-bg:linear-gradient(135deg,rgba(224,123,57,.16) 0%,rgba(180,83,9,.12) 100%);
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) #semstudio-banner{
+    --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
+    --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
+    --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
+  }
+  html:not([data-theme="light"]) #fsqca-banner{
+    --fq-title:#e8ecf2; --fq-text:#a8b2c1; --fq-chip-bg:rgba(18,160,90,.20);
+    --fq-chip-fg:#5fd6a0; --fq-border:rgba(18,160,90,.32);
+    --fq-bg:linear-gradient(135deg,rgba(18,160,90,.16) 0%,rgba(13,148,136,.12) 100%);
+  }
+  html:not([data-theme="light"]) #spatial-banner{
+    --sp-title:#e8ecf2; --sp-text:#a8b2c1; --sp-chip-bg:rgba(224,123,57,.20);
+    --sp-chip-fg:#f0a868; --sp-border:rgba(224,123,57,.34);
+    --sp-bg:linear-gradient(135deg,rgba(224,123,57,.16) 0%,rgba(180,83,9,.12) 100%);
+  }
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:768px){
+  #semstudio-banner .ss-inner, #fsqca-banner .fq-inner, #spatial-banner .sp-inner { padding:18px 16px; }
+  #semstudio-banner h2, #fsqca-banner h2, #spatial-banner h2 { font-size:18px; display:block; margin-top:8px; }
+  #semstudio-banner .ss-desc, #fsqca-banner .fq-desc, #spatial-banner .sp-desc { font-size:13.5px; }
+}
+</style>
+
+<style>
+#semstudio-banner{
+  --ss-title:#1f2937; --ss-text:#5b6472; --ss-chip-bg:rgba(76,141,255,.12);
+  --ss-chip-fg:#3b6fd4; --ss-border:rgba(76,141,255,.35);
+  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.10) 0%,rgba(124,58,237,.08) 100%);
+  box-sizing:border-box; width:100% !important; max-width:100% !important;
+  flex:0 0 100% !important; display:block; clear:both;
+  margin:0 0 26px !important; border-radius:14px; overflow:hidden;
+  border:1px solid var(--ss-border); background:var(--ss-bg);
+}
+#semstudio-banner .ss-inner{padding:24px 26px;}
+#semstudio-banner .ss-head{display:block; margin:0 0 10px;}
+#semstudio-banner .ss-badge{
+  display:inline-block; padding:3px 10px; border-radius:11px; background:#4C8DFF;
+  color:#fff; font-size:12px; font-weight:600; vertical-align:middle; margin-right:10px;
+}
+#semstudio-banner h2{
+  display:inline; margin:0; font-size:21px; line-height:1.5;
+  font-weight:700; color:var(--ss-title); vertical-align:middle;
+}
+#semstudio-banner .ss-desc{
+  margin:0 0 14px; font-size:14.5px; line-height:1.9; color:var(--ss-text);
+}
+#semstudio-banner .ss-chips{margin:0 0 18px; font-size:13px;}
+#semstudio-banner .ss-chips span{
+  display:inline-block; padding:4px 12px; margin:0 8px 6px 0; border-radius:14px;
+  background:var(--ss-chip-bg); color:var(--ss-chip-fg);
+}
+#semstudio-banner .ss-actions{display:block;}
+#semstudio-banner .ss-btn{
+  display:inline-block; padding:10px 22px; border-radius:8px; background:#4C8DFF;
+  color:#fff !important; font-size:14.5px; font-weight:600; text-decoration:none !important;
+  box-shadow:0 2px 10px rgba(76,141,255,.3); margin:0 10px 6px 0;
+}
+#semstudio-banner .ss-btn.buy{
+  background:transparent; border:1px solid #4C8DFF;
+  color:var(--ss-chip-fg) !important; box-shadow:none;
+}
+#semstudio-banner .ss-contact{
+  display:inline-block; margin:0 0 6px; font-size:14px; color:var(--ss-text);
+  vertical-align:middle;
+}
+#semstudio-banner .ss-contact b{color:var(--ss-chip-fg); font-weight:600;}
+html[data-theme="dark"] #semstudio-banner{
+  --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
+  --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
+  --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) #semstudio-banner{
+    --ss-title:#e8ecf2; --ss-text:#a8b2c1; --ss-chip-bg:rgba(76,141,255,.18);
+    --ss-chip-fg:#8fb6ff; --ss-border:rgba(76,141,255,.3);
+    --ss-bg:linear-gradient(135deg,rgba(76,141,255,.15) 0%,rgba(124,58,237,.11) 100%);
+  }
+}
+@media (max-width:768px){
+  #semstudio-banner .ss-inner{padding:18px 16px;}
+  #semstudio-banner h2{font-size:18px; display:block; margin-top:8px;}
+  #semstudio-banner .ss-desc{font-size:13.5px;}
+}
+</style>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/zhuang.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">114</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">195</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">21</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div><div class="menus_item"><a class="site-page" href="/spatial/"><i class="fa-fw fas fa-globe-asia"></i><span> 空间计量</span></a></div><div class="menus_item"><a class="site-page" href="/fsqca/"><i class="fa-fw fas fa-diagram-project"></i><span> fsQCA</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="工具视界"><span class="site-name">工具视界</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%BF%90%E7%AD%B9%E4%BC%98%E5%8C%96/"><i class="fa-fw fas fa-asterisk"></i><span> 运筹优化</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-laptop-code"></i><span> 深度学习</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"><i class="fa-fw fas fa-pencil-ruler"></i><span> 数值计算</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E6%99%BA%E8%83%BD%E7%AE%97%E6%B3%95/"><i class="fa-fw fas fa-frog"></i><span> 智能算法</span></a></div><div class="menus_item"><a class="site-page" href="/categories/%E8%AE%A1%E9%87%8F%E7%BB%8F%E6%B5%8E/"><i class="fa-fw fas fa-book"></i><span> 计量经济</span></a></div><div class="menus_item"><a class="site-page" href="/categories/R%E8%AF%AD%E8%A8%80/"><i class="fa-fw fab fa-r-project"></i><span> R语言</span></a></div><div class="menus_item"><a class="site-page" href="/categories/QLAB/"><i class="fa-fw fas fa-box"></i><span> QLAB</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/semstudio/"><i class="fa-fw fas fa-cube"></i><span> SemStudio</span></a></div><div class="menus_item"><a class="site-page" href="/spatial/"><i class="fa-fw fas fa-globe-asia"></i><span> 空间计量</span></a></div><div class="menus_item"><a class="site-page" href="/fsqca/"><i class="fa-fw fas fa-diagram-project"></i><span> fsQCA</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><main class="layout hide-aside" id="content-inner"><div id="page"><h1 class="page-title">空间计量工作台 —— 空间计量经济学分析软件（50 个模型规格）</h1><div id="article-container"><h2 id="一句话">一句话</h2>
+<p><strong>空间计量工作台</strong>（Spatial Econometrics
+Workbench）是一款 Windows 桌面空间计量分析软件：把 R
+生态里最主流的空间计量模型收进一个图形界面，从「数据 → 权重 → 检验 →
+建模 → 稳健性 →
+报告」一条线走完，并自动算出<strong>直接效应、间接（溢出）效应与总效应</strong>，附带诊断、可复现代码与报告导出。</p>
+<p>内置便携 R 运行时（298 个包），<strong>不需要安装
+R、不需要联网、不需要写代码</strong>，也不需要管理员权限。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>Windows 10 / 11（64
+位）；绿色免安装，整个文件夹可拷到另一台电脑</td>
+</tr>
+<tr>
+<td>模型</td>
+<td><strong>50 个规格</strong>：横截面 24 · 多方程 SUR 8（另含 3SLS）·
+前沿 12 · 扩展 6；另有面板页 5 类引擎、9 种设定</td>
+</tr>
+<tr>
+<td>估计引擎</td>
+<td>R 官方包 <code>spdep</code> <code>spatialreg</code>
+<code>splm</code> <code>plm</code> <code>spsur</code> <code>sphet</code>
+<code>GWmodel</code> <code>mgwrsar</code> <code>CARBayes</code>
+<code>CARBayesST</code> <code>SpatialRDD</code> <code>pcdid</code>
+<code>spatialRF</code> <code>spmoran</code> <code>spldv</code>
+<code>quantreg</code> <code>fixest</code>，口径与官方一致</td>
+</tr>
+<tr>
+<td>检验</td>
+<td>Moran's I / Geary C / LM 与稳健
+LM（<code>slmtest</code>）、LISA、面板 LM · Hausman · BSK · BSJK ·
+<code>rwtest</code>、SUR 的 <code>lmtestspsur</code>、VIF</td>
+</tr>
+<tr>
+<td>权重</td>
+<td>邻接（queen / rook）、KNN、距离阈值、上传矩阵；W / B / C
+三种标准化；支持第二权重矩阵</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>CSV / Excel / RDS / Stata（.dta）/ GeoJSON / GPKG；<strong>10
+套内置示例数据</strong></td>
+</tr>
+<tr>
+<td>输出</td>
+<td>结论速览 → 系数表 → 效应分解（图 + 表）→ 诊断与说明 → 可复现代码 → R
+原始输出；CSV / HTML / Word 报告</td>
+</tr>
+<tr>
+<td>启动</td>
+<td>双击
+exe，自动定位运行时、自检依赖、挑选端口并打开浏览器；关闭控制台即停止</td>
+</tr>
+</tbody>
+</table>
+<h2 id="它解决的问题">它解决的问题</h2>
+<p>空间计量的估计本身只占几分钟。真正花时间的是另外三件事：</p>
+<ol type="1">
+<li><strong>把效应分解算对、讲清。</strong> 空间模型里 <span
+class="math inline">\(\beta\)</span> 不是边际效应。以 SDM（<span
+class="math inline">\(y=\rho
+Wy+X\beta+WX\theta+\varepsilon\)</span>）为例，第 <span
+class="math inline">\(r\)</span> 个解释变量的效应矩阵是 <span
+class="math inline">\(S_r(W)=(I-\rho
+W)^{-1}(I\beta_r+W\theta_r)\)</span>：直接效应取 <span
+class="math inline">\(\mathrm{diag}(S_r)\)</span>
+的均值，总效应取行和均值，间接效应为两者之差。手算这一步最容易错，而它恰恰是审稿人看得最细的地方。</li>
+<li><strong>证明结论不依赖设定。</strong> 权重怎么标准化？邻接换成
+KNN，空间参数还稳吗？残差还留有空间自相关吗？——这三个问题几乎每篇空间计量论文都会被问到。</li>
+<li><strong>把结果整理成论文能用的形式。</strong>
+十几个规格的系数、空间参数、信息准则与效应分解并排放，逐个数抄一遍，抄错一个就要返工。</li>
+</ol>
+<p>工作台把这三件事做成了点按钮：估计完成后，效应分解、诊断清单、可复现代码与比较表一起生成。</p>
+<p>下面三段数字都是软件在<strong>哥伦布犯罪率</strong>示例（<code>columbus</code>，n
+= 49，<code>col.gal.nb</code> 一阶邻接，行标准化
+W；<code>CRIME ~ INC + HOVAL</code>）上的实际输出，未经手工修改：</p>
+<blockquote>
+<p><strong>依赖检验</strong>：因变量 Moran's I = 5.343（p =
+4.58e-08）；OLS 残差 Moran's I = 2.681（p = 0.0037）；RSlag = 7.856（p =
+0.0051）、RSerr = 4.611（p = 0.0318）、SARMA 联合检验 7.889（df = 2，p =
+0.0194）。滞后与误差两类检验同时显著，按 Anselin 的经典判据指向 SAR /
+SDM，而不是单纯的 SEM。</p>
+</blockquote>
+<blockquote>
+<p><strong>SDM 估计</strong>：<span class="math inline">\(\rho =
+0.3825\)</span>（p = 0.0185），对数似然 −182.02、AIC 378.03、BIC
+391.3；<strong>残差 Moran's I = 0.0075（p =
+0.3777）</strong>，空间自相关已消除，模型设定站得住。</p>
+</blockquote>
+<blockquote>
+<p><strong>效应分解</strong>（LeSage–Pace）：INC 的直接效应
+−0.9768、间接（溢出）效应 −0.5440、总效应 −1.5208；HOVAL 依次为
+−0.3116、−0.1735、−0.4852。INC 的<strong>溢出部分约占总效应
+36%</strong>，而系数表里的 <span
+class="math inline">\(\beta=-0.939\)</span> 只相当于总效应的 62%——只报
+β，等于把结论说小了近四成。</p>
+</blockquote>
+<h2 id="功能清单">功能清单</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>模块</th>
+<th>能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据与权重</strong></td>
+<td>10 套内置示例一键载入；上传 CSV / Excel / RDS / Stata / GeoJSON /
+GPKG；指定因变量、协变量、id 与时间列、经纬度；4 种权重来源（邻接 / KNN
+/ 距离 / 上传矩阵）；<strong>5 项数据校验清单 + 7
+项空间权重体检</strong>（孤岛 islands、对称性、行标准化、维度对齐）</td>
+</tr>
+<tr>
+<td><strong>探索与检验</strong></td>
+<td>描述统计、变量分布、VIF 共线性诊断；Moran 散点图、LISA
+分类地图；Moran's I / Geary C / LM 与稳健 LM
+一次跑完并逐项给出结论句；面板 LM · Hausman · BSK · BSJK；SUR 的 LM
+检验</td>
+</tr>
+<tr>
+<td><strong>横截面建模</strong></td>
+<td>24 个规格，含 OLS、SLX、SAR、SDM、SEM、SDEM、SAC、GNS、CAR、SAR
+随机效应、空间 2SLS、<code>gstsls</code>、sphet GMM（lag / error /
+sarar）、空间 HAC、贝叶斯 <code>spBreg</code>（3 种）、空间 Probit（SAR
+/ SEM）、贝叶斯 SAR Probit、SAR Tobit、空间
+regime；<strong>一键标准流程</strong>批量估计 7 个常用规格</td>
+</tr>
+<tr>
+<td><strong>面板建模</strong></td>
+<td><code>plm</code> 非空间基准、<code>spml</code>（ML：within / random
+/ pooling × individual / time / twoways × 无空间项 / lag / error /
+sarar）、<code>spgm</code>（GMM，含额外内生变量与外部工具变量）、<code>spreml</code>（随机效应
++ 空间误差 + 序列相关，<strong>11
+种误差结构</strong>）、<code>SDPDmod</code>（<strong>静态 /
+动态空间面板</strong>，含 <span class="math inline">\(y_{t-1}\)</span>
+与 <span class="math inline">\(W y_{t-1}\)</span>，Lee–Yu 变换）</td>
+</tr>
+<tr>
+<td><strong>多方程 SUR</strong></td>
+<td>8 种规格（SIM / SLX / SLM / SEM / SDM / SDEM / SARAR /
+<strong>GNM</strong>）+ 3SLS + 面板形式；<code>wald_betas</code> /
+<code>wald_deltas</code> / <code>lr_betas</code>
+约束检验；<code>impactspsur</code> 效应分解</td>
+</tr>
+<tr>
+<td><strong>参数验证</strong></td>
+<td>跨引擎互验（<code>spsur</code> vs <code>spatialreg</code>
+逐参数比对）、蒙特卡洛参数恢复、权重矩阵敏感性、eigen / Matrix / LU
+三种数值方法对比</td>
+</tr>
+<tr>
+<td><strong>比较与报告</strong></td>
+<td>模型仓库、比较表（AIC · BIC · R² · 空间参数 · 残差 Moran）、AIC
+条形图、系数森林图、运行日志；导出 CSV、<strong>HTML 报告</strong>与
+<strong>Word 报告</strong>（走 <code>officer</code> /
+<code>flextable</code>，不依赖 pandoc）</td>
+</tr>
+<tr>
+<td><strong>可复现</strong></td>
+<td>每个结果页都带「可复现代码」页签，给出等价 R
+调用；「原始输出」页签保留 R 原生 <code>summary</code></td>
+</tr>
+<tr>
+<td><strong>工程细节</strong></td>
+<td>数值方法失败时<strong>自动换法重试</strong>并把实际方法与原因写进说明；中文路径自动规避；运行日志
+<code>logs/run-*.log</code>；重复双击不会重复启动；顶栏「工具」菜单可保存
+/ 载入工作区（<code>.rds</code>）、派生二值变量、导出 Word</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="九个页签一条线走完一个完整研究">九个页签：一条线走完一个完整研究</h2>
+<p>界面是「左侧参数 → 右侧结果」，顶部九个页签就是研究流程本身：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>页签</th>
+<th>你要做的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>首页</strong></td>
+<td>30 秒上手：三套示例一键载入、模型选择决策树、当前会话状态</td>
+</tr>
+<tr>
+<td><strong>① 数据与权重</strong></td>
+<td>选数据、指定变量角色、构造权重，看校验清单与权重体检</td>
+</tr>
+<tr>
+<td><strong>② 探索与检验</strong></td>
+<td>判断空间依赖是否存在、属于哪一类（滞后 /
+误差），据此决定建模方向</td>
+</tr>
+<tr>
+<td><strong>③ 横截面模型</strong></td>
+<td>24 个规格任选，或点「一键标准流程」批量估计 7 个常用模型</td>
+</tr>
+<tr>
+<td><strong>④ 面板模型</strong></td>
+<td>5 类引擎、9 种设定；一键跑 9 个面板设定</td>
+</tr>
+<tr>
+<td><strong>⑤ 多方程 SUR</strong></td>
+<td>8 种规格；一键把它们全部跑完</td>
+</tr>
+<tr>
+<td><strong>⑥ 参数验证</strong></td>
+<td>回答「我的结果可靠吗」——互验 / 蒙特卡洛 / 权重敏感性 / 数值方法</td>
+</tr>
+<tr>
+<td><strong>⑦ 比较与报告</strong></td>
+<td>横向比较已估计的模型，导出 CSV / HTML / Word</td>
+</tr>
+<tr>
+<td><strong>⑧ 前沿模型</strong></td>
+<td>地理加权家族、空间因果（断点回归 / DID）、贝叶斯层级 CAR</td>
+</tr>
+<tr>
+<td><strong>⑨ 扩展模型</strong></td>
+<td>面板空间杜宾、空间随机森林、Moran
+特征向量滤波、空间二值面板、空间分位数、空间溢出 DID</td>
+</tr>
+</tbody>
+</table>
+<p><strong>每个模型结果页都是统一的六个页签</strong>：结论速览（关键指标卡片）→
+系数表 → 效应分解（图 + 表）→ 诊断与说明 → 可复现代码 →
+原始输出。换模型不必重新学一遍界面。</p>
+<p>顶栏还有一个<strong>全局模型搜索</strong>：输入「杜宾」「GWR」「DID」「分位数」直接跳到对应页签，并提示匹配到几个规格——50
+个规格靠翻页找已经不现实。</p>
+<h2 id="模型清单">模型清单</h2>
+<h3 id="横截面24-个规格">横截面（24 个规格）</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>类别</th>
+<th>规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准与空间滞后</td>
+<td>OLS、SLX、<strong>SAR /
+SLM</strong>、<strong>SDM（空间杜宾）</strong></td>
+</tr>
+<tr>
+<td>空间误差</td>
+<td><strong>SEM</strong>、SDEM</td>
+</tr>
+<tr>
+<td>双参数</td>
+<td>SAC / SARAR(1,1)、<strong>GNS（一般嵌套：ρ + λ +
+Durbin）</strong></td>
+</tr>
+<tr>
+<td>随机效应</td>
+<td>CAR、SAR 随机效应（<code>spautolm</code>）</td>
+</tr>
+<tr>
+<td>GMM / IV</td>
+<td>空间 2SLS（<code>stsls</code>）、广义空间
+2SLS（<code>gstsls</code>）、sphet GMM（lag / error / sarar）、空间 HAC
+稳健 2SLS</td>
+</tr>
+<tr>
+<td>贝叶斯</td>
+<td>贝叶斯 SAR / SEM / SAC（MCMC）</td>
+</tr>
+<tr>
+<td>受限因变量</td>
+<td>空间 Probit（SAR / SEM）、贝叶斯 SAR Probit、贝叶斯 SAR Tobit</td>
+</tr>
+<tr>
+<td>异质性</td>
+<td>空间 regime 模型（不同机制各有系数与空间参数）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="面板5-类引擎9-种设定">面板（5 类引擎，9 种设定）</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>引擎</th>
+<th>能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plm</code></td>
+<td>非空间面板基准（池化 / 固定 / 随机效应），用于对照</td>
+</tr>
+<tr>
+<td><code>spml</code></td>
+<td>ML 估计：<code>within / random / pooling</code> ×
+<code>individual / time / twoways</code> × 无空间项 / lag / error（b ·
+kkp）/ sarar</td>
+</tr>
+<tr>
+<td><code>spgm</code></td>
+<td>GMM：<code>w2sls / b2sls / g2sls / ec2sls</code>，支持额外内生变量与外部工具变量</td>
+</tr>
+<tr>
+<td><code>spreml</code></td>
+<td>随机效应 + 空间误差 + 序列相关，11 种误差结构（含 KKP
+型空间相关随机效应）</td>
+</tr>
+<tr>
+<td><code>SDPDmod</code></td>
+<td>静态 / 动态空间面板，含时间滞后与时空滞后，Lee–Yu 变换</td>
+</tr>
+</tbody>
+</table>
+<h3 id="多方程-sur8-个规格">多方程 SUR（8 个规格）</h3>
+<p><code>SUR-SIM</code> · <code>SUR-SLX</code> · <code>SUR-SLM</code> ·
+<code>SUR-SEM</code> · <code>SUR-SDM</code> · <code>SUR-SDEM</code> ·
+<code>SUR-SARAR</code> ·
+<strong><code>SUR-GNM</code></strong>（最一般：每个方程各有 <span
+class="math inline">\(\rho_g\)</span>、<span
+class="math inline">\(\lambda_g\)</span>、<span
+class="math inline">\(\theta_g\)</span>，并允许跨方程误差相关）；另含
+3SLS、面板 SUR 与 Wald / LR 约束检验。</p>
+<h3 id="前沿模型12-个规格">前沿模型（12 个规格）</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>组别</th>
+<th>规格</th>
+<th>应对的追问</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地理加权</td>
+<td>GWR、稳健
+GWR、GWPR、GWLR、<strong>MGWR</strong>、<strong>GTWR</strong>、MGWRSAR</td>
+<td>「是否考虑空间异质性」</td>
+</tr>
+<tr>
+<td>空间因果</td>
+<td>空间断点回归（<code>SpatialRDD</code>）、交互固定效应
+DID（<code>pcdid</code>）</td>
+<td>「政策评估里平行趋势还成立吗」</td>
+</tr>
+<tr>
+<td>贝叶斯层级</td>
+<td>贝叶斯 CAR（按因变量类型自动匹配分布族）、Leroux CAR、时空
+CARar</td>
+<td>「计数 / 二值 / 时空数据怎么处理」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="扩展模型6-个规格">扩展模型（6 个规格）</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>规格</th>
+<th>解决什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>面板空间杜宾（Panel SDM）</strong></td>
+<td>面板层缺杜宾项：<span class="math inline">\(y=\rho
+Wy+X\beta+WX\theta+\varepsilon\)</span>，附直接 / 间接 / 总效应分解</td>
+</tr>
+<tr>
+<td><strong>空间随机森林（Spatial RF）</strong></td>
+<td>高维非线性 + 空间自相关；输出变量重要性而非系数</td>
+</tr>
+<tr>
+<td><strong>Moran 特征向量滤波（RE-ESF）</strong></td>
+<td>说不清邻接关系时，用 Moran 特征向量吸收空间依赖，不必指定 W
+的具体形式</td>
+</tr>
+<tr>
+<td><strong>空间二值面板</strong></td>
+<td>面板二值因变量的空间 Logit / Probit GMM</td>
+</tr>
+<tr>
+<td><strong>空间分位数回归</strong></td>
+<td>两步 IV-QR：先估 <span class="math inline">\(\rho\)</span>，再对
+<span class="math inline">\(y-\rho Wy\)</span> 做多分位数回归</td>
+</tr>
+<tr>
+<td><strong>空间溢出 DID</strong></td>
+<td>固定效应 DID 中加入 <span class="math inline">\(W\cdot
+D\)</span>、<span class="math inline">\(W^2\cdot
+D\)</span>，分别报告直接处理效应与一阶 / 二阶溢出</td>
+</tr>
+</tbody>
+</table>
+<h2 id="结果示例">结果示例</h2>
+<p>首页即全貌：顶部九个页签与全局模型搜索，中间三张步骤卡片，右侧始终显示当前数据、模式、变量与权重状态（绿色
+= 就绪，橙色 = 未载入）。</p>
+<figure>
+<img src="/spatial/images/01-overview.png" alt="空间计量工作台首页" />
+<figcaption aria-hidden="true">空间计量工作台首页</figcaption>
+</figure>
+<h3 id="先判断依赖再决定模型">先判断依赖，再决定模型</h3>
+<p>Moran's I、Geary C、LM 与稳健 LM、SARMA
+一次跑完，每一项都给出中文结论；左侧同步画出 Moran 散点图与 LISA
+分类地图，直接说明「自相关在哪里」：</p>
+<figure>
+<img src="/spatial/images/02-esda-tests.png"
+alt="Moran / LM / SARMA 检验汇总" />
+<figcaption aria-hidden="true">Moran / LM / SARMA 检验汇总</figcaption>
+</figure>
+<figure>
+<img src="/spatial/images/03-esda-lisa.png" alt="LISA 分类地图" />
+<figcaption aria-hidden="true">LISA 分类地图</figcaption>
+</figure>
+<h3
+id="结论速览五张卡片说清一个模型">结论速览：五张卡片说清一个模型</h3>
+<p>空间参数、对数似然、信息准则、样本量与残差 Moran's I
+摊在一屏，不需要在一堆数字里找重点：</p>
+<figure>
+<img src="/spatial/images/04-sdm-summary.png"
+alt="SDM 结论速览：空间参数与残差诊断" />
+<figcaption aria-hidden="true">SDM
+结论速览：空间参数与残差诊断</figcaption>
+</figure>
+<h3 id="效应分解图与表同时生成">效应分解：图与表同时生成</h3>
+<p>效应分解是空间计量区别于普通回归的核心报告项。工作台按 LeSage–Pace
+公式给出直接效应、间接（溢出）效应与总效应，图可交互、表可一键复制进
+Word：</p>
+<figure>
+<img src="/spatial/images/05-sdm-impacts.png"
+alt="LeSage–Pace 效应分解：直接、间接与总效应" />
+<figcaption aria-hidden="true">LeSage–Pace
+效应分解：直接、间接与总效应</figcaption>
+</figure>
+<figure>
+<img src="/spatial/images/06-sdm-impacts-table.png"
+alt="效应分解表：逐变量的直接 / 间接 / 总效应" />
+<figcaption aria-hidden="true">效应分解表：逐变量的直接 / 间接 /
+总效应</figcaption>
+</figure>
+<h3 id="面板与扩展模型同一套结果页">面板与扩展模型：同一套结果页</h3>
+<p>面板页用 <code>spml</code> 固定效应估计 <code>produc</code> 示例（n =
+816）：空间参数 0.275（p &lt; 2.2e-16）、对数似然 1609.72、AIC −3209.4 /
+BIC −3185.9。<code>splm</code> 把空间参数统一命名为
+<code>lambda</code>，结果页沿用包内命名并标注当前空间结构，可与「可复现代码」「原始输出」两个页签一一对应：</p>
+<figure>
+<img src="/spatial/images/09-panel-summary.png"
+alt="面板模型结论速览" />
+<figcaption aria-hidden="true">面板模型结论速览</figcaption>
+</figure>
+<p>⑨ 扩展模型页的面板空间杜宾（自研 WX 构造 +
+<code>splm</code>），同样给出直接 / 间接 / 总效应：</p>
+<figure>
+<img src="/spatial/images/16-ext-sdm.png"
+alt="⑨ 扩展模型：面板空间杜宾" />
+<figcaption aria-hidden="true">⑨ 扩展模型：面板空间杜宾</figcaption>
+</figure>
+<h3
+id="结果不止于截图代码与原始输出都在">结果不止于截图：代码与原始输出都在</h3>
+<p>每个结果页都有等价的 R 代码，直接复制就能在 R
+里复现同一组数字；「原始输出」页签保留 R 原生
+<code>summary</code>，便于核对口径：</p>
+<figure>
+<img src="/spatial/images/08-sdm-code.png" alt="可复现代码页签" />
+<figcaption aria-hidden="true">可复现代码页签</figcaption>
+</figure>
+<h2 id="参数验证实验室">参数验证实验室</h2>
+<p>这一页是本工作台最值得单独讲的部分。软件之间的差别，往往不在「有没有某个功能」，而在<strong>结论是否经得起推敲、口径是否说得清</strong>。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>验证</th>
+<th>做法</th>
+<th>判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>跨引擎互验</strong></td>
+<td>用 <code>spsur</code> 与 <code>spatialreg</code>
+分别估计同一个模型，逐参数比对</td>
+<td>相对差异 &lt; 0.1% 即认为两套实现一致</td>
+</tr>
+<tr>
+<td><strong>蒙特卡洛参数恢复</strong></td>
+<td>用已知的 ρ / λ 生成空间数据，重复估计，报告估计均值与偏差</td>
+<td>偏差小 ⇒ 估计方法可靠；偏差大 ⇒ 样本太小或 ρ 逼近平稳边界</td>
+</tr>
+<tr>
+<td><strong>权重矩阵敏感性</strong></td>
+<td>同一模型更换标准化方式（W / B / C）与邻接定义（queen / rook / KNN
+不同 k）</td>
+<td>空间参数取值区间窄、符号一致 ⇒ 结论稳健</td>
+</tr>
+<tr>
+<td><strong>数值方法稳健性</strong></td>
+<td>eigen / Matrix / LU 三种行列式算法对比 ρ、logLik 与系数</td>
+<td>三者一致 ⇒ 不存在算法层面的偏差</td>
+</tr>
+</tbody>
+</table>
+<p>实测（SAR 设定，哥伦布示例）：</p>
+<blockquote>
+<p>权重敏感性：W / B / C 三种标准化下空间参数均为
+<strong>0.4039</strong>（p = 0.0008），AIC 376.34、残差 Moran
+0.0294，取值区间 <strong>[0.404,
+0.404]</strong>、符号一致——软件直接给出可以写进论文的句子：「结论对权重矩阵的构造方式不敏感。」</p>
+</blockquote>
+<figure>
+<img src="/spatial/images/11-robustness.png"
+alt="权重矩阵敏感性：W / B / C 三种设定" />
+<figcaption aria-hidden="true">权重矩阵敏感性：W / B / C
+三种设定</figcaption>
+</figure>
+<blockquote>
+<p>跨引擎互验：<code>spsur</code> 估计 ρ =
+0.402017、<code>spatialreg</code> 估计 ρ = 0.403890，相对差异
+−0.46%。判据设在
+0.1%，所以软件<strong>如实报「存在差异」</strong>，并给出自己的解释：「相对差异超过
+0.1% 通常不是算法问题，而是两点：① 权重 style
+不一致（一个用行标准化，一个用二值）；②
+数据行顺序与权重矩阵顺序不匹配。」——互验页的用处是发现问题，不是给结论盖章。</p>
+</blockquote>
+<figure>
+<img src="/spatial/images/13-crosscheck.png"
+alt="跨引擎互验：spsur 与 spatialreg 逐参数比对" />
+<figcaption aria-hidden="true">跨引擎互验：spsur 与 spatialreg
+逐参数比对</figcaption>
+</figure>
+<h2 id="比较与报告">比较与报告</h2>
+<p>跑完的模型自动进入模型仓库。点「一键标准流程」在同一份数据上估计 7
+个规格后，比较表按 AIC 升序排好，空间参数与伪 R²
+并排——下表是软件在哥伦布示例上的原始输出：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: center;">参数个数</th>
+<th>logLik</th>
+<th>AIC</th>
+<th>空间参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAR / SLM</td>
+<td style="text-align: center;">4</td>
+<td>−183.17</td>
+<td><strong>376.34</strong></td>
+<td>ρ = 0.404</td>
+</tr>
+<tr>
+<td>SDM（空间杜宾）</td>
+<td style="text-align: center;">6</td>
+<td>−182.02</td>
+<td>378.03</td>
+<td>ρ = 0.383</td>
+</tr>
+<tr>
+<td>SAC / SARAR(1,1)</td>
+<td style="text-align: center;">5</td>
+<td>−183.06</td>
+<td>378.12</td>
+<td>ρ = 0.443；λ = −0.272</td>
+</tr>
+<tr>
+<td>SEM（空间误差）</td>
+<td style="text-align: center;">4</td>
+<td>−184.16</td>
+<td>378.31</td>
+<td>λ = 0.521</td>
+</tr>
+<tr>
+<td>SDEM（空间杜宾误差）</td>
+<td style="text-align: center;">6</td>
+<td>−182.23</td>
+<td>378.47</td>
+<td>λ = 0.376</td>
+</tr>
+<tr>
+<td>SLX</td>
+<td style="text-align: center;">5</td>
+<td>−184.10</td>
+<td>380.20</td>
+<td>—（伪 R² 0.6085）</td>
+</tr>
+<tr>
+<td>OLS 基准</td>
+<td style="text-align: center;">3</td>
+<td>−187.38</td>
+<td>382.75</td>
+<td>—（伪 R² 0.5524）</td>
+</tr>
+</tbody>
+</table>
+<p>七个规格的 AIC 全部挤在 376–383 这 7
+个点的区间里，<strong>信息准则本身分不出高下</strong>——这正是需要再看残差空间自相关（SDM
+的残差 Moran's I = 0.0075，p = 0.3777）与效应分解的地方。AIC
+条形图与系数森林图用于直观比较，成品可一键导出 CSV、HTML 或 Word：</p>
+<figure>
+<img src="/spatial/images/14-compare.png"
+alt="模型比较表：七个规格的 AIC / BIC 与空间参数" />
+<figcaption aria-hidden="true">模型比较表：七个规格的 AIC / BIC
+与空间参数</figcaption>
+</figure>
+<figure>
+<img src="/spatial/images/15-compare-aic.png"
+alt="信息准则对比图：七根条形挤在 376–383 之间" />
+<figcaption aria-hidden="true">信息准则对比图：七根条形挤在 376–383
+之间</figcaption>
+</figure>
+<h2 id="内置示例数据">内置示例数据</h2>
+<p>开箱就有 10
+套数据，任何页面的按钮<strong>第一次点击就有效</strong>，不必先自己准备数据：</p>
+<table>
+<thead>
+<tr>
+<th>示例</th>
+<th>模式</th>
+<th>规模</th>
+<th>权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>哥伦布犯罪率（columbus）</td>
+<td>横截面</td>
+<td>49 街区</td>
+<td><code>col.gal.nb</code> 一阶邻接</td>
+</tr>
+<tr>
+<td>波士顿房价（boston）</td>
+<td>横截面</td>
+<td>506 普查区</td>
+<td><code>boston.soi</code> 邻接</td>
+</tr>
+<tr>
+<td>北卡婴儿死亡率（nc.sids）</td>
+<td>横截面</td>
+<td>100 县</td>
+<td><code>ncCC89</code> 邻接</td>
+</tr>
+<tr>
+<td>西班牙 COVID 流动</td>
+<td>横截面</td>
+<td>50 省</td>
+<td>由边界计算 queen 邻接</td>
+</tr>
+<tr>
+<td>西班牙 COVID 面板</td>
+<td>面板</td>
+<td>50 × 17 周</td>
+<td>由边界计算 queen 邻接</td>
+</tr>
+<tr>
+<td>美国 48 州产出（Produc）</td>
+<td>面板</td>
+<td>48 × 17</td>
+<td><code>usaww</code> 州邻接</td>
+</tr>
+<tr>
+<td>意大利保险（Insurance）</td>
+<td>面板</td>
+<td>103 × 5</td>
+<td><code>itaww</code> 省邻接</td>
+</tr>
+<tr>
+<td>空间菲利普斯曲线（spc）</td>
+<td>SUR</td>
+<td>25 县 × 2 方程</td>
+<td><code>Wspc</code> 一阶邻接</td>
+</tr>
+<tr>
+<td>SUR 单方程对照（spc1）</td>
+<td>SUR</td>
+<td>25 县 × 1 方程</td>
+<td><code>Wspc</code> 一阶邻接</td>
+</tr>
+<tr>
+<td>NCOVR 凶杀率</td>
+<td>SUR</td>
+<td>3085 县 × 4 方程</td>
+<td>由边界计算（计算量大）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="口径与可复现">口径与可复现</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>问题</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>效应分解用什么公式</td>
+<td>优先走各包的
+<code>impacts()</code>（含模拟显著性，模拟次数可调）；当包内方法对该模型不可用时退回
+LeSage–Pace 解析式（<span class="math inline">\((I-\rho
+W)^{-1}\)</span>，行标准化 W），此时只给点估计、p
+值留空——<strong>结果页会写明来源</strong>，两者口径不同，不可混用</td>
+</tr>
+<tr>
+<td>权重标准化</td>
+<td>W / B / C
+三种都提供，且<strong>在结果页写明当前用的是哪一种</strong>——跨软件数值不一致，十次有九次差在这里</td>
+</tr>
+<tr>
+<td>空间参数不显著</td>
+<td>诊断与说明里直接给出提示：「可能空间溢出较弱，或权重矩阵设定不当」，而不是留一串
+R 输出让你自己猜</td>
+</tr>
+<tr>
+<td>数值方法失败</td>
+<td>自动改用 Matrix / LU
+等算法重试，并把<strong>实际使用的方法与原因</strong>写进说明（这也是
+SUR-SARAR、SUR-GNM 在小样本上仍能跑通的原因）</td>
+</tr>
+<tr>
+<td>可复现</td>
+<td>每个结果页都有等价 R 代码；工作区可保存 /
+载入（<code>.rds</code>）；HTML / Word 报告与比较表可存档</td>
+</tr>
+<tr>
+<td>估计失败怎么办</td>
+<td>明确区分「前置条件不满足」与「数值不收敛」，并给出下一步建议</td>
+</tr>
+<tr>
+<td>中文路径</td>
+<td><code>sf</code> 在中文路径下曾出现找不到 <code>proj.db</code> 而连累
+5 个依赖包的问题，现由启动器自动规避</td>
+</tr>
+</tbody>
+</table>
+<h2 id="与其他工具的定位对照">与其他工具的定位对照</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>能力</th>
+<th style="text-align: center;">空间计量工作台</th>
+<th style="text-align: center;">GeoDa</th>
+<th style="text-align: center;">Stata <code>sp*</code></th>
+<th style="text-align: center;">R 生态</th>
+<th style="text-align: center;">Python <code>spreg</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中文界面与中文判读</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">部分</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>免安装运行时</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>横截面 SLX / SAR / SDM / SEM / SAC / GNS</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">部分</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">部分</td>
+</tr>
+<tr>
+<td>sphet GMM / 空间 HAC（异方差稳健）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">部分</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>面板 5 类引擎（含随机效应 + 序列相关、动态面板）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">部分</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">部分</td>
+</tr>
+<tr>
+<td>多方程空间 SUR（含 GNM）与 3SLS</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>地理加权与时空加权（GWR / MGWR / GTWR / MGWRSAR）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">部分</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>空间断点回归 / 空间 DID / 贝叶斯 CAR</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">部分</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>效应分解一键出图出表</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">部分</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">需自写</td>
+<td style="text-align: center;">需自写</td>
+</tr>
+<tr>
+<td>参数验证实验室（互验 / 蒙特卡洛 / 权重敏感性 / 数值方法）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">部分</td>
+<td style="text-align: center;">需自写</td>
+<td style="text-align: center;">✗</td>
+</tr>
+<tr>
+<td>模型比较 + HTML / Word 报告</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: center;">✗</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>表格只描述「开箱能不能点出来」，不评价方法学水平。GeoDa
+是探索性空间分析的标杆，Stata 与 R
+生态是空间计量的方法学源头——本软件的估计引擎正是调用 R
+官方包。工作台做的是把门槛降下来，并把容易被忽略的诊断项（权重体检、残差
+Moran、权重敏感性、数值方法一致性）摆到台面上。</p>
+</blockquote>
+<h2 id="当前的边界">当前的边界</h2>
+<p>一个诚实的软件应当说明它<strong>还做不到什么</strong>：</p>
+<ol type="1">
+<li><strong>只有 Windows 版</strong>（Windows 10 / 11，64 位），macOS /
+Linux 尚未提供；</li>
+<li><strong>它是本地 Web 应用</strong>：双击 exe 后由浏览器打开（默认
+<code>127.0.0.1:7788</code>），不是原生桌面窗口；关闭控制台即停止服务；</li>
+<li><strong>面板空间杜宾放在 ⑨ 扩展模型页</strong>，不在 ④
+面板页——它用的是自研 WX 构造 + <code>splm</code>，与 ④ 页那 5
+类引擎的调用机制不同（V7 已在 ④
+页加了跳转入口，计划在后续版本并入）；</li>
+<li><strong>面板平滑转换模型（PSTR）尚未上线</strong>：<code>EstPSTR</code>
+在当前条件下不收敛，已从规格目录移除，不对外宣称支持；</li>
+<li><strong>空间随机森林输出的是变量重要性，不是可解释的系数</strong>；Moran
+特征向量滤波的特征向量个数按 BIC
+自动选取，不能手工指定；<strong>空间分位数回归是两步 IV-QR
+近似</strong>，不等同于完整的内生分位数模型；</li>
+<li><strong>部分规格前置条件较严</strong>：GTWR 需时间列、时空 CARar
+需平衡面板、空间二值面板与 GWPR 要求 0/1
+或非负整数因变量——软件会先检查再提示，但这些数据不是万能适配；</li>
+<li><strong>贝叶斯（MCMC）、GTWR（时空带宽交叉验证）、随机森林本身较慢</strong>，大样本（如
+NCOVR 3085 县）需要耐心，或改用更简约的规格；</li>
+<li><strong>数值口径以 R 生态为准</strong>，不追求与 GeoDa、MATLAB
+空间计量工具箱逐位一致——跨软件比较时请先对齐权重标准化方式与效应分解口径，否则数字必然不同。</li>
+</ol>
+<h2 id="获取与联系">获取与联系</h2>
+<p>如需试用或购买，可以直接加微信：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>联系方式</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>微信</td>
+<td><strong>canglang12002</strong></td>
+</tr>
+<tr>
+<td>称呼</td>
+<td>任公子</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>正式版 V7（构建日期 2026-12-07），含便携 R 运行时，压缩包约 567
+MB</td>
+</tr>
+</tbody>
+</table>
+<p>加好友时说明用途（例如「空间计量工作台」）即可。价格、授权方式与发票等细节可一并咨询。</p>
+<p>使用中遇到问题、或者对某个方法学的实现有疑问，也欢迎直接反馈——尤其是<strong>权重设定、效应分解口径、面板空间模型的识别条件</strong>这类问题，这类反馈最有价值。</p>
+</div></div></main><footer id="footer"><div id="footer-wrap"><div id="ft"><div class="ft-item-1"><div class="t-top"><div class="t-t-l"><p class="ft-t t-l-t">联系方式</p><div class="bg-ad"><div class="contact-info"><div class="contact-item">公众号: 工具视界</div><div class="contact-item">邮箱: 1503329642@qq.com</div><div class="contact-item">微信: canglang12002</div></div></div></div><div class="t-t-r"></div></div></div><div class="ft-item-2"></div></div><div class="copyright">&copy;2020 - 2026  <i id="heartbeat" class="fa fas fa-heartbeat"></i> 任公子</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, '']
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
